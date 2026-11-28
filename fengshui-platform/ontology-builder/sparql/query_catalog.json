@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "updated": "2025-11-27",
+  "description": "HFSCO SPARQL 查询库元数据目录",
+  "domains": {
+    "core": {
+      "name": "核心本体通用查询",
+      "file": "core/core_queries.sparql",
+      "description": "本体浏览、实例管理、案例/资产索引、验证查询",
+      "queries": [
+        {"id": "Q1", "name": "核心类层级及 BFO 对齐", "description": "获取所有核心类及其父类链路、BFO 对齐信息"},
+        {"id": "Q2", "name": "对象属性域范围", "description": "列出所有对象属性的 domain、range、标签、逆属性、传递性"},
+        {"id": "Q3", "name": "数据属性类型约束", "description": "列出所有数据属性的 domain、range、注释"},
+        {"id": "Q4", "name": "所有实例及关键属性", "description": "查询所有 NamedIndividual 及坐标、海拔、时间范围、吉凶等级"},
+        {"id": "Q5", "name": "命名空间实体统计", "description": "按命名空间统计实例数量"},
+        {"id": "Q6", "name": "必需标注完整性验证", "description": "检查类/属性是否有中英文标签、注释、来源、生成活动"},
+        {"id": "Q7", "name": "案例研究索引", "description": "列出所有案例的核心信息：ID、类型、地点、理论、数据、结果"},
+        {"id": "Q8", "name": "数据资产清单", "description": "列出所有数据资产：ID、类别、格式、规模、权限、状态"}
+      ]
+    },
+    "yijing": {
+      "name": "易学时空领域查询",
+      "file": "yijing/yijing_queries.sparql",
+      "description": "元运、卦气、纳甲、八卦、五行、穴场、吉凶、二十四山、河图洛书/九宫/紫白飞星",
+      "queries": [
+        {"id": "Q1", "name": "九元运完整信息", "description": "时间范围、当令卦气、旺方向"},
+        {"id": "Q2", "name": "指定元运的卦气状态", "params": ["inputYuanYun"], "description": "给定元运查询其卦气、方位、季节、旺相休囚死状态"},
+        {"id": "Q3", "name": "六十甲子完整表", "description": "天干、地支、纳音、五行、生肖"},
+        {"id": "Q4", "name": "八卦象义", "description": "卦象、五行、方位、家庭关系、二进制编码"},
+        {"id": "Q5", "name": "五行生克关系图谱", "description": "生/克关系的有向图"},
+        {"id": "Q6", "name": "穴场吉凶等级及坐向", "description": "穴场标签、吉凶等级、坐山朝向、元运、坐标、海拔、明堂水口朝案"},
+        {"id": "Q7", "name": "二十四山元运吉凶", "description": "山向、所属元运、吉凶、关联卦气五行"},
+        {"id": "Q8", "name": "空间邻近查询示例", "description": "基于坐标字符串匹配查找附近穴场/山川/聚落"},
+        {"id": "Q9", "name": "吉凶等级层级及实例", "description": "五级吉凶体系及各等级对应实例"},
+        {"id": "Q10", "name": "河图洛书/九宫/紫白/玄空/三元九运", "description": "关联卦气、八卦、数字、说明"}
+      ]
+    },
+    "geography": {
+      "name": "地理环境领域查询",
+      "file": "geography/geography_queries.sparql",
+      "description": "山体、河流、湖泊、水系网络、关口、盆地平原、断层、特殊地貌、地热矿产、空间范围、人文景观",
+      "queries": [
+        {"id": "Q1", "name": "地形单元层级", "description": "父类链路、海拔、地质、植被"},
+        {"id": "Q2", "name": "山体详细信息", "description": "海拔、坐标、地质、植被、知名度，按海拔降序"},
+        {"id": "Q3", "name": "河流系统", "description": "长度、流域面积、源头入海口、流入关系、水质"},
+        {"id": "Q4", "name": "水文网络拓扑", "description": "使用 property path 查找上下游传递闭包"},
+        {"id": "Q5", "name": "湖泊水库信息", "description": "面积、坐标、水质、来流出流、所属流域"},
+        {"id": "Q6", "name": "关口垭口", "description": "海拔、连接区域、战略意义"},
+        {"id": "Q7", "name": "盆地平原农业区划", "description": "面积、作物制度、主要作物、人口"},
+        {"id": "Q8", "name": "地质断层构造带", "description": "长度、走向、倾角、活动性、地震风险、历史大地震"},
+        {"id": "Q9", "name": "特殊地貌", "description": "喀斯特/丹霞/冰川/沙漠：坐标、面积、岩性、保护等级、世界遗产"},
+        {"id": "Q10", "name": "地热矿产资源", "description": "温度/储量/资源类型/开发状态/经济价值"},
+        {"id": "Q11", "name": "空间范围查询", "params": ["minLon", "maxLon", "minLat", "maxLat"], "description": "指定经纬度范围内的地理要素"},
+        {"id": "Q12", "name": "人文景观聚落建筑", "description": "传统聚落/建筑/塔楼：坐标、海拔、建筑风格、保护等级、世界遗产"}
+      ]
+    },
+    "ecology": {
+      "name": "人文生态领域查询",
+      "file": "ecology/ecology_queries.sparql",
+      "description": "聚落、宗族、姓氏、家谱、口述史、风水林、祠堂、非遗、集体记忆、治理、生态系统服务、产业模式、心理建构",
+      "queries": [
+        {"id": "Q1", "name": "聚落人口姓氏风水林", "description": "人口、姓氏、宗祠、风水林、坐标、海拔，按人口降序"},
+        {"id": "Q2", "name": "宗族谱系", "description": "始祖、世系、族谱、族规、祠堂、所属聚落"},
+        {"id": "Q3", "name": "姓氏分布人口", "description": "起源、人口、分布、主要聚居地，按人口降序"},
+        {"id": "Q4", "name": "家谱详情", "description": "卷数、修次、收录人数、数字化状态、格式"},
+        {"id": "Q5", "name": "口述史", "description": "受访者数、时长、语言、主题、数字化、转写状态"},
+        {"id": "Q6", "name": "风水林生态服务", "description": "面积、树种、保护等级、调节微气候、庇护聚落"},
+        {"id": "Q7", "name": "祠堂建筑艺术", "description": "面积、建筑风格、三雕、数字化、保护等级"},
+        {"id": "Q8", "name": "非遗项目保护", "description": "级别、传承人、地点、濒危程度、保护措施、代表作"},
+        {"id": "Q9", "name": "集体记忆载体", "description": "载体类型、内容主题、传承方式、社群"},
+        {"id": "Q10", "name": "治理模式", "description": "自治章程、宗族调解、合作社、财务公开、事务公开"},
+        {"id": "Q11", "name": "生态系统服务价值", "description": "服务类型、价值、受益群体、可持续性指标"},
+        {"id": "Q12", "name": "产业模式", "description": "文旅/农业/手工业、关联非遗、收入、就业、可持续性"},
+        {"id": "Q13", "name": "心理建构测度", "description": "心理安全感/场所依恋/归属感/认同感/社群凝聚力/社会资本/信任/互助/自治的定义、测度指标、关联结构"}
+      ]
+    },
+    "actuarial": {
+      "name": "精算生存领域查询",
+      "file": "actuarial/actuarial_queries.sparql",
+      "description": "表观遗传时钟、寿命表、经验率、多状态模型、储备因子、SCR因子、精算假设、精算模型、生存模型、队列数据、备忘录、Level 1A",
+      "queries": [
+        {"id": "Q1", "name": "表观遗传时钟对比", "description": "Chinese-GrimAge/PhenoAge/DunedinPACE 的 C-index、训练队列、CpG数、版本、Level 1A"},
+        {"id": "Q2", "name": "寿命表版本管理", "description": "性别、城乡、期间、来源、完整精算函数"},
+        {"id": "Q3", "name": "经验率多维查询", "description": "死亡率/发病率/退保率按年龄/性别/职业/地区/险种"},
+        {"id": "Q4", "name": "多状态模型", "description": "状态定义、转移关系、假设类型、用途"},
+        {"id": "Q5", "name": "储备因子", "description": "产品、预定利率、寿命表、年龄段、缴费期间"},
+        {"id": "Q6", "name": "SCR 风险因子", "description": "风险模块、冲击类型、因子值、适用产品、年龄段"},
+        {"id": "Q7", "name": "精算假设管理", "description": "类型、比率、来源、适用场景、更新时间"},
+        {"id": "Q8", "name": "精算模型部署", "description": "实现语言、功能、验证状态、部署环境、版本"},
+        {"id": "Q9", "name": "生存模型 C-index 排名", "description": "队列、协变量、C-index、Level 1A 10/10、输出指标、算法"},
+        {"id": "Q10", "name": "队列数据资产", "description": "规模、组学类型、随访年限、脱敏状态、访问权限、格式"},
+        {"id": "Q11", "name": "精算备忘录验证", "description": "关联模型/假设、验证结果、签署精算师、日期、合规状态"},
+        {"id": "Q12", "name": "Level 1A 10项假设", "description": "假设类型、验证状态、关联备忘录、通过率、详情"}
+      ]
+    },
+    "cross_domain": {
+      "name": "跨领域综合查询",
+      "file": "cross_domain/cross_domain_queries.sparql",
+      "description": "案例全景/穴场关联/古村落/精算应用/元运关联/数据血缘/风水质量传播/合规检查/统计摘要/健康检查",
+      "queries": [
+        {"id": "Q1", "name": "案例全景视图", "params": ["inputCaseId"], "description": "给定案例 ID 查询其理论、地理、生态、精算、数据资产全关联"},
+        {"id": "Q2", "name": "穴场-地理-生态-吉凶关联", "description": "穴场及其附近山川/河流/聚落/风水林/坐标/明堂水口朝案"},
+        {"id": "Q3", "name": "古村落保护综合视图", "description": "聚落人口/宗族/风水林/祠堂/非遗/文旅产业/案例理论/数据指标"},
+        {"id": "Q4", "name": "精算模型在风水规划中的应用", "description": "生存模型 C-index/Level 1A 及其在选址决策案例中的应用"},
+        {"id": "Q5", "name": "元运周期与环境变化关联", "description": "各元运的气候/地质/聚落/人口代理指标"},
+        {"id": "Q6", "name": "数据资产血缘追踪", "description": "从原始数据到模型到案例的全链路追踪"},
+        {"id": "Q7", "name": "风水质量传播路径", "description": "龙脉→穴场→聚落→产业→人口健康的完整因果链"},
+        {"id": "Q8", "name": "标准合规检查", "description": "案例/模型/数据/生存模型对适用标准的合规状态与缺口"},
+        {"id": "Q9", "name": "知识图谱统计摘要", "description": "类/属性/实例/案例/资产/穴场/聚落/模型计数"},
+        {"id": "Q10", "name": "SPARQL 端点健康检查", "description": "本体/实例/案例/资产/穴场/聚落/模型加载情况自检"}
+      ]
+    }
+  },
+  "total_queries": 65,
+  "total_domains": 6
+}

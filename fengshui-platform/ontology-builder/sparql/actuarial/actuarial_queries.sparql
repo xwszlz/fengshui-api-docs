@@ -1,0 +1,226 @@
+PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#>
+PREFIX hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#>
+PREFIX hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#>
+PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
+PREFIX hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/bfo/2.0#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# ==============================================================================
+# 精算生存领域查询模板 (Actuarial Domain Query Templates)
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# Q1: 查询所有表观遗传时钟及其 C-index、训练队列、CpG 数
+# -----------------------------------------------------------------------------
+SELECT ?clock ?label ?type ?cIndex ?trainingCohort ?cpGCount ?version ?level1A
+WHERE {
+    ?clock a ?type .
+    FILTER (?type IN (hfsco-act:ChineseGrimAge, hfsco-act:PhenoAge, hfsco-act:DunedinPACE))
+    ?clock rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?clock hfsco-act:hasCIndex ?cIndex . }
+    OPTIONAL { ?clock hfsco-act:hasTrainingCohort ?trainingCohort . }
+    OPTIONAL { ?clock hfsco-act:hasCpGCount ?cpGCount . }
+    OPTIONAL { ?clock hfsco-act:modelVersion ?version . }
+    OPTIONAL { ?clock hfsco-act:hasLevel1A ?level1A . }
+}
+ORDER BY ?type DESC(?cIndex)
+
+
+# -----------------------------------------------------------------------------
+# Q2: 查询寿命表（版本、性别、城乡、期间、来源）
+# -----------------------------------------------------------------------------
+SELECT ?lifeTable ?label ?gender ?areaType ?period ?source ?hasQx ?hasLx ?hasEx
+WHERE {
+    ?lifeTable a hfsco-act:LifeTable .
+    ?lifeTable rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?lifeTable hfsco-act:hasGender ?gender . }
+    OPTIONAL { ?lifeTable hfsco-act:hasAreaType ?areaType . }
+    OPTIONAL { ?lifeTable hfsco-act:hasPeriod ?period . }
+    OPTIONAL { ?lifeTable hfsco-act:hasSource ?source . }
+    OPTIONAL { ?lifeTable hfsco-act:hasQx ?hasQx . }
+    OPTIONAL { ?lifeTable hfsco-act:hasLx ?hasLx . }
+    OPTIONAL { ?lifeTable hfsco-act:hasEx ?hasEx . }
+}
+ORDER BY ?period ?gender ?areaType
+
+
+# -----------------------------------------------------------------------------
+# Q3: 查询经验率（死亡率、发病率、退保率）按年龄/性别/职业/地区/险种
+# -----------------------------------------------------------------------------
+SELECT ?rate ?label ?type ?ageRange ?gender ?occupationClass ?region ?product ?value
+WHERE {
+    ?rate a ?type .
+    FILTER (?type IN (hfsco-act:ExperienceMortalityRate, hfsco-act:ExperienceMorbidityRate, hfsco-act:ExperienceLapseRate))
+    ?rate rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?rate hfsco-act:hasAgeRange ?ageRange . }
+    OPTIONAL { ?rate hfsco-act:hasGender ?gender . }
+    OPTIONAL { ?rate hfsco-act:hasOccupationClasses ?occupationClass . }
+    OPTIONAL { ?rate hfsco-act:hasRegions ?region . }
+    OPTIONAL { ?rate hfsco-act:hasProducts ?product . }
+    OPTIONAL { ?rate hfsco-act:hasValue ?value . }
+}
+ORDER BY ?type ?ageRange ?gender
+
+
+# -----------------------------------------------------------------------------
+# Q4: 查询多状态模型（状态、转移、假设类型）
+# -----------------------------------------------------------------------------
+SELECT ?model ?label ?states ?transitions ?assumption ?useCase
+WHERE {
+    ?model a hfsco-act:MultiStateModel .
+    ?model rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?model hfsco-act:hasStates ?states . }
+    OPTIONAL { ?model hfsco-act:hasTransitions ?transitions . }
+    OPTIONAL { ?model hfsco-act:hasAssumption ?assumption . }
+    OPTIONAL { ?model hfsco-act:hasUseCase ?useCase . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q5: 查询储备因子（产品、利率、寿命表、年龄/期间维度）
+# -----------------------------------------------------------------------------
+SELECT ?factor ?label ?product ?interestRate ?lifeTable ?ageRange ?termRange
+WHERE {
+    ?factor a hfsco-act:ReserveFactor .
+    ?factor rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?factor hfsco-act:hasProduct ?product . }
+    OPTIONAL { ?factor hfsco-act:hasInterestRate ?interestRate . }
+    OPTIONAL { ?factor hfsco-act:hasLifeTable ?lifeTable . }
+    OPTIONAL { ?factor hfsco-act:hasAgeRange ?ageRange . }
+    OPTIONAL { ?factor hfsco-act:hasTermRange ?termRange . }
+}
+ORDER BY ?product ?label
+
+
+# -----------------------------------------------------------------------------
+# Q6: 查询 SCR 因子（风险模块、冲击类型、因子值、适用范围）
+# -----------------------------------------------------------------------------
+SELECT ?factor ?label ?riskModule ?shockType ?value ?applicableProducts ?ageRange
+WHERE {
+    ?factor a hfsco-act:SCRFactor .
+    ?factor rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?factor hfsco-act:hasRiskModule ?riskModule . }
+    OPTIONAL { ?factor hfsco-act:hasShockType ?shockType . }
+    OPTIONAL { ?factor hfsco-act:hasValue ?value . }
+    OPTIONAL { ?factor hfsco-act:hasApplicableProducts ?applicableProducts . }
+    OPTIONAL { ?factor hfsco-act:hasAgeRange ?ageRange . }
+}
+ORDER BY ?riskModule ?shockType ?label
+
+
+# -----------------------------------------------------------------------------
+# Q7: 查询精算假设（类型、比率、来源、适用场景）
+# -----------------------------------------------------------------------------
+SELECT ?assumption ?label ?type ?rate ?source ?applicableScenario ?lastUpdated
+WHERE {
+    ?assumption a hfsco-act:ActuarialAssumption .
+    ?assumption rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?assumption hfsco-act:hasType ?type . }
+    OPTIONAL { ?assumption hfsco-act:hasRate ?rate . }
+    OPTIONAL { ?assumption hfsco-act:hasSource ?source . }
+    OPTIONAL { ?assumption hfsco-act:hasApplicableScenario ?applicableScenario . }
+    OPTIONAL { ?assumption hfsco-act:lastUpdated ?lastUpdated . }
+}
+ORDER BY ?type ?label
+
+
+# -----------------------------------------------------------------------------
+# Q8: 查询精算模型（语言、功能、验证状态、部署环境）
+# -----------------------------------------------------------------------------
+SELECT ?model ?label ?language ?features ?validationStatus ?deploymentEnv ?version
+WHERE {
+    ?model a hfsco-act:ActuarialModel .
+    ?model rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?model hfsco-act:hasLanguage ?language . }
+    OPTIONAL { ?model hfsco-act:hasFeatures ?features . }
+    OPTIONAL { ?model hfsco-act:hasValidationStatus ?validationStatus . }
+    OPTIONAL { ?model hfsco-act:hasDeploymentEnv ?deploymentEnv . }
+    OPTIONAL { ?model hfsco-act:modelVersion ?version . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q9: 查询生存模型（队列、协变量、C-index、Level 1A 合规、输出指标）
+# -----------------------------------------------------------------------------
+SELECT ?model ?label ?cohort ?covariates ?cIndex ?level1A ?outcomes ?algorithm
+WHERE {
+    ?model a hfsco-act:SurvivalModel .
+    ?model rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?model hfsco-act:hasCohort ?cohort . }
+    OPTIONAL { ?model hfsco-act:hasCovariates ?covariates . }
+    OPTIONAL { ?model hfsco-act:hasCIndex ?cIndex . }
+    OPTIONAL { ?model hfsco-act:hasLevel1A ?level1A . }
+    OPTIONAL { ?model hfsco-act:hasOutcome ?outcomes . }
+    OPTIONAL { ?model hfsco-act:hasAlgorithm ?algorithm . }
+}
+ORDER BY DESC(?cIndex)
+
+
+# -----------------------------------------------------------------------------
+# Q10: 查询队列数据（名称、规模、组学类型、随访时长、脱敏状态）
+# -----------------------------------------------------------------------------
+SELECT ?cohort ?label ?size ?omicsTypes ?followupYears ?anonymized ?accessLevel ?dataFormat
+WHERE {
+    ?cohort a hfsco-act:CohortData .
+    ?cohort rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?cohort hfsco-act:hasSize ?size . }
+    OPTIONAL { ?cohort hfsco-act:hasOmicsTypes ?omicsTypes . }
+    OPTIONAL { ?cohort hfsco-act:hasFollowupYears ?followupYears . }
+    OPTIONAL { ?cohort hfsco-act:isAnonymized ?anonymized . }
+    OPTIONAL { ?cohort hfsco-act:hasAccessLevel ?accessLevel . }
+    OPTIONAL { ?cohort hfsco-act:hasDataFormat ?dataFormat . }
+}
+ORDER BY DESC(?size)
+
+
+# -----------------------------------------------------------------------------
+# Q11: 查询精算备忘录/验证报告（关联模型、假设、验证结果、签署精算师）
+# -----------------------------------------------------------------------------
+SELECT ?memo ?label ?validatesModel ?validatesAssumptions ?validationResult ?signatoryActuary ?date ?compliance
+WHERE {
+    ?memo a hfsco-act:ActuarialMemorandum .
+    ?memo rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?memo hfsco-act:validatesModel ?validatesModel . }
+    OPTIONAL { ?memo hfsco-act:validatesAssumptions ?validatesAssumptions . }
+    OPTIONAL { ?memo hfsco-act:hasValidationResult ?validationResult . }
+    OPTIONAL { ?memo hfsco-act:hasSignatoryActuary ?signatoryActuary . }
+    OPTIONAL { ?memo hfsco-act:hasDate ?date . }
+    OPTIONAL { ?memo hfsco-act:hasComplianceStatus ?compliance . }
+}
+ORDER BY ?date
+
+
+# -----------------------------------------------------------------------------
+# Q12: Level 1A 假设合规性检查（10 项假设达标情况）
+# -----------------------------------------------------------------------------
+SELECT ?assumption ?label ?assumptionType ?validated ?memo ?passRate ?details
+WHERE {
+    ?assumption a hfsco-act:Level1AAssumption .
+    ?assumption rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?assumption hfsco-act:hasAssumptionType ?assumptionType . }
+    OPTIONAL { ?assumption hfsco-act:isValidated ?validated . }
+    OPTIONAL { ?assumption hfsco-act:validatesAgainst ?memo . }
+    OPTIONAL { ?assumption hfsco-act:hasPassRate ?passRate . }
+    OPTIONAL { ?assumption hfsco-act:hasDetails ?details . }
+}
+ORDER BY ?assumptionType ?label

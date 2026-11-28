@@ -1,0 +1,219 @@
+PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#>
+PREFIX hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#>
+PREFIX hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#>
+PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
+PREFIX hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/bfo/2.0#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# ==============================================================================
+# 易学时空领域查询模板 (Yijing Domain Query Templates)
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# Q1: 查询所有元运及其时间范围、卦气
+# -----------------------------------------------------------------------------
+# 描述: 获取九个元运的完整信息：时间范围、当令卦气、旺方
+# -----------------------------------------------------------------------------
+SELECT ?yuanYun ?label ?timeRange ?guaQi ?guaQiLabel ?direction
+WHERE {
+    ?yuanYun a hfsco-yj:YuanYun .
+    ?yuanYun rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?yuanYun hfsco:hasTimeRange ?timeRange . }
+    OPTIONAL { 
+        ?yuanYun hfsco-yj:hasGuaQi ?guaQi .
+        ?guaQi rdfs:label ?guaQiLabel .
+        ?guaQi hfsco-yj:associatedDirection ?direction .
+    }
+}
+ORDER BY ?timeRange
+
+
+# -----------------------------------------------------------------------------
+# Q2: 查询指定元运下的所有卦气状态
+# -----------------------------------------------------------------------------
+# 参数: ?inputYuanYun - 元运 URI (如 hfsco-yj:yuan-yun-8)
+# -----------------------------------------------------------------------------
+SELECT ?guaQi ?label ?direction ?season ?state ?stateLabel
+WHERE {
+    VALUES ?inputYuanYun { hfsco-yj:yuan-yun-8 }  # 可替换为其他元运
+    
+    ?guaQi a hfsco-yj:GuaQi .
+    ?guaQi rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?guaQi hfsco-yj:associatedDirection ?direction . }
+    OPTIONAL { ?guaQi hfsco-yj:associatedSeason ?season . }
+    OPTIONAL { 
+        ?guaQi hfsco-yj:associatedYuanYun ?inputYuanYun .
+        ?guaQi hfsco-yj:hasState ?state .
+        ?state rdfs:label ?stateLabel .
+        FILTER (LANG(?stateLabel) = 'zh' || LANG(?stateLabel) = 'en')
+    }
+}
+
+
+# -----------------------------------------------------------------------------
+# Q3: 查询六十甲子完整表（天干、地支、纳音、五行）
+# -----------------------------------------------------------------------------
+SELECT ?naJia ?label ?heavenlyStem ?earthlyBranch ?naYin ?element ?zodiac
+WHERE {
+    ?naJia a hfsco-yj:NaJia .
+    ?naJia rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    ?naJia hfsco-yj:heavenlyStem ?heavenlyStem .
+    ?naJia hfsco-yj:earthlyBranch ?earthlyBranch .
+    ?naJia hfsco-yj:naYin ?naYin .
+    ?naJia hfsco-yj:element ?element .
+    OPTIONAL { ?naJia hfsco-yj:zodiac ?zodiac . }
+}
+ORDER BY ?naJia
+
+
+# -----------------------------------------------------------------------------
+# Q4: 查询八卦及其象义（卦象、五行、方位、家庭关系）
+# -----------------------------------------------------------------------------
+SELECT ?baGua ?label ?trigram ?element ?direction ?family ?binaryCode
+WHERE {
+    ?baGua a hfsco-yj:BaGua .
+    ?baGua rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?baGua hfsco-yj:trigram ?trigram . }
+    OPTIONAL { ?baGua hfsco-yj:element ?element . }
+    OPTIONAL { ?baGua hfsco-yj:direction ?direction . }
+    OPTIONAL { ?baGua hfsco-yj:family ?family . }
+    OPTIONAL { ?baGua hfsco-yj:binaryCode ?binaryCode . }
+}
+ORDER BY ?baGua
+
+
+# -----------------------------------------------------------------------------
+# Q5: 查询五行生克关系图谱
+# -----------------------------------------------------------------------------
+SELECT ?source ?sourceLabel ?relation ?target ?targetLabel
+WHERE {
+    {
+        ?source a hfsco-yj:WuXing .
+        ?source rdfs:label ?sourceLabel .
+        FILTER (LANG(?sourceLabel) = 'zh')
+        ?source hfsco-yj:generates ?target .
+        ?target rdfs:label ?targetLabel .
+        FILTER (LANG(?targetLabel) = 'zh')
+        BIND("生" AS ?relation)
+    } UNION {
+        ?source a hfsco-yj:WuXing .
+        ?source rdfs:label ?sourceLabel .
+        FILTER (LANG(?sourceLabel) = 'zh')
+        ?source hfsco-yj:overcomes ?target .
+        ?target rdfs:label ?targetLabel .
+        FILTER (LANG(?targetLabel) = 'zh')
+        BIND("克" AS ?relation)
+    }
+}
+ORDER BY ?sourceLabel ?relation
+
+
+# -----------------------------------------------------------------------------
+# Q6: 查询所有穴场及其吉凶等级、坐向、坐标
+# -----------------------------------------------------------------------------
+SELECT ?xueChang ?label ?auspiciousnessLevel ?mountain ?facing ?period ?coordinate ?elevation ?mingTang ?shuiKou ?chaoAn
+WHERE {
+    ?xueChang a hfsco-yj:XueChang .
+    ?xueChang rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?xueChang hfsco-yj:hasAuspiciousnessLevel ?auspiciousnessLevel . }
+    OPTIONAL { ?xueChang hfsco-yj:faces ?shan .
+        ?shan hfsco-yj:mountain ?mountain .
+        ?shan hfsco-yj:facing ?facing .
+        ?shan hfsco-yj:period ?period .
+    }
+    OPTIONAL { ?xueChang hfsco:hasCoordinate ?coordinate . }
+    OPTIONAL { ?xueChang hfsco:hasElevation ?elevation . }
+    OPTIONAL { ?xueChang hfsco-yj:hasMingTang ?mingTang . }
+    OPTIONAL { ?xueChang hfsco-yj:hasShuiKou ?shuiKou . }
+    OPTIONAL { ?xueChang hfsco-yj:hasChaoAn ?chaoAn . }
+}
+ORDER BY ?auspiciousnessLevel ?label
+
+
+# -----------------------------------------------------------------------------
+# Q7: 查询二十四山及其所属元运、吉凶
+# -----------------------------------------------------------------------------
+SELECT ?shan ?label ?mountain ?facing ?period ?auspiciousness ?guaQi ?element
+WHERE {
+    ?shan a hfsco-yj:ErShiSiShan .
+    ?shan rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    ?shan hfsco-yj:mountain ?mountain .
+    ?shan hfsco-yj:facing ?facing .
+    ?shan hfsco-yj:period ?period .
+    OPTIONAL { 
+        ?shan hfsco-yj:hasAuspiciousness ?auspiciousness .
+        ?auspiciousness rdfs:label ?auspiciousLabel .
+    }
+    OPTIONAL { ?shan hfsco-yj:associatedGuaQi ?guaQi .
+        ?guaQi hfsco-yj:element ?element .
+    }
+}
+ORDER BY ?period ?mountain
+
+
+# -----------------------------------------------------------------------------
+# Q8: 根据坐标查询附近的穴场/地理要素（空间查询示例）
+# -----------------------------------------------------------------------------
+# 注意: 需要 GeoSPARQL 支持，示例使用简单的坐标字符串匹配
+SELECT ?entity ?label ?type ?coordinate ?distance
+WHERE {
+    ?entity a ?type .
+    FILTER (?type IN (hfsco-yj:XueChang, hfsco-geo:Mountain, hfsco-geo:River, hfsco-eco:Settlement))
+    ?entity rdfs:label ?label .
+    ?entity hfsco:hasCoordinate ?coordinate .
+    # 简单过滤: 经度在 118-119 之间 (龙川/安徽地区)
+    FILTER (REGEX(?coordinate, "^11[89]\\."))
+    BIND("近似匹配" AS ?distance)
+}
+ORDER BY ?type ?label
+
+
+# -----------------------------------------------------------------------------
+# Q9: 查询吉凶等级层级及其对应实例
+# -----------------------------------------------------------------------------
+SELECT ?level ?levelLabel ?levelOrder ?instances
+WHERE {
+    ?level a hfsco-yj:AuspiciousnessLevel .
+    ?level rdfs:label ?levelLabel .
+    FILTER (LANG(?levelLabel) = 'zh' || LANG(?levelLabel) = 'en')
+    OPTIONAL { ?level hfsco-yj:levelOrder ?levelOrder . }
+    
+    {
+        SELECT ?level (GROUP_CONCAT(DISTINCT ?instLabel; SEPARATOR="; ") AS ?instances)
+        WHERE {
+            ?instance hfsco-yj:hasAuspiciousnessLevel ?levelLabel .
+            ?instance rdfs:label ?instLabel .
+        }
+        GROUP BY ?level
+    }
+}
+ORDER BY ?levelOrder
+
+
+# -----------------------------------------------------------------------------
+# Q10: 查询河图洛书/九宫/紫白/玄空飞星关联
+# -----------------------------------------------------------------------------
+SELECT ?concept ?label ?type ?associatedGuaQi ?associatedBaGua ?number ?description
+WHERE {
+    ?concept a ?type .
+    FILTER (?type IN (hfsco-yj:HeTuLuoShu, hfsco-yj:JiuGong, hfsco-yj:ZiBaiFeiXing, hfsco-yj:XuanKongFeiXing, hfsco-yj:SanYuanJiuYun))
+    ?concept rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?concept hfsco-yj:associatedGuaQi ?associatedGuaQi . }
+    OPTIONAL { ?concept hfsco-yj:associatedBaGua ?associatedBaGua . }
+    OPTIONAL { ?concept hfsco-yj:number ?number . }
+    OPTIONAL { ?concept rdfs:comment ?description . FILTER (LANG(?description) = 'zh') }
+}
+ORDER BY ?type ?number ?label

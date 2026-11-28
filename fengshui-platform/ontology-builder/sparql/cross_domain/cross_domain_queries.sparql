@@ -1,0 +1,406 @@
+PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#>
+PREFIX hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#>
+PREFIX hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#>
+PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
+PREFIX hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/bfo/2.0#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX geosparql: <http://www.opengis.net/ont/geosparql#>
+
+# ==============================================================================
+# 跨领域综合查询模板 (Cross-Domain Query Templates)
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# Q1: 案例全景视图 - 案例关联的理论、数据、地理、生态、精算要素
+# -----------------------------------------------------------------------------
+# 描述: 给定案例 ID，查询其应用的易学理论、地理环境、生态特征、精算模型、数据资产
+# 参数: ?inputCaseId (如 "CASE-002")
+# -----------------------------------------------------------------------------
+SELECT ?case ?caseLabel ?caseId ?caseType ?location ?coreTheory ?dataIndicator ?outcome ?status
+       ?theories ?geoFeatures ?ecoFeatures ?actuarialModels ?dataAssets
+WHERE {
+    VALUES ?inputCaseId { "CASE-002" }  # 可替换
+    
+    ?case a hfsco-ext:CaseStudy .
+    ?case hfsco-ext:caseId ?inputCaseId .
+    ?case rdfs:label ?caseLabel .
+    OPTIONAL { ?case hfsco-ext:caseType ?caseType . }
+    OPTIONAL { ?case hfsco-ext:location ?location . }
+    OPTIONAL { ?case hfsco-ext:coreTheory ?coreTheory . }
+    OPTIONAL { ?case hfsco-ext:dataIndicator ?dataIndicator . }
+    OPTIONAL { ?case hfsco-ext:outcome ?outcome . }
+    OPTIONAL { ?case hfsco-ext:status ?status . }
+    
+    # 关联理论
+    OPTIONAL {
+        SELECT ?case (GROUP_CONCAT(DISTINCT ?tLabel; SEPARATOR="; ") AS ?theories)
+        WHERE {
+            ?case hfsco-ext:appliesTheory ?theory .
+            ?theory rdfs:label ?tLabel .
+        }
+        GROUP BY ?case
+    }
+    
+    # 关联地理要素
+    OPTIONAL {
+        SELECT ?case (GROUP_CONCAT(DISTINCT ?gLabel; SEPARATOR="; ") AS ?geoFeatures)
+        WHERE {
+            ?case hfsco-ext:hasGeoFeature ?geo .
+            ?geo rdfs:label ?gLabel .
+        }
+        GROUP BY ?case
+    }
+    
+    # 关联生态特征
+    OPTIONAL {
+        SELECT ?case (GROUP_CONCAT(DISTINCT ?eLabel; SEPARATOR="; ") AS ?ecoFeatures)
+        WHERE {
+            ?case hfsco-ext:hasEcoFeature ?eco .
+            ?eco rdfs:label ?eLabel .
+        }
+        GROUP BY ?case
+    }
+    
+    # 关联精算模型
+    OPTIONAL {
+        SELECT ?case (GROUP_CONCAT(DISTINCT ?aLabel; SEPARATOR="; ") AS ?actuarialModels)
+        WHERE {
+            ?case hfsco-ext:usesActuarialModel ?act .
+            ?act rdfs:label ?aLabel .
+        }
+        GROUP BY ?case
+    }
+    
+    # 关联数据资产
+    OPTIONAL {
+        SELECT ?case (GROUP_CONCAT(DISTINCT ?dLabel; SEPARATOR="; ") AS ?dataAssets)
+        WHERE {
+            ?case hfsco-ext:usesDataAsset ?asset .
+            ?asset rdfs:label ?dLabel .
+        }
+        GROUP BY ?case
+    }
+}
+
+
+# -----------------------------------------------------------------------------
+# Q2: 穴场-地理-生态-吉凶关联分析
+# -----------------------------------------------------------------------------
+# 查询穴场及其地理环境、生态特征、吉凶等级的综合关联
+# -----------------------------------------------------------------------------
+SELECT ?xueChang ?xueLabel ?auspiciousnessLevel ?mountain ?facing ?period
+       ?nearbyMountains ?nearbyRivers ?nearbySettlements ?fengshuiForest
+       ?coordinate ?elevation ?mingTang ?shuiKou ?chaoAn
+WHERE {
+    ?xueChang a hfsco-yj:XueChang .
+    ?xueChang rdfs:label ?xueLabel .
+    ?xueChang hfsco-yj:hasAuspiciousnessLevel ?auspiciousnessLevel .
+    OPTIONAL { ?xueChang hfsco-yj:faces ?shan .
+        ?shan hfsco-yj:mountain ?mountain .
+        ?shan hfsco-yj:facing ?facing .
+        ?shan hfsco-yj:period ?period .
+    }
+    OPTIONAL { ?xueChang hfsco:hasCoordinate ?coordinate . }
+    OPTIONAL { ?xueChang hfsco:hasElevation ?elevation . }
+    OPTIONAL { ?xueChang hfsco-yj:hasMingTang ?mingTang . }
+    OPTIONAL { ?xueChang hfsco-yj:hasShuiKou ?shuiKou . }
+    OPTIONAL { ?xueChang hfsco-yj:hasChaoAn ?chaoAn . }
+    
+    # 附近地理要素 (基于坐标近似匹配)
+    OPTIONAL {
+        SELECT ?xueChang (GROUP_CONCAT(DISTINCT ?mLabel; SEPARATOR="; ") AS ?nearbyMountains)
+        WHERE {
+            ?m a hfsco-geo:Mountain .
+            ?m rdfs:label ?mLabel .
+            ?m hfsco:hasCoordinate ?mCoord .
+            ?xueChang hfsco:hasCoordinate ?xCoord .
+            FILTER (REGEX(?xCoord, SUBSTR(?mCoord, 1, 6)))  # 简化的空间邻近
+        }
+        GROUP BY ?xueChang
+    }
+    OPTIONAL {
+        SELECT ?xueChang (GROUP_CONCAT(DISTINCT ?rLabel; SEPARATOR="; ") AS ?nearbyRivers)
+        WHERE {
+            ?r a hfsco-geo:River .
+            ?r rdfs:label ?rLabel .
+            ?r hfsco:hasCoordinate ?rCoord .
+            ?xueChang hfsco:hasCoordinate ?xCoord .
+            FILTER (REGEX(?xCoord, SUBSTR(?rCoord, 1, 6)))
+        }
+        GROUP BY ?xueChang
+    }
+    OPTIONAL {
+        SELECT ?xueChang (GROUP_CONCAT(DISTINCT ?sLabel; SEPARATOR="; ") AS ?nearbySettlements)
+        WHERE {
+            ?s a hfsco-eco:Settlement .
+            ?s rdfs:label ?sLabel .
+            ?s hfsco:hasCoordinate ?sCoord .
+            ?xueChang hfsco:hasCoordinate ?xCoord .
+            FILTER (REGEX(?xCoord, SUBSTR(?sCoord, 1, 6)))
+        }
+        GROUP BY ?xueChang
+    }
+    OPTIONAL {
+        ?xueChang hfsco-yj:hasFengShuiForest ?fengshuiForest .
+    }
+}
+ORDER BY ?auspiciousnessLevel ?xueLabel
+
+
+# -----------------------------------------------------------------------------
+# Q3: 古村落保护案例 - 地理环境 + 宗族生态 + 文旅产业 + 风水理论
+# -----------------------------------------------------------------------------
+SELECT ?settlement ?settLabel ?population ?surname ?clan ?fengshuiForest ?ancestralHall
+       ?ich ?industry ?revenue ?tourismGrowth ?caseLabel ?coreTheory
+WHERE {
+    ?settlement a hfsco-eco:Settlement .
+    ?settlement rdfs:label ?settLabel .
+    ?settlement hfsco-eco:hasPopulation ?population .
+    ?settlement hfsco-eco:hasSurname ?surname .
+    OPTIONAL { ?settlement hfsco-eco:hasClan ?clan . }
+    OPTIONAL { ?settlement hfsco-eco:hasFengShuiForest ?fengshuiForest . }
+    OPTIONAL { ?settlement hfsco-eco:hasAncestralHall ?ancestralHall . }
+    
+    # 关联非遗
+    OPTIONAL {
+        ?ich a hfsco-eco:IntangibleCulturalHeritage .
+        ?ich hfsco-eco:hasLocation ?settLabel .
+        ?ich rdfs:label ?ichLabel .
+    }
+    
+    # 关联产业
+    OPTIONAL {
+        ?industry a hfsco-eco:IndustryPattern .
+        ?industry hfsco-eco:hasRelatedICH ?ich .
+        ?industry rdfs:label ?indLabel .
+        OPTIONAL { ?industry hfsco-eco:hasRevenue ?revenue . }
+    }
+    
+    # 关联案例
+    OPTIONAL {
+        ?case a hfsco-ext:CaseStudy .
+        ?case hfsco-ext:location ?settLabel .
+        ?case rdfs:label ?caseLabel .
+        ?case hfsco-ext:coreTheory ?coreTheory .
+        ?case hfsco-ext:dataIndicator ?dataIndicator .
+        BIND(?dataIndicator AS ?tourismGrowth)
+    }
+}
+ORDER BY DESC(?population)
+
+
+# -----------------------------------------------------------------------------
+# Q4: 精算模型在风水规划中的应用 - 生存模型 + 选址决策
+# -----------------------------------------------------------------------------
+SELECT ?model ?modelLabel ?cohort ?cIndex ?level1A ?algorithm
+       ?appliedCase ?caseLabel ?location ?outcome
+WHERE {
+    ?model a hfsco-act:SurvivalModel .
+    ?model rdfs:label ?modelLabel .
+    ?model hfsco-act:hasCIndex ?cIndex .
+    ?model hfsco-act:hasLevel1A ?level1A .
+    ?model hfsco-act:hasAlgorithm ?algorithm .
+    OPTIONAL { ?model hfsco-act:hasCohort ?cohort . }
+    
+    # 应用案例
+    OPTIONAL {
+        ?case a hfsco-ext:CaseStudy .
+        ?case hfsco-ext:usesActuarialModel ?model .
+        ?case rdfs:label ?caseLabel .
+        ?case hfsco-ext:location ?location .
+        ?case hfsco-ext:outcome ?outcome .
+    }
+}
+ORDER BY DESC(?cIndex)
+
+
+# -----------------------------------------------------------------------------
+# Q5: 元运周期与地理环境变化关联
+# -----------------------------------------------------------------------------
+# 查询各元运期间的气候/地理/生态/人文变化
+# -----------------------------------------------------------------------------
+SELECT ?yuanYun ?yuanLabel ?timeRange ?guaQi ?direction
+       ?climateChange ?geologicalEvents ?settlementChanges ?populationTrend
+WHERE {
+    ?yuanYun a hfsco-yj:YuanYun .
+    ?yuanYun rdfs:label ?yuanLabel .
+    ?yuanYun hfsco:hasTimeRange ?timeRange .
+    OPTIONAL { 
+        ?yuanYun hfsco-yj:hasGuaQi ?guaQi .
+        ?guaQi rdfs:label ?guaQiLabel .
+        ?guaQi hfsco-yj:associatedDirection ?direction .
+    }
+    # 这里可以关联历史气候/地质/人口数据（需外部数据集成）
+    OPTIONAL { ?yuanYun hfsco-yj:hasClimateProxy ?climateChange . }
+    OPTIONAL { ?yuanYun hfsco-yj:hasGeologicalEvent ?geologicalEvents . }
+    OPTIONAL { ?yuanYun hfsco-yj:hasSettlementChange ?settlementChanges . }
+    OPTIONAL { ?yuanYun hfsco-yj:hasPopulationTrend ?populationTrend . }
+}
+ORDER BY ?timeRange
+
+
+# -----------------------------------------------------------------------------
+# Q6: 数据资产血缘追踪 - 从原始数据到模型到案例应用
+# -----------------------------------------------------------------------------
+SELECT ?asset ?assetLabel ?category ?format ?scale ?accessLevel ?status
+       ?derivedModels ?usedInCases
+WHERE {
+    ?asset a hfsco-ext:DataAsset .
+    ?asset rdfs:label ?assetLabel .
+    OPTIONAL { ?asset hfsco-ext:category ?category . }
+    OPTIONAL { ?asset hfsco-ext:format ?format . }
+    OPTIONAL { ?asset hfsco-ext:scale ?scale . }
+    OPTIONAL { ?asset hfsco-ext:accessLevel ?accessLevel . }
+    OPTIONAL { ?asset hfsco-ext:status ?status . }
+    
+    # 派生模型
+    OPTIONAL {
+        SELECT ?asset (GROUP_CONCAT(DISTINCT ?mLabel; SEPARATOR="; ") AS ?derivedModels)
+        WHERE {
+            ?model a hfsco-act:ActuarialModel .
+            ?model hfsco-act:trainedOnData ?asset .
+            ?model rdfs:label ?mLabel .
+        }
+        GROUP BY ?asset
+    }
+    
+    # 用于案例
+    OPTIONAL {
+        SELECT ?asset (GROUP_CONCAT(DISTINCT ?cLabel; SEPARATOR="; ") AS ?usedInCases)
+        WHERE {
+            ?case a hfsco-ext:CaseStudy .
+            ?case hfsco-ext:usesDataAsset ?asset .
+            ?case rdfs:label ?cLabel .
+        }
+        GROUP BY ?asset
+    }
+}
+ORDER BY ?category ?assetLabel
+
+
+# -----------------------------------------------------------------------------
+# Q7: 风水质量传播路径 - 从龙脉到穴场到聚落到产业到人口健康
+# -----------------------------------------------------------------------------
+SELECT ?dragonVein ?dvLabel ?xueChang ?xcLabel ?auspiciousnessLevel
+       ?settlement ?sLabel ?population ?industry ?revenue
+       ?cohort ?cLabel ?lifeExpectancy ?mortalityRate
+WHERE {
+    ?dragonVein a hfsco-geo:Mountain .  # 简化：山脉作为龙脉
+    ?dragonVein rdfs:label ?dvLabel .
+    
+    ?xueChang a hfsco-yj:XueChang .
+    ?xueChang rdfs:label ?xcLabel .
+    ?xueChang hfsco-yj:hasAuspiciousnessLevel ?auspiciousnessLevel .
+    ?xueChang hfsco-yj:faces ?shan .
+    ?shan hfsco-yj:mountain ?dvMountain .
+    FILTER (?dvMountain = ?dragonVein)  # 穴场朝向该龙脉
+    
+    # 聚落
+    OPTIONAL {
+        ?settlement a hfsco-eco:Settlement .
+        ?settlement hfsco:hasCoordinate ?sCoord .
+        ?xueChang hfsco:hasCoordinate ?xCoord .
+        FILTER (REGEX(?sCoord, SUBSTR(?xCoord, 1, 6)))
+        ?settlement rdfs:label ?sLabel .
+        ?settlement hfsco-eco:hasPopulation ?population .
+    }
+    
+    # 产业
+    OPTIONAL {
+        ?industry a hfsco-eco:IndustryPattern .
+        ?industry hfsco-eco:hasLocation ?sLabel .
+        ?industry rdfs:label ?indLabel .
+        ?industry hfsco-eco:hasRevenue ?revenue .
+    }
+    
+    # 队列/健康
+    OPTIONAL {
+        ?cohort a hfsco-act:CohortData .
+        ?cohort hfsco-act:hasLocation ?sLabel .
+        ?cohort rdfs:label ?cLabel .
+        ?cohort hfsco-act:hasLifeExpectancy ?lifeExpectancy .
+        ?cohort hfsco-act:hasMortalityRate ?mortalityRate .
+    }
+}
+ORDER BY ?auspiciousnessLevel
+
+
+# -----------------------------------------------------------------------------
+# Q8: 标准/法规合规检查 - 案例、模型、数据是否符合相关标准
+# -----------------------------------------------------------------------------
+SELECT ?entity ?entityLabel ?type ?applicableStandards ?complianceStatus ?gaps
+WHERE {
+    ?entity a ?type .
+    FILTER (?type IN (hfsco-ext:CaseStudy, hfsco-act:ActuarialModel, hfsco-ext:DataAsset, hfsco-act:SurvivalModel))
+    ?entity rdfs:label ?entityLabel .
+    
+    # 适用标准
+    OPTIONAL {
+        SELECT ?entity (GROUP_CONCAT(DISTINCT ?stdLabel; SEPARATOR="; ") AS ?applicableStandards)
+        WHERE {
+            ?std a hfsco-ext:Standard .
+            ?std rdfs:label ?stdLabel .
+            ?std hfsco-ext:appliesTo ?type .
+        }
+        GROUP BY ?entity
+    }
+    
+    OPTIONAL { ?entity hfsco-ext:complianceStatus ?complianceStatus . }
+    OPTIONAL { ?entity hfsco-ext:complianceGaps ?gaps . }
+}
+ORDER BY ?type ?entityLabel
+
+
+# -----------------------------------------------------------------------------
+# Q9: 知识图谱统计摘要 - 实体/关系/属性/实例/领域分布
+# -----------------------------------------------------------------------------
+SELECT (COUNT(DISTINCT ?class) AS ?classCount)
+       (COUNT(DISTINCT ?objProp) AS ?objPropCount)
+       (COUNT(DISTINCT ?dtProp) AS ?dtPropCount)
+       (COUNT(DISTINCT ?instance) AS ?instanceCount)
+       (COUNT(DISTINCT ?case) AS ?caseCount)
+       (COUNT(DISTINCT ?asset) AS ?assetCount)
+WHERE {
+    OPTIONAL { ?class a owl:Class . }
+    OPTIONAL { ?objProp a owl:ObjectProperty . }
+    OPTIONAL { ?dtProp a owl:DatatypeProperty . }
+    OPTIONAL { ?instance a owl:NamedIndividual . }
+    OPTIONAL { ?case a hfsco-ext:CaseStudy . }
+    OPTIONAL { ?asset a hfsco-ext:DataAsset . }
+}
+
+
+# -----------------------------------------------------------------------------
+# Q10: SPARQL 端点健康检查 - 基础连通性测试
+# -----------------------------------------------------------------------------
+SELECT ?test ?result
+WHERE {
+    {
+        SELECT "本体加载" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a owl:Class . }
+    } UNION {
+        SELECT "实例加载" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a owl:NamedIndividual . }
+    } UNION {
+        SELECT "案例数量" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a hfsco-ext:CaseStudy . }
+    } UNION {
+        SELECT "数据资产" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a hfsco-ext:DataAsset . }
+    } UNION {
+        SELECT "穴场数量" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a hfsco-yj:XueChang . }
+    } UNION {
+        SELECT "聚落数量" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a hfsco-eco:Settlement . }
+    } UNION {
+        SELECT "精算模型" AS ?test (COUNT(*) AS ?result)
+        WHERE { ?s a hfsco-act:ActuarialModel . }
+    }
+}

@@ -1,0 +1,246 @@
+PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#>
+PREFIX hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#>
+PREFIX hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#>
+PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
+PREFIX hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/bfo/2.0#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# ==============================================================================
+# 人文生态领域查询模板 (Ecology Domain Query Templates)
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# Q1: 查询所有聚落及其人口、姓氏、风水林、坐标
+# -----------------------------------------------------------------------------
+SELECT ?settlement ?label ?population ?surname ?clanHall ?fengshuiForest ?coordinate ?elevation
+WHERE {
+    ?settlement a hfsco-eco:Settlement .
+    ?settlement rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?settlement hfsco-eco:hasPopulation ?population . }
+    OPTIONAL { ?settlement hfsco-eco:hasSurname ?surname . }
+    OPTIONAL { ?settlement hfsco-eco:hasClanHall ?clanHall . }
+    OPTIONAL { ?settlement hfsco-eco:hasFengShuiForest ?fengshuiForest . }
+    OPTIONAL { ?settlement hfsco:hasCoordinate ?coordinate . }
+    OPTIONAL { ?settlement hfsco:hasElevation ?elevation . }
+}
+ORDER BY DESC(?population)
+
+
+# -----------------------------------------------------------------------------
+# Q2: 查询宗族谱系（始祖、世系、族谱、族规、祠堂）
+# -----------------------------------------------------------------------------
+SELECT ?clan ?label ?surname ?founder ?genealogy ?clanRules ?ancestralHall ?settlement
+WHERE {
+    ?clan a hfsco-eco:Clan .
+    ?clan rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?clan hfsco-eco:hasSurname ?surname . }
+    OPTIONAL { ?clan hfsco-eco:hasFounder ?founder . }
+    OPTIONAL { ?clan hfsco-eco:hasGenealogy ?genealogy . }
+    OPTIONAL { ?clan hfsco-eco:hasClanRules ?clanRules . }
+    OPTIONAL { ?clan hfsco-eco:hasAncestralHall ?ancestralHall . }
+    OPTIONAL { ?clan hfsco-eco:hasSettlement ?settlement . }
+}
+ORDER BY ?surname ?label
+
+
+# -----------------------------------------------------------------------------
+# Q3: 查询姓氏分布、人口、起源、主要聚居地
+# -----------------------------------------------------------------------------
+SELECT ?surname ?label ?origin ?population ?distribution ?majorSettlements
+WHERE {
+    ?surname a hfsco-eco:Surname .
+    ?surname rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?surname hfsco-eco:hasOrigin ?origin . }
+    OPTIONAL { ?surname hfsco-eco:hasPopulation ?population . }
+    OPTIONAL { ?surname hfsco-eco:hasDistribution ?distribution . }
+    OPTIONAL { 
+        ?surname hfsco-eco:hasMajorSettlement ?sett .
+        ?sett rdfs:label ?settLabel .
+        FILTER (LANG(?settLabel) = 'zh')
+    }
+}
+ORDER BY DESC(?population)
+
+
+# -----------------------------------------------------------------------------
+# Q4: 查询家谱详情（卷数、修次、收录人数、数字化状态）
+# -----------------------------------------------------------------------------
+SELECT ?genealogy ?label ?clan ?volumes ?revisions ?personsIncluded ?digitized ?format
+WHERE {
+    ?genealogy a hfsco-eco:Genealogy .
+    ?genealogy rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?genealogy hfsco-eco:hasClan ?clan . }
+    OPTIONAL { ?genealogy hfsco-eco:hasVolumes ?volumes . }
+    OPTIONAL { ?genealogy hfsco-eco:hasRevisionCount ?revisions . }
+    OPTIONAL { ?genealogy hfsco-eco:hasPersonsIncluded ?personsIncluded . }
+    OPTIONAL { ?genealogy hfsco-eco:isDigitized ?digitized . }
+    OPTIONAL { ?genealogy hfsco-eco:hasFormat ?format . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q5: 查询口述史（受访者、时长、语言、主题、数字化状态）
+# -----------------------------------------------------------------------------
+SELECT ?oralHistory ?label ?interviewees ?duration ?language ?topics ?digitized ?transcribed
+WHERE {
+    ?oralHistory a hfsco-eco:OralHistory .
+    ?oralHistory rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?oralHistory hfsco-eco:hasInterviewees ?interviewees . }
+    OPTIONAL { ?oralHistory hfsco-eco:hasDuration ?duration . }
+    OPTIONAL { ?oralHistory hfsco-eco:hasLanguage ?language . }
+    OPTIONAL { ?oralHistory hfsco-eco:hasTopics ?topics . }
+    OPTIONAL { ?oralHistory hfsco-eco:isDigitized ?digitized . }
+    OPTIONAL { ?oralHistory hfsco-eco:isTranscribed ?transcribed . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q6: 查询风水林（面积、树种、保护等级、调节微气候、庇护聚落）
+# -----------------------------------------------------------------------------
+SELECT ?forest ?label ?area ?coordinate ?mainSpecies ?protectionLevel ?regulatesMicroclimate ?protectsSettlement
+WHERE {
+    ?forest a hfsco-eco:FengShuiForest .
+    ?forest rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?forest hfsco-eco:hasArea ?area . }
+    OPTIONAL { ?forest hfsco:hasCoordinate ?coordinate . }
+    OPTIONAL { ?forest hfsco-eco:hasMainSpecies ?mainSpecies . }
+    OPTIONAL { ?forest hfsco-eco:hasProtectionLevel ?protectionLevel . }
+    OPTIONAL { ?forest hfsco-eco:regulatesMicroclimate ?regulatesMicroclimate . }
+    OPTIONAL { ?forest hfsco-eco:protects ?protectsSettlement . }
+}
+ORDER BY DESC(?area)
+
+
+# -----------------------------------------------------------------------------
+# Q7: 查询祠堂/宗祠（面积、建筑风格、木雕/砖雕/石雕、数字化）
+# -----------------------------------------------------------------------------
+SELECT ?hall ?label ?area ?coordinate ?architectureStyle ?threeCarvings ?digitized ?protection
+WHERE {
+    ?hall a hfsco-eco:AncestralHall .
+    ?hall rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?hall hfsco-eco:hasArea ?area . }
+    OPTIONAL { ?hall hfsco:hasCoordinate ?coordinate . }
+    OPTIONAL { ?hall hfsco-eco:hasArchitectureStyle ?architectureStyle . }
+    OPTIONAL { ?hall hfsco-eco:hasThreeCarvings ?threeCarvings . }
+    OPTIONAL { ?hall hfsco-eco:isDigitized ?digitized . }
+    OPTIONAL { ?hall hfsco-eco:hasProtectionLevel ?protection . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q8: 查询非遗项目（级别、传承人、地点、濒危程度、保护措施）
+# -----------------------------------------------------------------------------
+SELECT ?ich ?label ?level ?inheritors ?location ?endangerment ?protectionMeasures ?representativeWorks
+WHERE {
+    ?ich a hfsco-eco:IntangibleCulturalHeritage .
+    ?ich rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?ich hfsco-eco:hasLevel ?level . }
+    OPTIONAL { ?ich hfsco-eco:hasInheritor ?inheritors . }
+    OPTIONAL { ?ich hfsco-eco:hasLocation ?location . }
+    OPTIONAL { ?ich hfsco-eco:hasEndangerment ?endangerment . }
+    OPTIONAL { ?ich hfsco-eco:hasProtectionMeasures ?protectionMeasures . }
+    OPTIONAL { ?ich hfsco-eco:hasRepresentativeWorks ?representativeWorks . }
+}
+ORDER BY ?level ?label
+
+
+# -----------------------------------------------------------------------------
+# Q9: 查询集体记忆载体（类型、内容主题、传承方式）
+# -----------------------------------------------------------------------------
+SELECT ?memory ?label ?carriers ?themes ?transmissionMethods ?community
+WHERE {
+    ?memory a hfsco-eco:CollectiveMemory .
+    ?memory rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?memory hfsco-eco:hasCarriers ?carriers . }
+    OPTIONAL { ?memory hfsco-eco:hasThemes ?themes . }
+    OPTIONAL { ?memory hfsco-eco:hasTransmissionMethods ?transmissionMethods . }
+    OPTIONAL { ?memory hfsco-eco:hasCommunity ?community . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q10: 查询治理模式（自治章程、宗族调解、合作社、财务公开）
+# -----------------------------------------------------------------------------
+SELECT ?governance ?label ?model ?hasCharter ?hasMediation ?hasCooperative ?financialPublic ?affairPublic
+WHERE {
+    ?governance a hfsco-eco:Governance .
+    ?governance rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?governance hfsco-eco:hasModel ?model . }
+    OPTIONAL { ?governance hfsco-eco:hasCharter ?hasCharter . }
+    OPTIONAL { ?governance hfsco-eco:hasMediation ?hasMediation . }
+    OPTIONAL { ?governance hfsco-eco:hasCooperative ?hasCooperative . }
+    OPTIONAL { ?governance hfsco-eco:hasFinancialPublic ?financialPublic . }
+    OPTIONAL { ?governance hfsco-eco:hasAffairPublic ?affairPublic . }
+}
+ORDER BY ?label
+
+
+# -----------------------------------------------------------------------------
+# Q11: 查询生态系统服务（类型、价值、受益群体、可持续性指标）
+# -----------------------------------------------------------------------------
+SELECT ?service ?label ?type ?value ?beneficiaries ?sustainabilityIndicators
+WHERE {
+    ?service a hfsco-eco:EcosystemService .
+    ?service rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?service hfsco-eco:hasType ?type . }
+    OPTIONAL { ?service hfsco-eco:hasValue ?value . }
+    OPTIONAL { ?service hfsco-eco:hasBeneficiaries ?beneficiaries . }
+    OPTIONAL { ?service hfsco-eco:hasSustainabilityIndicators ?sustainabilityIndicators . }
+}
+ORDER BY ?type ?label
+
+
+# -----------------------------------------------------------------------------
+# Q12: 查询产业模式（文旅/农业/手工业、关联非遗、收入、就业）
+# -----------------------------------------------------------------------------
+SELECT ?industry ?label ?type ?relatedICH ?revenue ?employment ?sustainability
+WHERE {
+    ?industry a hfsco-eco:IndustryPattern .
+    ?industry rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?industry hfsco-eco:hasType ?type . }
+    OPTIONAL { ?industry hfsco-eco:hasRelatedICH ?relatedICH . }
+    OPTIONAL { ?industry hfsco-eco:hasRevenue ?revenue . }
+    OPTIONAL { ?industry hfsco-eco:hasEmployment ?employment . }
+    OPTIONAL { ?industry hfsco-eco:hasSustainability ?sustainability . }
+}
+ORDER BY ?type ?label
+
+
+# -----------------------------------------------------------------------------
+# Q13: 心理安全感/场所依恋/归属感/认同感/社群凝聚力/社会资本/信任/互助/自治
+# -----------------------------------------------------------------------------
+SELECT ?construct ?label ?type ?definition ?measurementIndicators ?relatedConstructs
+WHERE {
+    ?construct a ?type .
+    FILTER (?type IN (hfsco-eco:PsychologicalSecurity, hfsco-eco:PlaceAttachment, hfsco-eco:Belongingness, 
+                      hfsco-eco:Identity, hfsco-eco:SocialCohesion, hfsco-eco:SocialCapital, 
+                      hfsco-eco:Trust, hfsco-eco:MutualAid, hfsco-eco:SelfGovernance))
+    ?construct rdfs:label ?label .
+    FILTER (LANG(?label) = 'zh' || LANG(?label) = 'en')
+    OPTIONAL { ?construct rdfs:comment ?definition . FILTER (LANG(?definition) = 'zh') }
+    OPTIONAL { ?construct hfsco-eco:hasMeasurementIndicators ?measurementIndicators . }
+    OPTIONAL { ?construct hfsco-eco:hasRelatedConstruct ?relatedConstructs . }
+}
+ORDER BY ?type ?label

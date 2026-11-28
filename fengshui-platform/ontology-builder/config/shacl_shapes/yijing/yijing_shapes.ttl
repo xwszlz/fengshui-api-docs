@@ -1,0 +1,393 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> .
+@prefix hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#> .
+@prefix hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#> .
+@prefix hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix geo: <http://www.opengis.net/ont/geo#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix shacl: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================
+# 易学时空本体 SHACL 约束形状 (Yijing Spatiotemporal SHACL Shapes)
+# 来源：《周易》《葬书》《青囊经》《青囊奥语》《地理千金赋》《地理入门指掌诀》
+# ============================================================
+
+# ============================================================
+# 1. 元运约束
+# ============================================================
+
+hfsco-yj:YuanYunShape a shacl:NodeShape ;
+    rdfs:label "元运形状约束"@zh, "YuanYun Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:YuanYun ;
+    shacl:property [
+        shacl:path hfsco-yj:hasGuaQi ;
+        shacl:minCount 1 ;
+        shacl:message "每个元运必须关联至少一个卦气"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:label ;
+        shacl:minCount 2 ;
+        shacl:message "元运必须有中英文双语标签"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path dcterms:source ;
+        shacl:minCount 1 ;
+        shacl:message "元运必须标注文献来源"@zh ;
+    ] .
+
+# ============================================================
+# 2. 卦气约束
+# ============================================================
+
+hfsco-yj:GuaQiShape a shacl:NodeShape ;
+    rdfs:label "卦气形状约束"@zh, "GuaQi Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:GuaQi ;
+    shacl:property [
+        shacl:path rdfs:label ;
+        shacl:minCount 2 ;
+        shacl:message "卦气必须有中英文双语标签"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiQuality ;
+        shacl:message "卦气必须是风水质量的子类"@zh ;
+    ] .
+
+# ============================================================
+# 3. 纳甲约束
+# ============================================================
+
+hfsco-yj:NaJiaShape a shacl:NodeShape ;
+    rdfs:label "纳甲形状约束"@zh, "NaJia Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:NaJia ;
+    shacl:property [
+        shacl:path rdfs:label ;
+        shacl:minCount 2 ;
+        shacl:message "纳甲必须有中英文双语标签"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiProcess ;
+        shacl:message "纳甲必须是风水过程的子类"@zh ;
+    ] .
+
+# ============================================================
+# 4. 河图洛书约束
+# ============================================================
+
+hfsco-yj:HeTuLuoShuShape a shacl:NodeShape ;
+    rdfs:label "河图洛书形状约束"@zh, "HeTuLuoShu Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:HeTuLuoShu ;
+    shacl:property [
+        shacl:path rdfs:label ;
+        shacl:minCount 2 ;
+        shacl:message "河图洛书必须有中英文双语标签"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "河图洛书必须是风水实体的子类"@zh ;
+    ] .
+
+# ============================================================
+# 5. 九宫约束
+# ============================================================
+
+hfsco-yj:JiuGongShape a shacl:NodeShape ;
+    rdfs:label "九宫形状约束"@zh, "JiuGong Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:JiuGong ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-yj:HeTuLuoShu ;
+        shacl:message "九宫必须是河图洛书的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:label ;
+        shacl:minCount 2 ;
+        shacl:message "九宫必须有中英文双语标签"@zh ;
+    ] .
+
+# ============================================================
+# 6. 紫白飞星约束
+# ============================================================
+
+hfsco-yj:ZiBaiFeiXingShape a shacl:NodeShape ;
+    rdfs:label "紫白飞星形状约束"@zh, "ZiBaiFeiXing Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:ZiBaiFeiXing ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-yj:JiuGong ;
+        shacl:message "紫白飞星必须是九宫的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-yj:fliesTo ;
+        shacl:minCount 1 ;
+        shacl:message "飞星必须有飞布目标宫位"@zh ;
+    ] .
+
+# ============================================================
+# 7. 玄空飞星约束
+# ============================================================
+
+hfsco-yj:XuanKongFeiXingShape a shacl:NodeShape ;
+    rdfs:label "玄空飞星形状约束"@zh, "XuanKongFeiXing Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:XuanKongFeiXing ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-yj:ZiBaiFeiXing ;
+        shacl:message "玄空飞星必须是紫白飞星的子类"@zh ;
+    ] .
+
+# ============================================================
+# 8. 二十四山约束
+# ============================================================
+
+hfsco-yj:ErShiSiShanShape a shacl:NodeShape ;
+    rdfs:label "二十四山形状约束"@zh, "ErShiSiShan Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:ErShiSiShan ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-yj:NaJia ;
+        shacl:message "二十四山必须是纳甲的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:label ;
+        shacl:minCount 2 ;
+        shacl:message "二十四山必须有中英文双语标签"@zh ;
+    ] ;
+    shacl:sparql [
+        shacl:message "二十四山实例命名需符合规范"@zh ;
+        shacl:select "PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> SELECT $this WHERE { $this a hfsco-yj:ErShiSiShan . FILTER (!REGEX(STR($this), '^(艮山坤向|坤山艮向|震山巽向|巽山震向|离山坎向|坎山离向|乾山兑向|兑山乾向|子山午向|午山子向|丑山未向|未山丑向|寅山申向|申山寅向|卯山酉向|酉山卯向|辰山戌向|戌山辰向|巳山亥向|亥山巳向|庚山甲向|甲山庚向|辛山乙向|乙山辛向|壬山丙向|丙山壬向|癸山丁向|丁山癸向)$')) }" ;
+    ] .
+
+# ============================================================
+# 9. 三元九运约束
+# ============================================================
+
+hfsco-yj:SanYuanJiuYunShape a shacl:NodeShape ;
+    rdfs:label "三元九运形状约束"@zh, "SanYuanJiuYun Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:SanYuanJiuYun ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-yj:YuanYun ;
+        shacl:message "三元九运必须是元运的子类"@zh ;
+    ] .
+
+# ============================================================
+# 10. 明堂约束
+# ============================================================
+
+hfsco-yj:MingTangShape a shacl:NodeShape ;
+    rdfs:label "明堂形状约束"@zh, "MingTang Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:MingTang ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Landform ;
+        shacl:message "明堂必须是地形单元的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco:hasCoordinate ;
+        shacl:minCount 1 ;
+        shacl:message "明堂必须有坐标"@zh ;
+    ] .
+
+# ============================================================
+# 11. 朝案约束
+# ============================================================
+
+hfsco-yj:ChaoAnShape a shacl:NodeShape ;
+    rdfs:label "朝案形状约束"@zh, "ChaoAn Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:ChaoAn ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Landform ;
+        shacl:message "朝案必须是地形单元的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco:hasCoordinate ;
+        shacl:minCount 1 ;
+        shacl:message "朝案必须有坐标"@zh ;
+    ] .
+
+# ============================================================
+# 12. 水口约束
+# ============================================================
+
+hfsco-yj:ShuiKouShape a shacl:NodeShape ;
+    rdfs:label "水口形状约束"@zh, "ShuiKou Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:ShuiKou ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:HydrologyFeature ;
+        shacl:message "水口必须是水文要素的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco:hasCoordinate ;
+        shacl:minCount 1 ;
+        shacl:message "水口必须有坐标"@zh ;
+    ] .
+
+# ============================================================
+# 13. 龙脉约束
+# ============================================================
+
+hfsco-yj:LongMaiShape a shacl:NodeShape ;
+    rdfs:label "龙脉形状约束"@zh, "LongMai Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:LongMai ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Landform ;
+        shacl:message "龙脉必须是地形单元的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-yj:originatesFrom ;
+        shacl:maxCount 1 ;
+        shacl:message "龙脉最多有一个源头"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco:hasCoordinate ;
+        shacl:minCount 1 ;
+        shacl:message "龙脉必须有坐标"@zh ;
+    ] .
+
+# ============================================================
+# 14. 穴场约束 (核心)
+# ============================================================
+
+hfsco-yj:XueChangShape a shacl:NodeShape ;
+    rdfs:label "穴场形状约束"@zh, "XueChang Shape Constraint"@en ;
+    shacl:targetClass hfsco-yj:XueChang ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Landform ;
+        shacl:message "穴场必须是地形单元的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-yj:faces ;
+        shacl:minCount 1 ;
+        shacl:message "穴场必须有坐向"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-yj:hasMingTang ;
+        shacl:minCount 1 ;
+        shacl:message "穴场必须有明堂"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-yj:hasShuiKou ;
+        shacl:minCount 1 ;
+        shacl:message "穴场必须有水口"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-yj:hasChaoAn ;
+        shacl:minCount 1 ;
+        shacl:message "穴场必须有朝案"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco:hasCoordinate ;
+        shacl:minCount 1 ;
+        shacl:message "穴场必须有坐标"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco:hasAuspiciousnessLevel ;
+        shacl:minCount 1 ;
+        shacl:message "穴场必须有吉凶等级"@zh ;
+    ] .
+
+# ============================================================
+# 15. 关系域范围约束
+# ============================================================
+
+hfsco-yj:HasGuaQiDomainRange a shacl:NodeShape ;
+    rdfs:label "hasGuaQi 域范围约束"@zh, "hasGuaQi Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:hasGuaQi ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:YuanYun ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:GuaQi ;
+    ] .
+
+hfsco-yj:FliesToDomainRange a shacl:NodeShape ;
+    rdfs:label "fliesTo 域范围约束"@zh, "fliesTo Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:fliesTo ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:ZiBaiFeiXing ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:JiuGong ;
+    ] .
+
+hfsco-yj:FacesDomainRange a shacl:NodeShape ;
+    rdfs:label "faces 域范围约束"@zh, "faces Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:faces ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:XueChang ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:ErShiSiShan ;
+    ] .
+
+hfsco-yj:HasShuiKouDomainRange a shacl:NodeShape ;
+    rdfs:label "hasShuiKou 域范围约束"@zh, "hasShuiKou Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:hasShuiKou ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:XueChang ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:ShuiKou ;
+    ] .
+
+hfsco-yj:HasChaoAnDomainRange a shacl:NodeShape ;
+    rdfs:label "hasChaoAn 域范围约束"@zh, "hasChaoAn Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:hasChaoAn ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:XueChang ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:ChaoAn ;
+    ] .
+
+hfsco-yj:HasMingTangDomainRange a shacl:NodeShape ;
+    rdfs:label "hasMingTang 域范围约束"@zh, "hasMingTang Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:hasMingTang ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:XueChang ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:MingTang ;
+    ] .
+
+hfsco-yj:OriginatesFromDomainRange a shacl:NodeShape ;
+    rdfs:label "originatesFrom 域范围约束"@zh, "originatesFrom Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-yj:originatesFrom ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-yj:LongMai ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-yj:LongMai ;
+    ] .

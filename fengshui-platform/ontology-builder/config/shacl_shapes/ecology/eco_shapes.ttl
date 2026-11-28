@@ -1,0 +1,302 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> .
+@prefix hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#> .
+@prefix hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#> .
+@prefix hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix geo: <http://www.opengis.net/ont/geo#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix shacl: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================
+# 人文生态本体 SHACL 约束形状 (Human Ecology SHACL Shapes)
+# 来源：田野调查笔记/族谱/口述史/统计年鉴/心理量表/访谈录音/社会学/人类学/环境心理学/文化地理学
+# ============================================================
+
+# ============================================================
+# 1. 聚落约束
+# ============================================================
+
+hfsco-eco:SettlementShape a shacl:NodeShape ;
+    rdfs:label "聚落形状约束"@zh, "Settlement Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:Settlement ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "聚落必须是风水实体的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:HumanLandscape ;
+        shacl:message "聚落必须对应地理人文景观"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-eco:hasCollectiveMemory ;
+        shacl:minCount 1 ;
+        shacl:message "聚落必须有集体记忆"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-eco:hasIndustryPattern ;
+        shacl:minCount 1 ;
+        shacl:message "聚落必须有产业形态"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-eco:hasPsychologicalSecurity ;
+        shacl:minCount 1 ;
+        shacl:message "聚落必须有心理安全感评估"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-eco:hasSocialCohesion ;
+        shacl:minCount 1 ;
+        shacl:message "聚落必须有社群凝聚力评估"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-eco:hasPlaceIdentity ;
+        shacl:minCount 1 ;
+        shacl:message "聚落必须有场所认同"@zh ;
+    ] .
+
+# ============================================================
+# 2. 族群约束
+# ============================================================
+
+hfsco-eco:ClanShape a shacl:NodeShape ;
+    rdfs:label "族群形状约束"@zh, "Clan Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:Clan ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "族群必须是风水实体的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path hfsco-eco:inheritsCulturalHeritage ;
+        shacl:minCount 1 ;
+        shacl:message "族群必须传承文化遗产"@zh ;
+    ] .
+
+# ============================================================
+# 3. 姓氏约束
+# ============================================================
+
+hfsco-eco:SurnameShape a shacl:NodeShape ;
+    rdfs:label "姓氏形状约束"@zh, "Surname Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:Surname ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "姓氏必须是风水实体的子类"@zh ;
+    ] .
+
+# ============================================================
+# 4. 集体记忆约束
+# ============================================================
+
+hfsco-eco:CollectiveMemoryShape a shacl:NodeShape ;
+    rdfs:label "集体记忆形状约束"@zh, "CollectiveMemory Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:CollectiveMemory ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "集体记忆必须是风水实体的子类"@zh ;
+    ] .
+
+# ============================================================
+# 5. 产业形态约束
+# ============================================================
+
+hfsco-eco:IndustryPatternShape a shacl:NodeShape ;
+    rdfs:label "产业形态形状约束"@zh, "IndustryPattern Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:IndustryPattern ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "产业形态必须是风水实体的子类"@zh ;
+    ] .
+
+# ============================================================
+# 6. 心理安全感约束
+# ============================================================
+
+hfsco-eco:PsychologicalSecurityShape a shacl:NodeShape ;
+    rdfs:label "心理安全感形状约束"@zh, "PsychologicalSecurity Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:PsychologicalSecurity ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiQuality ;
+        shacl:message "心理安全感必须是风水质量的子类"@zh ;
+    ] .
+
+# ============================================================
+# 7. 社群凝聚力约束
+# ============================================================
+
+hfsco-eco:SocialCohesionShape a shacl:NodeShape ;
+    rdfs:label "社群凝聚力形状约束"@zh, "SocialCohesion Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:SocialCohesion ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiQuality ;
+        shacl:message "社群凝聚力必须是风水质量的子类"@zh ;
+    ] .
+
+# ============================================================
+# 8. 文化遗产约束
+# ============================================================
+
+hfsco-eco:CulturalHeritageShape a shacl:NodeShape ;
+    rdfs:label "文化遗产形状约束"@zh, "CulturalHeritage Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:CulturalHeritage ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "文化遗产必须是风水实体的子类"@zh ;
+    ] .
+
+# ============================================================
+# 9. 社会治理约束
+# ============================================================
+
+hfsco-eco:GovernanceShape a shacl:NodeShape ;
+    rdfs:label "社会治理形状约束"@zh, "Governance Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:Governance ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiProcess ;
+        shacl:message "社会治理必须是风水过程的子类"@zh ;
+    ] .
+
+# ============================================================
+# 10. 生态系统服务约束
+# ============================================================
+
+hfsco-eco:EcosystemServiceShape a shacl:NodeShape ;
+    rdfs:label "生态系统服务形状约束"@zh, "EcosystemService Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:EcosystemService ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiQuality ;
+        shacl:message "生态系统服务必须是风水质量的子类"@zh ;
+    ] .
+
+# ============================================================
+# 11. 场所认同约束
+# ============================================================
+
+hfsco-eco:PlaceIdentityShape a shacl:NodeShape ;
+    rdfs:label "场所认同形状约束"@zh, "PlaceIdentity Shape Constraint"@en ;
+    shacl:targetClass hfsco-eco:PlaceIdentity ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-eco:PsychologicalSecurity ;
+        shacl:message "场所认同必须是心理安全感的子类"@zh ;
+    ] .
+
+# ============================================================
+# 12. 关系域范围约束
+# ============================================================
+
+hfsco-eco:HasCollectiveMemoryDomainRange a shacl:NodeShape ;
+    rdfs:label "hasCollectiveMemory 域范围约束"@zh, "hasCollectiveMemory Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:hasCollectiveMemory ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Settlement ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:CollectiveMemory ;
+    ] .
+
+hfsco-eco:HasIndustryPatternDomainRange a shacl:NodeShape ;
+    rdfs:label "hasIndustryPattern 域范围约束"@zh, "hasIndustryPattern Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:hasIndustryPattern ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Settlement ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:IndustryPattern ;
+    ] .
+
+hfsco-eco:HasPsychologicalSecurityDomainRange a shacl:NodeShape ;
+    rdfs:label "hasPsychologicalSecurity 域范围约束"@zh, "hasPsychologicalSecurity Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:hasPsychologicalSecurity ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Settlement ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:PsychologicalSecurity ;
+    ] .
+
+hfsco-eco:HasSocialCohesionDomainRange a shacl:NodeShape ;
+    rdfs:label "hasSocialCohesion 域范围约束"@zh, "hasSocialCohesion Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:hasSocialCohesion ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Settlement ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:SocialCohesion ;
+    ] .
+
+hfsco-eco:InheritsCulturalHeritageDomainRange a shacl:NodeShape ;
+    rdfs:label "inheritsCulturalHeritage 域范围约束"@zh, "inheritsCulturalHeritage Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:inheritsCulturalHeritage ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Clan ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:CulturalHeritage ;
+    ] .
+
+hfsco-eco:GovernsDomainRange a shacl:NodeShape ;
+    rdfs:label "governs(eco) 域范围约束"@zh, "governs Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:governs ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Governance ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:Settlement ;
+    ] .
+
+hfsco-eco:ProvidesEcosystemServiceDomainRange a shacl:NodeShape ;
+    rdfs:label "providesEcosystemService 域范围约束"@zh, "providesEcosystemService Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:providesEcosystemService ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-geo:HumanLandscape ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:EcosystemService ;
+    ] .
+
+hfsco-eco:HasPlaceIdentityDomainRange a shacl:NodeShape ;
+    rdfs:label "hasPlaceIdentity 域范围约束"@zh, "hasPlaceIdentity Domain Range Constraint"@en ;
+    shacl:targetClass hfsco-eco:hasPlaceIdentity ;
+    shacl:property [
+        shacl:path rdfs:domain ;
+        shacl:hasValue hfsco-eco:Settlement ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:range ;
+        shacl:hasValue hfsco-eco:PlaceIdentity ;
+    ] .
