@@ -1,0 +1,374 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> .
+@prefix hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================
+# 易学时空领域实例
+# ============================================================
+
+# 元运实例
+hfsco-yj:yuan-yun-1 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "First Yuan Yun"@en, "一元运"@zh ;
+    rdfs:comment "上元一运 (1864-1883)，坎卦当令，北方旺"@zh ;
+    hfsco:hasTimeRange "1864-02-04/1884-02-03" .
+
+hfsco-yj:yuan-yun-2 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Second Yuan Yun"@en, "二元运"@zh ;
+    rdfs:comment "上元二运 (1884-1903)，坤卦当令，西南方旺"@zh ;
+    hfsco:hasTimeRange "1884-02-04/1904-02-03" .
+
+hfsco-yj:yuan-yun-3 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Third Yuan Yun"@en, "三元运"@zh ;
+    rdfs:comment "上元三运 (1904-1923)，震卦当令，东方旺"@zh ;
+    hfsco:hasTimeRange "1904-02-04/1924-02-03" .
+
+hfsco-yj:yuan-yun-4 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Fourth Yuan Yun"@en, "四元运"@zh ;
+    rdfs:comment "中元四运 (1924-1943)，巽卦当令，东南方旺"@zh ;
+    hfsco:hasTimeRange "1924-02-04/1944-02-03" .
+
+hfsco-yj:yuan-yun-5 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Fifth Yuan Yun"@en, "五元运"@zh ;
+    rdfs:comment "中元五运 (1944-1963)，中宫旺，中央旺"@zh ;
+    hfsco:hasTimeRange "1944-02-04/1964-02-03" .
+
+hfsco-yj:yuan-yun-6 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Sixth Yuan Yun"@en, "六元运"@zh ;
+    rdfs:comment "中元六运 (1964-1983)，乾卦当令，西北方旺"@zh ;
+    hfsco:hasTimeRange "1964-02-04/1984-02-03" .
+
+hfsco-yj:yuan-yun-7 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Seventh Yuan Yun"@en, "七元运"@zh ;
+    rdfs:comment "下元七运 (1984-2003)，兑卦当令，西方旺"@zh ;
+    hfsco:hasTimeRange "1984-02-04/2004-02-03" .
+
+hfsco-yj:yuan-yun-8 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Eighth Yuan Yun"@en, "八元运"@zh ;
+    rdfs:comment "下元八运 (2004-2023)，艮卦当令，东北方旺"@zh ;
+    hfsco:hasTimeRange "2004-02-04/2024-02-03" .
+
+hfsco-yj:yuan-yun-9 a hfsco-yj:YuanYun, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Ninth Yuan Yun"@en, "九元运"@zh ;
+    rdfs:comment "下元九运 (2024-2043)，离卦当令，南方旺"@zh ;
+    hfsco:hasTimeRange "2024-02-04/2044-02-03" .
+
+# 卦气实例
+hfsco-yj:gua-qi-kan a hfsco-yj:GuaQi, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Kan Gua Qi"@en, "坎卦气"@zh ;
+    rdfs:comment "坎卦对应的时空气场，主水、主北、主冬、主肾"@zh ;
+    hfsco-yj:associatedYuanYun hfsco-yj:yuan-yun-1 ;
+    hfsco-yj:associatedDirection "北" ;
+    hfsco-yj:associatedSeason "冬" .
+
+hfsco-yj:gua-qi-gen a hfsco-yj:GuaQi, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Gen Gua Qi"@en, "艮卦气"@zh ;
+    rdfs:comment "艮卦对应的时空气场，主山、主东北、主冬春之交、主手指脾胃"@zh ;
+    hfsco-yj:associatedYuanYun hfsco-yj:yuan-yun-8 ;
+    hfsco-yj:associatedDirection "东北" ;
+    hfsco-yj:associatedSeason "冬春之交" .
+
+hfsco-yj:gua-qi-li a hfsco-yj:GuaQi, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Li Gua Qi"@en, "离卦气"@zh ;
+    rdfs:comment "离卦对应的时空气场，主火、主南、主夏、主心眼"@zh ;
+    hfsco-yj:associatedYuanYun hfsco-yj:yuan-yun-9 ;
+    hfsco-yj:associatedDirection "南" ;
+    hfsco-yj:associatedSeason "夏" .
+
+# 纳甲实例 - 部分关键示例
+hfsco-yj:jia-zi a hfsco-yj:NaJia, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Jia Zi"@en, "甲子"@zh ;
+    rdfs:comment "六十甲子首位，甲木子水，纳音金，水中金"@zh ;
+    hfsco-yj:heavenlyStem "甲" ;
+    hfsco-yj:earthlyBranch "子" ;
+    hfsco-yj:naYin "海中金" ;
+    hfsco-yj:element "水" .
+
+hfsco-yj:yi-chou a hfsco-yj:NaJia, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Yi Chou"@en, "乙丑"@zh ;
+    rdfs:comment "六十甲子第二，乙木丑土，纳音金，海中金"@zh ;
+    hfsco-yj:heavenlyStem "乙" ;
+    hfsco-yj:earthlyBranch "丑" ;
+    hfsco-yj:naYin "海中金" ;
+    hfsco-yj:element "土" .
+
+hfsco-yj:bing-yin a hfsco-yj:NaJia, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Bing Yin"@en, "丙寅"@zh ;
+    rdfs:comment "六十甲子第三，丙火寅木，纳音火，炉中火"@zh ;
+    hfsco-yj:heavenlyStem "丙" ;
+    hfsco-yj:earthlyBranch "寅" ;
+    hfsco-yj:naYin "炉中火" ;
+    hfsco-yj:element "木" .
+
+# 八卦实例
+hfsco-yj:gua-qian a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Qian Gua"@en, "乾卦"@zh ;
+    rdfs:comment "三画全阳，象天，为金，西北，乾三连"@zh ;
+    hfsco-yj:trigram "☰" ;
+    hfsco-yj:element "金" ;
+    hfsco-yj:direction "西北" ;
+    hfsco-yj:family "父" .
+
+hfsco-yj:gua-kun a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Kun Gua"@en, "坤卦"@zh ;
+    rdfs:comment "三画全阴，象地，为土，西南，坤六断"@zh ;
+    hfsco-yj:trigram "☷" ;
+    hfsco-yj:element "土" ;
+    hfsco-yj:direction "西南" ;
+    hfsco-yj:family "母" .
+
+hfsco-yj:gua-zhen a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Zhen Gua"@en, "震卦"@zh ;
+    rdfs:comment "一阳二阴，象雷，为木，正东，震仰盂"@zh ;
+    hfsco-yj:trigram "☳" ;
+    hfsco-yj:element "木" ;
+    hfsco-yj:direction "东" ;
+    hfsco-yj:family "长男" .
+
+hfsco-yj:gua-xun a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Xun Gua"@en, "巽卦"@zh ;
+    rdfs:comment "一阴二阳，象风，为木，东南，巽伏齐"@zh ;
+    hfsco-yj:trigram "☴" ;
+    hfsco-yj:element "木" ;
+    hfsco-yj:direction "东南" ;
+    hfsco-yj:family "长女" .
+
+hfsco-yj:gua-kan a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Kan Gua"@en, "坎卦"@zh ;
+    rdfs:comment "二阳中阴，象水，为水，正北，坎耳满"@zh ;
+    hfsco-yj:trigram "☵" ;
+    hfsco-yj:element "水" ;
+    hfsco-yj:direction "北" ;
+    hfsco-yj:family "中男" .
+
+hfsco-yj:gua-li a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Li Gua"@en, "离卦"@zh ;
+    rdfs:comment "二阴中阳，象火，为火，正南，离目虚"@zh ;
+    hfsco-yj:trigram "☲" ;
+    hfsco-yj:element "火" ;
+    hfsco-yj:direction "南" ;
+    hfsco-yj:family "中女" .
+
+hfsco-yj:gua-gen a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Gen Gua"@en, "艮卦"@zh ;
+    rdfs:comment "二阴一阳，象山，为土，东北，艮覆碗"@zh ;
+    hfsco-yj:trigram "☶" ;
+    hfsco-yj:element "土" ;
+    hfsco-yj:direction "东北" ;
+    hfsco-yj:family "少男" .
+
+hfsco-yj:gua-dui a hfsco-yj:BaGua, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Dui Gua"@en, "兑卦"@zh ;
+    rdfs:comment "二阳一阴，象泽，为金，正西，兑上缺"@zh ;
+    hfsco-yj:trigram "☱" ;
+    hfsco-yj:element "金" ;
+    hfsco-yj:direction "西" ;
+    hfsco-yj:family "少女" .
+
+# 五行实例
+hfsco-yj:wu-xing-wood a hfsco-yj:WuXing, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Wood"@en, "木"@zh ;
+    rdfs:comment "五行之木，主生发、主东、主春、主肝胆、主青色、主酸味"@zh ;
+    hfsco-yj:generates hfsco-yj:wu-xing-fire ;
+    hfsco-yj:overcomes hfsco-yj:wu-xing-earth .
+
+hfsco-yj:wu-xing-fire a hfsco-yj:WuXing, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Fire"@en, "火"@zh ;
+    rdfs:comment "五行之火，主升明、主南、主夏、主心脑、主红色、主苦味"@zh ;
+    hfsco-yj:generates hfsco-yj:wu-xing-earth ;
+    hfsco-yj:overcomes hfsco-yj:wu-xing-metal .
+
+hfsco-yj:wu-xing-earth a hfsco-yj:WuXing, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Earth"@en, "土"@zh ;
+    rdfs:comment "五行之土，主化载、主中央/四季、主脾胃、主黄色、主甜味"@zh ;
+    hfsco-yj:generates hfsco-yj:wu-xing-metal ;
+    hfsco-yj:overcomes hfsco-yj:wu-xing-water .
+
+hfsco-yj:wu-xing-metal a hfsco-yj:WuXing, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Metal"@en, "金"@zh ;
+    rdfs:comment "五行之金，主收敛、主西/西北、主秋、主肺大肠、主白色、主辛味"@zh ;
+    hfsco-yj:generates hfsco-yj:wu-xing-water ;
+    hfsco-yj:overcomes hfsco-yj:wu-xing-wood .
+
+hfsco-yj:wu-xing-water a hfsco-yj:WuXing, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Water"@en, "水"@zh ;
+    rdfs:comment "五行之水，主润下、主北、主冬、主肾膀胱、主黑色、主咸味"@zh ;
+    hfsco-yj:generates hfsco-yj:wu-xing-wood ;
+    hfsco-yj:overcomes hfsco-yj:wu-xing-fire .
+
+# 吉凶等级实例
+hfsco-yj:da-ji a hfsco-yj:DaJi, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Great Auspicious"@en, "大吉"@zh ;
+    rdfs:comment "最高吉级，气场充沛、格局完美、长久昌盛"@zh .
+
+hfsco-yj:ji a hfsco-yj:Ji, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Auspicious"@en, "吉"@zh ;
+    rdfs:comment "吉级，气场和顺、格局良好、可得利益"@zh .
+
+hfsco-yj:ping a hfsco-yj:Ping, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Neutral"@en, "平"@zh ;
+    rdfs:comment "平级，气场平常、无大吉无大凶、安稳度日"@zh .
+
+hfsco-yj:xiong a hfsco-yj:Xiong, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Inauspicious"@en, "凶"@zh ;
+    rdfs:comment "凶级，气场逆乱、格局有缺、多灾少福"@zh .
+
+hfsco-yj:da-xiong a hfsco-yj:DaXiong, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Great Inauspicious"@en, "大凶"@zh ;
+    rdfs:comment "极凶级，气场极衰、格局大破、祸患连连"@zh .
+
+# 二十四山关键实例 - URI 必须符合正则规范
+hfsco-yj:gen-shan-kun-xiang a hfsco-yj:ErShiSiShan, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Gen Mountain Kun Facing"@en, "艮山坤向"@zh ;
+    rdfs:comment "艮山(东北)坐山，坤向(西南)朝向，八运旺山旺向"@zh ;
+    hfsco-yj:mountain "艮" ;
+    hfsco-yj:facing "坤" ;
+    hfsco-yj:period "八运" .
+
+hfsco-yj:kun-shan-gen-xiang a hfsco-yj:ErShiSiShan, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Kun Mountain Gen Facing"@en, "坤山艮向"@zh ;
+    rdfs:comment "坤山(西南)坐山，艮向(东北)朝向，八运零正神"@zh ;
+    hfsco-yj:mountain "坤" ;
+    hfsco-yj:facing "艮" ;
+    hfsco-yj:period "八运" .
+
+hfsco-yj:qian-shan-xun-xiang a hfsco-yj:ErShiSiShan, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Qian Mountain Xun Facing"@en, "乾山巽向"@zh ;
+    rdfs:comment "乾山(西北)坐山，巽向(东南)朝向"@zh ;
+    hfsco-yj:mountain "乾" ;
+    hfsco-yj:facing "巽" ;
+    hfsco-yj:period "六运" .
+
+# 穴场实例
+hfsco-yj:xue-chang-longchuan a hfsco-yj:XueChang, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Ancient Village Acupoint"@en, "龙川古村落穴场"@zh ;
+    rdfs:comment "安徽绩溪龙川村，来龙自黄山，去脉朝安徽南，明堂开阔，水口收紧"@zh ;
+    hfsco-yj:hasAuspiciousnessLevel "大吉" ;
+    hfsco-yj:faces hfsco-yj:gen-shan-kun-xiang ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasElevation "120.5" .
+
+hfsco-yj:xue-chang-xiong-an a hfsco-yj:XueChang, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Xiong'an Startup Area Acupoint"@en, "雄安新区起步区穴场"@zh ;
+    rdfs:comment "河北雄安，来龙自太行，去脉朝渤海，九龙入首，九条微丘廊道汇聚"@zh ;
+    hfsco-yj:hasAuspiciousnessLevel "大吉" ;
+    hfsco-yj:faces hfsco-yj:kun-shan-gen-xiang ;
+    hfsco:hasCoordinate "115.98,39.12" ;
+    hfsco:hasElevation "15.3" .

@@ -1,0 +1,218 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#> .
+@prefix hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================
+# 人文生态领域实例
+# ============================================================
+
+# 聚落实例
+hfsco-eco:settlement-longchuan a hfsco-eco:Settlement, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Ancient Village"@en, "龙川古村落"@zh ;
+    rdfs:comment "安徽绩溪，胡氏宗族聚居，明清建筑保存完好，世界遗产预备名单"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco-eco:hasPopulation "3000"^^xsd:integer ;
+    hfsco-eco:hasSurname "胡" ;
+    hfsco-eco:hasClanHall "胡氏宗祠" ;
+    hfsco-eco:hasFengShuiForest "龙川风水林" .
+
+hfsco-eco:settlement-xidi a hfsco-eco:Settlement, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Xidi Ancient Village"@en, "西递古村落"@zh ;
+    rdfs:comment "安徽黟县，胡氏聚居，世界文化遗产，明清民居建筑群"@zh ;
+    hfsco:hasCoordinate "117.95,29.95" ;
+    hfsco-eco:hasPopulation "1500"^^xsd:integer ;
+    hfsco-eco:hasSurname "胡" ;
+    hfsco-eco:hasClanHall "胡氏宗祠/敬爱堂" ;
+    hfsco-eco:hasFengShuiForest "西递风水林" .
+
+hfsco-eco:settlement-hongcun a hfsco-eco:Settlement, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hongcun Ancient Village"@en, "宏村古村落"@zh ;
+    rdfs:comment "安徽黟县，汪氏聚居，世界文化遗产，牛肠水系/月沼设计精妙"@zh ;
+    hfsco:hasCoordinate "117.98,30.00" ;
+    hfsco-eco:hasPopulation "800"^^xsd:integer ;
+    hfsco-eco:hasSurname "汪" ;
+    hfsco-eco:hasClanHall "汪氏宗祠/承志堂" ;
+    hfsco-eco:hasFengShuiForest "宏村风水林/月沼" .
+
+hfsco-eco:settlement-zhaoxi a hfsco-eco:Settlement, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Zhaoxi Ancient Village"@en, "查济古村落"@zh ;
+    rdfs:comment "安徽绩溪，沙氏聚居，明清建筑/祠堂/古桥/古树保存完整"@zh ;
+    hfsco:hasCoordinate "118.05,29.90" ;
+    hfsco-eco:hasPopulation "500"^^xsd:integer ;
+    hfsco-eco:hasSurname "沙" ;
+    hfsco-eco:hasClanHall "沙氏宗祠/敦本堂" .
+
+# 宗族实例
+hfsco-eco:clan-hu-longchuan a hfsco-eco:Clan, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Hu Clan"@en, "龙川胡氏宗族"@zh ;
+    rdfs:comment "宋代迁入龙川，明清鼎盛，进士众多，族规严整"@zh ;
+    hfsco-eco:hasSurname "胡" ;
+    hfsco-eco:hasFounder "胡旺" ;
+    hfsco-eco:hasGenealogy "龙川胡氏宗谱" ;
+    hfsco-eco:hasClanRules "胡氏家训/族规" .
+
+hfsco-eco:clan-hu-xidi a hfsco-eco:Clan, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Xidi Hu Clan"@en, "西递胡氏宗族"@zh ;
+    rdfs:comment "唐末迁入西递，明清商贾发达，建筑艺术极高"@zh ;
+    hfsco-eco:hasSurname "胡" ;
+    hfsco-eco:hasFounder "胡氏始祖" ;
+    hfsco-eco:hasGenealogy "西递胡氏宗谱" .
+
+# 姓氏实例
+hfsco-eco:surname-hu a hfsco-eco:Surname, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hu Surname"@en, "胡姓"@zh ;
+    rdfs:comment "中国第十三大姓，源自虞舜/周文王/胡国/北方民族改姓"@zh ;
+    hfsco-eco:hasOrigin "虞舜/周文王/胡国" ;
+    hfsco-eco:hasPopulation "1500万+" ;
+    hfsco-eco:hasDistribution "四川/湖北/湖南/安徽/江西/广东" .
+
+hfsco-eco:surname-wang a hfsco-eco:Surname, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Wang Surname"@en, "汪姓"@zh ;
+    rdfs:comment "中国第七十大姓，源自王子/王族/汪芒/少数民族改姓"@zh ;
+    hfsco-eco:hasOrigin "王子/汪芒" ;
+    hfsco-eco:hasPopulation "400万+" ;
+    hfsco-eco:hasDistribution "安徽/浙江/江西/江苏/湖北" .
+
+hfsco-eco:surname-li a hfsco-eco:Surname, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Li Surname"@en, "李姓"@zh ;
+    rdfs:comment "中国第二大姓，源自理氏/老子/李耳/赐姓/少数民族改姓"@zh ;
+    hfsco-eco:hasOrigin "理氏/老子/赐姓" ;
+    hfsco-eco:hasPopulation "1亿+" ;
+    hfsco-eco:hasDistribution "全国分布" .
+
+# 家谱实例
+hfsco-eco:genealogy-hu-longchuan a hfsco-eco:Genealogy, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Hu Clan Genealogy"@en, "龙川胡氏宗谱"@zh ;
+    rdfs:comment "清代修纂，民国续修，新中国后整理，世系/传记/艺文/族规完备"@zh ;
+    hfsco-eco:hasClan hfsco-eco:clan-hu-longchuan ;
+    hfsco-eco:hasVolumes "12"^^xsd:integer ;
+    hfsco-eco:hasRevisionCount "5"^^xsd:integer .
+
+# 口述史实例
+hfsco-eco:oral-history-longchuan a hfsco-eco:OralHistory, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Elder Oral History"@en, "龙川村老人口述史"@zh ;
+    rdfs:comment "30位80岁以上老人口述，含家族历史/风水传说/农耕生活/民俗节庆/抗战记忆"@zh ;
+    hfsco-eco:hasInterviewees "30"^^xsd:integer ;
+    hfsco-eco:hasDuration "50小时" ;
+    hfsco-eco:hasLanguage "徽语/普通话" .
+
+# 风水林实例
+hfsco-eco:fengshui-forest-longchuan a hfsco-eco:FengShuiForest, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Feng Shui Forest"@en, "龙川风水林"@zh ;
+    rdfs:comment "村后护村林，树龄300年以上，乔木灌草复层，生物多样性丰富"@zh ;
+    hfsco:hasCoordinate "118.13,29.86" ;
+    hfsco-eco:hasArea "15"^^xsd:decimal ;
+    hfsco-eco:hasMainSpecies "樟树/枫杨/润楠/阴香/马尾松" ;
+    hfsco-eco:hasProtectionLevel "省级自然保护小区" .
+
+hfsco-eco:fengshui-forest-hongcun a hfsco-eco:FengShuiForest, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hongcun Feng Shui Forest & Moon Pond"@en, "宏村风水林/月沼"@zh ;
+    rdfs:comment "人工水系核心，月沼半月形，南湖长条形，风水林环绕，微气候调节显著"@zh ;
+    hfsco:hasCoordinate "117.99,30.01" ;
+    hfsco-eco:hasArea "8"^^xsd:decimal ;
+    hfsco-eco:hasMainSpecies "杉木/马尾松/茶花/桂花/红枫" ;
+    hfsco-eco:hasProtectionLevel "世界遗产核心区" .
+
+# 祠堂实例
+hfsco-eco:ancestral-hall-longchuan a hfsco-eco:AncestralHall, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Hu Clan Ancestral Hall"@en, "龙川胡氏宗祠"@zh ;
+    rdfs:comment "明代建筑，三进四合院，木雕砖雕石雕三绝，族规家训悬挂"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco-eco:hasArea "2000"^^xsd:decimal ;
+    hfsco-eco:hasArchitectureStyle "徽派三雕/四合院/天井式" .
+
+# 非遗实例
+hfsco-eco:ich-xiangqi a hfsco-eco:IntangibleCulturalHeritage, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hui-style Three Carvings"@en, "徽派砖雕/木雕/石雕三雕技艺"@zh ;
+    rdfs:comment "国家级非遗，安徽黄山地区，建筑装饰核心技艺，传承人稀缺"@zh ;
+    hfsco-eco:hasLevel "国家级" ;
+    hfsco-eco:hasInheritor "胡德松/汪永强/程建华" ;
+    hfsco-eco:hasLocation "安徽黄山/绩溪/黟县/歙县" .
+
+hfsco-eco:ich-huizhou-opera a hfsco-eco:IntangibleCulturalHeritage, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hui Opera"@en, "徽剧"@zh ;
+    rdfs:comment "国家级非遗，京剧前身，安徽/浙江/江西/江苏/上海/福建/台湾流传"@zh ;
+    hfsco-eco:hasLevel "国家级" ;
+    hfsco-eco:hasInheritor "程艳秋/王兰英/韩再芬" ;
+    hfsco-eco:hasLocation "安徽/浙江/江西/江苏/上海" .
+
+# 集体记忆实例
+hfsco-eco:collective-memory-longchuan a hfsco-eco:CollectiveMemory, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Collective Memory"@en, "龙川村集体记忆"@zh ;
+    rdfs:comment "族谱/口述史/风水传说/抗战记忆/商贾传奇/科举荣耀/宗族规训/岁时节庆"@zh ;
+    hfsco-eco:hasCarriers "宗谱/口述/碑刻/家训/祠堂/节庆/民居" .
+
+# 治理实例
+hfsco-eco:governance-longchuan a hfsco-eco:Governance, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Village Self-Governance"@en, "龙川村自治治理"@zh ;
+    rdfs:comment "村民自治章程/村规民约/宗族调解/理事会/监事会/财务公开/事务公开"@zh ;
+    hfsco-eco:hasModel "村民自治+宗族调解+合作社经济" .
+
+# 生态系统服务实例
+hfsco-eco:service-fengshui-forest a hfsco-eco:EcosystemService, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Feng Shui Forest Ecosystem Services"@en, "风水林生态系统服务"@zh ;
+    rdfs:comment "微气候调节/水源涵养/生物多样性/景观美学/文化传承/防风固沙"@zh ;
+    hfsco-eco:hasValue "年均生态价值 200万+ 元" ;
+    hfsco-eco:hasBeneficiaries "村民/游客/区域生态/文化传承" .

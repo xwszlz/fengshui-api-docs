@@ -1,0 +1,245 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> .
+@prefix hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================
+# 精算生存领域实例
+# ============================================================
+
+# 表观遗传时钟实例
+hfsco-act:chinese-grimage-v2 a hfsco-act:ChineseGrimAge, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Chinese-GrimAge v2.0"@en, "Chinese-GrimAge v2.0"@zh ;
+    rdfs:comment "中国人群表观遗传死亡率时钟，基于 CKB/CHARLS 表观组数据训练，C-index 0.87"@zh ;
+    hfsco-act:hasCIndex "0.87"^^xsd:decimal ;
+    hfsco-act:hasTrainingCohort "CKB/CHARLS" ;
+    hfsco-act:hasCpGCount "1030"^^xsd:integer ;
+    hfsco-act:modelVersion "v2.0" .
+
+hfsco-act:pheno-age a hfsco-act:PhenoAge, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "PhenoAge"@en, "PhenoAge"@zh ;
+    rdfs:comment "表型年龄时钟，基于 9 项临床生化指标 + 年龄，反映生理衰老程度"@zh ;
+    hfsco-act:hasCIndex "0.82"^^xsd:decimal ;
+    hfsco-act:hasFeatures "9 临床指标 + 年龄" .
+
+hfsco-act:dunedin-pace a hfsco-act:DunedinPACE, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "DunedinPACE"@en, "DunedinPACE"@zh ;
+    rdfs:comment "衰老速度时钟，基于纵向表观遗传变化，单位：年生理年龄/年历法年龄"@zh ;
+    hfsco-act:hasUnit "生理年/历法年" ;
+    hfsco-act:hasTrainingCohort "Dunedin Study" .
+
+# 寿命表实例
+hfsco-act:china-life-table-7th a hfsco-act:LifeTable, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "China 7th Experience Life Table"@en, "中国第七次经验寿命表 (2019-2021)"@zh ;
+    rdfs:comment "中国精算师协会发布，分男/女/城镇/乡村，含 qx/lx/dx/Tx/ex"@zh ;
+    hfsco-act:hasGender "男/女" ;
+    hfsco-act:hasAreaType "城镇/乡村" ;
+    hfsco-act:hasPeriod "2019-2021" ;
+    hfsco-act:hasSource "中国精算师协会" .
+
+hfsco-act:china-life-table-6th a hfsco-act:LifeTable, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "China 6th Experience Life Table"@en, "中国第六次经验寿命表 (2010-2013)"@zh ;
+    rdfs:comment "分男/女/城镇/乡村，含完整精算函数，定价/储备/偿付能力核心依据"@zh ;
+    hfsco-act:hasGender "男/女" ;
+    hfsco-act:hasAreaType "城镇/乡村" ;
+    hfsco-act:hasPeriod "2010-2013" .
+
+hfsco-act:population-life-table-2020 a hfsco-act:LifeTable, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "China 2020 Population Life Table"@en, "中国 2020 年人口寿命表"@zh ;
+    rdfs:comment "国家统计局发布，第七次人口普查数据编制，全人口非经验寿命表"@zh ;
+    hfsco-act:hasGender "男/女" ;
+    hfsco-act:hasAreaType "全国" ;
+    hfsco-act:hasPeriod "2020" ;
+    hfsco-act:hasSource "国家统计局" .
+
+# 经验率实例
+hfsco-act:exp-mortality-male a hfsco-act:ExperienceMortalityRate, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Male Experience Mortality Rate"@en, "男性经验死亡率 (分年龄/职业/地区/险种)"@zh ;
+    rdfs:comment "基于 1000 万+ 保单经验，分 0-100 岁、15 大职业类别、7 大地理区、6 大险种"@zh ;
+    hfsco-act:hasAgeRange "0-100" ;
+    hfsco-act:hasOccupationClasses "15"^^xsd:integer ;
+    hfsco-act:hasRegions "7"^^xsd:integer ;
+    hfsco-act:hasProducts "寿险/重疾/医疗/年金/意外/万能" .
+
+hfsco-act:exp-morbidity-critical a hfsco-act:ExperienceMorbidityRate, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Critical Illness Experience Morbidity Rate"@en, "重疾经验发病率 (分 25 种重疾/年龄/性别)"@zh ;
+    rdfs:comment "基于行业重疾赔付数据，含恶性肿瘤/急性心梗/脑卒中等 25 种定义重疾"@zh ;
+    hfsco-act:hasConditions "25 种重疾" ;
+    hfsco-act:hasAgeRange "0-80" ;
+    hfsco-act:hasGender "男/女" .
+
+hfsco-act:exp-lapse a hfsco-act:ExperienceLapseRate, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Experience Lapse Rate"@en, "经验退保率 (分险种/保单年限/缴费期/渠道)"@zh ;
+    rdfs:comment "分 1-20 保单年限、趸交/3/5/10/15/20 年缴、代理/银保/网销/电销渠道"@zh ;
+    hfsco-act:hasPolicyYears "1-20" ;
+    hfsco-act:hasPaymentTerms "趸交/3/5/10/15/20" ;
+    hfsco-act:hasChannels "代理/银保/网销/电销" .
+
+# 多状态模型实例
+hfsco-act:msm-healthy-sick-dead a hfsco-act:MultiStateModel, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Healthy-Sick-Dead 3-State Model"@en, "健康-患病-死亡三状态模型"@zh ;
+    rdfs:comment "马尔可夫/半马尔可夫多状态模型，转移强度 μ_01/μ_02/μ_12，用于重疾/医疗/收入保障定价"@zh ;
+    hfsco-act:hasStates "健康/患病/死亡" ;
+    hfsco-act:hasTransitions "健康→患病/健康→死亡/患病→死亡" ;
+    hfsco-act:hasAssumption "马尔可夫/半马尔可夫" .
+
+hfsco-act:msm-care-dependency a hfsco-act:MultiStateModel, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Care Dependency 5-State Model"@en, "自理-轻度失能-中度失能-重度失能-死亡五状态模型"@zh ;
+    rdfs:comment "长护险核心模型，ADL 量表分级，转移强度随年龄/性别/病因变化"@zh ;
+    hfsco-act:hasStates "自理/轻度/中度/重度/死亡" ;
+    hfsco-act:hasTransitions "逐级恶化/跳级恶化/死亡" ;
+    hfsco-act:hasAssumption "非齐次马尔可夫" .
+
+# 储备因子实例
+hfsco-act:reserve-factor-term a hfsco-act:ReserveFactor, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Term Life Net Premium Reserve Factor"@en, "定期寿险净保费储备因子"@zh ;
+    rdfs:comment "基于中国第七次寿命表 + 3.5% 预定利率，分年龄/保险期间/缴费期间"@zh ;
+    hfsco-act:hasProduct "定期寿险" ;
+    hfsco-act:hasInterestRate "3.5%" ;
+    hfsco-act:hasLifeTable "中国第七次寿命表" .
+
+hfsco-act:reserve-factor-whole a hfsco-act:ReserveFactor, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Whole Life Net Premium Reserve Factor"@en, "终身寿险净保费储备因子"@zh ;
+    rdfs:comment "基于中国第七次寿命表 + 3.5% 预定利率，含红利演示/保单贷款/减额交清价值"@zh ;
+    hfsco-act:hasProduct "终身寿险" ;
+    hfsco-act:hasInterestRate "3.5%" ;
+    hfsco-act:hasLifeTable "中国第七次寿命表" .
+
+hfsco-act:reserve-factor-annuity a hfsco-act:ReserveFactor, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Annuity Reserve Factor"@en, "年金险储备因子 (含生存给付/身故给付)"@zh ;
+    rdfs:comment "基于中国第七次寿命表 + 3.0% 预定利率，分即领/延期领/养老年金/教育年金"@zh ;
+    hfsco-act:hasProduct "年金险" ;
+    hfsco-act:hasInterestRate "3.0%" ;
+    hfsco-act:hasLifeTable "中国第七次寿命表" .
+
+# 偿付能力因子实例
+hfsco-act:scr-factor-mortality a hfsco-act:SCRFactor, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Mortality Risk SCR Factor"@en, "死亡风险 SCR 因子 (C-ROSS 第二支柱)"@zh ;
+    rdfs:comment "C-ROSS 二期标准公式，死亡风险冲击 + 长寿风险冲击，分险种/年龄/性别"@zh ;
+    hfsco-act:hasRiskModule "寿险风险/健康险风险" ;
+    hfsco-act:hasShockType "死亡冲击/长寿冲击" .
+
+hfsco-act:scr-factor-lapse a hfsco-act:SCRFactor, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Lapse Risk SCR Factor"@en, "退保风险 SCR 因子 (大规模退保/集中退保)"@zh ;
+    rdfs:comment "C-ROSS 标准公式，退保风险冲击 40%/50% 向上/向下，分险种/保单年限"@zh ;
+    hfsco-act:hasRiskModule "寿险风险/健康险风险" ;
+    hfsco-act:hasShockType "退保率上升/下降/集中退保" .
+
+# 精算假设实例
+hfsco-act:assumption-mortality-improvement a hfsco-act:ActuarialAssumption, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Mortality Improvement Assumption"@en, "死亡率改善假设 (年改善率 1%-2%)"@zh ;
+    rdfs:comment "参考国际经验/中国趋势，分年龄/性别/世代，用于长期储备/偿付能力/定价"@zh ;
+    hfsco-act:hasRate "1%-2% 年改善" ;
+    hfsco-act:hasSource "中国精算师协会/国际经验/自产趋势" .
+
+hfsco-act:assumption-expense-inflation a hfsco-act:ActuarialAssumption, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Expense Inflation Assumption"@en, "费用通胀假设 (CPI + 1%-2%)"@zh ;
+    rdfs:comment "维持费用/获取费用/投资费用分别设定，参考 CPI/工资增长/技术进步"@zh ;
+    hfsco-act:hasRate "CPI + 1%-2%" ;
+    hfsco-act:hasSource "监管指引/公司经验/宏观预测" .
+
+hfsco-act:assumption-investment-return a hfsco-act:ActuarialAssumption, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Investment Return Assumption"@en, "投资收益率假设 (风险自由利率 + 风险溢价)"@zh ;
+    rdfs:comment "分资产类别：国债/地方债/企业债/股票/基金/另类，含违约/流动性/汇率风险"@zh ;
+    hfsco-act:hasRate "风险自由利率 + 风险溢价" ;
+    hfsco-act:hasSource "资产负债管理/战略资产配置/市场前瞻" .
+
+# 精算模型实例
+hfsco-act:model-pricing-term a hfsco-act:ActuarialModel, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Term Life Pricing Model"@en, "定期寿险定价模型 (现金流折现/利润测算)"@zh ;
+    rdfs:comment "Excel/VBA/Python 实现，含风险保费/附加保费/储备/利润测算/敏感性/情景分析"@zh ;
+    hfsco-act:hasLanguage "Python/Excel/VBA" ;
+    hfsco-act:hasFeatures "现金流折现/利润测算/敏感性/情景/蒙特卡洛" .
+
+hfsco-act:model-valuations a hfsco-act:ActuarialModel, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Liability Valuation Model"@en, "责任准备金评估模型 (GPV/最优估计/风险边际)"@zh ;
+    rdfs:comment "Prophet/MoSes/Python 实现，GPV 最优估计 + 风险边际 (CoC 6%)，分险种/币种"@zh ;
+    hfsco-act:hasLanguage "Prophet/MoSes/Python" ;
+    hfsco-act:hasFeatures "GPV/风险边际/CoC 6%/分币种/分险种/并行计算" .
+
+# 生存分析实例
+hfsco-act:survival-cox a hfsco-act:SurvivalModel, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Cox Proportional Hazards Model"@en, "Cox 比例风险模型 (全因/原因别死亡)"@zh ;
+    rdfs:comment "基于 CKB 50 万队列，含 100+ 协变量：人口学/生活方式/生化/基因/表观/环境"@zh ;
+    hfsco-act:hasCohort "CKB" ;
+    hfsco-act:hasCovariates "100+" ;
+    hfsco-act:hasOutcome "全因死亡/心血管死亡/癌症死亡/呼吸死亡" .
+
+hfsco-act:survival-random-forest a hfsco-act:SurvivalModel, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Survival ML Ensemble"@en, "随机生存森林 (RSF) / XGBoost 生存 / SuperLearner 集成"@zh ;
+    rdfs:comment "非线性/交互效应/高维变量选择，C-index 0.87，Level 1A 10/10 通过"@zh ;
+    hfsco-act:hasAlgorithm "RSF/XGBoost/SuperLearner" ;
+    hfsco-act:hasCIndex "0.87"^^xsd:decimal ;
+    hfsco-act:hasLevel1A "10/10" .

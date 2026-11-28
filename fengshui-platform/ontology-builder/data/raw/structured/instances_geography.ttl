@@ -1,0 +1,270 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#> .
+@prefix hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix geo: <http://www.opengis.net/ont/geo#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================
+# 地理环境领域实例
+# ============================================================
+
+# 山体实例
+hfsco-geo:mountain-huangshan a hfsco-geo:Mountain, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Mount Huang"@en, "黄山"@zh ;
+    rdfs:comment "安徽黄山，奇松怪石云海温泉四绝，世界双遗产"@zh ;
+    hfsco:hasCoordinate "118.17,30.13" ;
+    hfsco:hasElevation "1864"^^xsd:decimal ;
+    hfsco-geo:hasGeology "花岗岩" ;
+    hfsco-geo:hasVegetation "亚热带常绿阔叶林/针阔混交林" .
+
+hfsco-geo:mountain-taishan a hfsco-geo:Mountain, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Mount Tai"@en, "泰山"@zh ;
+    rdfs:comment "山东泰山，五岳之首，世界双遗产，人文历史极深厚"@zh ;
+    hfsco:hasCoordinate "117.10,36.25" ;
+    hfsco:hasElevation "1545"^^xsd:decimal ;
+    hfsco-geo:hasGeology "变质岩/花岗岩" ;
+    hfsco-geo:hasVegetation "暖温带落叶阔叶林" .
+
+hfsco-geo:mountain-hengshan a hfsco-geo:Mountain, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Mount Heng"@en, "衡山"@zh ;
+    rdfs:comment "湖南衡山，南岳，七十二峰，祝融峰最高"@zh ;
+    hfsco:hasCoordinate "112.72,27.25" ;
+    hfsco:hasElevation "1300"^^xsd:decimal ;
+    hfsco-geo:hasGeology "花岗岩" ;
+    hfsco-geo:hasVegetation "中亚热带常绿阔叶林" .
+
+# 河流实例
+hfsco-geo:river-yangtze a hfsco-geo:River, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Yangtze River"@en, "长江"@zh ;
+    rdfs:comment "中国第一长河，流经11省市，入海口在上海"@zh ;
+    hfsco:hasCoordinate "121.48,31.23" ;
+    hfsco-geo:hasLength "6300"^^xsd:decimal ;
+    hfsco-geo:hasDrainageArea "1800000"^^xsd:decimal ;
+    hfsco-geo:flowsInto hfsco-geo:sea-east-china .
+
+hfsco-geo:river-yellow a hfsco-geo:River, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Yellow River"@en, "黄河"@zh ;
+    rdfs:comment "中国第二长河，母亲河，流经9省区，入海口在山东东营"@zh ;
+    hfsco:hasCoordinate "118.98,37.45" ;
+    hfsco-geo:hasLength "5464"^^xsd:decimal ;
+    hfsco-geo:hasDrainageArea "752000"^^xsd:decimal ;
+    hfsco-geo:flowsInto hfsco-geo:sea-bohai .
+
+hfsco-geo:river-huai a hfsco-geo:River, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Huai River"@en, "淮河"@zh ;
+    rdfs:comment "秦淮分界线，流经河南安徽江苏，入长江/入海"@zh ;
+    hfsco:hasCoordinate "119.25,33.50" ;
+    hfsco-geo:hasLength "1000"^^xsd:decimal ;
+    hfsco-geo:hasDrainageArea "270000"^^xsd:decimal ;
+    hfsco-geo:flowsInto hfsco-geo:river-yangtze .
+
+# 湖泊实例
+hfsco-geo:lake-tai a hfsco-geo:Lake, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Lake Tai"@en, "太湖"@zh ;
+    rdfs:comment "中国第三大淡水湖，江苏浙江交界，水系复杂"@zh ;
+    hfsco:hasCoordinate "120.22,31.16" ;
+    hfsco-geo:hasArea "2338"^^xsd:decimal ;
+    hfsco-geo:hasWaterQuality "Ⅳ类" .
+
+hfsco-geo:lake-poyang a hfsco-geo:Lake, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Lake Poyang"@en, "鄱阳湖"@zh ;
+    rdfs:comment "中国第一大淡水湖，江西，枯水期草原、丰水期汪洋"@zh ;
+    hfsco:hasCoordinate "116.00,29.20" ;
+    hfsco-geo:hasArea "3500"^^xsd:decimal ;
+    hfsco-geo:hasWaterQuality "Ⅱ类" .
+
+# 关口实例
+hfsco-geo:pass-shanghaiguan a hfsco-geo:Pass, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Shanhai Pass"@en, "山海关"@zh ;
+    rdfs:comment "长城东端起点，万里长城第一关，渤海之滨"@zh ;
+    hfsco:hasCoordinate "119.75,40.01" ;
+    hfsco:hasElevation "10"^^xsd:decimal .
+
+hfsco-geo:pass-jiayuguan a hfsco-geo:Pass, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Jiayu Pass"@en, "嘉峪关"@zh ;
+    rdfs:comment "长城西端终点，天下第一雄关，丝路咽喉"@zh ;
+    hfsco:hasCoordinate "98.28,39.82" ;
+    hfsco:hasElevation "1412"^^xsd:decimal .
+
+# 盆地实例
+hfsco-geo:basin-sichuan a hfsco-geo:Basin, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Sichuan Basin"@en, "四川盆地"@zh ;
+    rdfs:comment "中国四大盆地之一，紫色地貌，农业发达"@zh ;
+    hfsco:hasCoordinate "104.06,30.67" ;
+    hfsco-geo:hasArea "200000"^^xsd:decimal .
+
+hfsco-geo:basin-qaidam a hfsco-geo:Basin, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Qaidam Basin"@en, "柴达木盆地"@zh ;
+    rdfs:comment "中国四大盆地之一，高海拔，盐湖资源丰富"@zh ;
+    hfsco:hasCoordinate "95.00,37.00" ;
+    hfsco-geo:hasArea "250000"^^xsd:decimal .
+
+# 平原实例
+hfsco-geo:plain-north-china a hfsco-geo:Plain, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "North China Plain"@en, "华北平原"@zh ;
+    rdfs:comment "中国最大平原，黄河冲积而成，人口稠密"@zh ;
+    hfsco:hasCoordinate "116.40,39.90" ;
+    hfsco-geo:hasArea "300000"^^xsd:decimal .
+
+hfsco-geo:plain-yangtze-delta a hfsco-geo:Plain, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Yangtze Delta Plain"@en, "长江三角洲平原"@zh ;
+    rdfs:comment "中国经济最发达地区，河网密布，水乡泽国"@zh ;
+    hfsco:hasCoordinate "121.47,31.23" ;
+    hfsco-geo:hasArea "100000"^^xsd:decimal .
+
+# 海域实例
+hfsco-geo:sea-east-china a hfsco-geo:Sea, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "East China Sea"@en, "东海"@zh ;
+    rdfs:comment "中国边缘海，渔业资源丰富，油气资源潜力大"@zh ;
+    hfsco:hasCoordinate "125.00,30.00" .
+
+hfsco-geo:sea-bohai a hfsco-geo:Sea, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Bohai Sea"@en, "渤海"@zh ;
+    rdfs:comment "中国内海，环渤海经济圈核心，石油资源丰富"@zh ;
+    hfsco:hasCoordinate "119.00,38.00" .
+
+# 地质断层实例
+hfsco-geo:fault-tancheng-lujiang a hfsco-geo:Fault, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Tancheng-Lujiang Fault Zone"@en, "郯庐断裂带"@zh ;
+    rdfs:comment "中国东部最大断裂带，南北走向，贯穿华东"@zh ;
+    hfsco:hasCoordinate "118.00,32.00" ;
+    hfsco-geo:hasLength "2400"^^xsd:decimal .
+
+# 喀斯特地貌实例
+hfsco-geo:karst-guilin a hfsco-geo:Karst, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Guilin Karst"@en, "桂林喀斯特"@zh ;
+    rdfs:comment "世界自然遗产，峰林漓江，喀斯特地貌教科书"@zh ;
+    hfsco:hasCoordinate "110.28,25.27" ;
+    hfsco-geo:hasRockType "石灰岩" .
+
+# 丹霞地貌实例
+hfsco-geo:danxia-chishui a hfsco-geo:Danxia, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Chishui Danxia"@en, "赤水丹霞"@zh ;
+    rdfs:comment "世界自然遗产，丹霞地貌典型代表，赤水河畔"@zh ;
+    hfsco:hasCoordinate "105.86,28.17" ;
+    hfsco-geo:hasRockType "红层砂岩砾岩" .
+
+# 冰川实例
+hfsco-geo:glacier-hailuogou a hfsco-geo:Glacier, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hailuogou Glacier"@en, "海螺沟冰川"@zh ;
+    rdfs:comment "贡嘎山东坡，低纬度海洋性冰川，冰川瀑布壮观"@zh ;
+    hfsco:hasCoordinate "101.95,29.58" ;
+    hfsco:hasElevation "2850"^^xsd:decimal ;
+    hfsco-geo:hasArea "3.2"^^xsd:decimal .
+
+# 沙漠实例
+hfsco-geo:desert-taklamakan a hfsco-geo:Desert, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Taklamakan Desert"@en, "塔克拉玛干沙漠"@zh ;
+    rdfs:comment "中国最大沙漠，世界第二大流动沙漠，丝路南道"@zh ;
+    hfsco:hasCoordinate "82.00,39.00" ;
+    hfsco-geo:hasArea "337600"^^xsd:decimal .
+
+# 地热资源实例
+hfsco-geo:geothermal-yangbajing a hfsco-geo:Geothermal, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Yangbajing Geothermal"@en, "羊八井地热"@zh ;
+    rdfs:comment "中国最大高温地热田，西藏当雄，发电/温泉/旅游"@zh ;
+    hfsco:hasCoordinate "90.50,30.10" ;
+    hfsco-geo:hasTemperature "160"^^xsd:decimal ;
+    hfsco-geo:hasCapacity "25"^^xsd:decimal .
+
+# 矿产资源实例
+hfsco-geo:mineral-bayannaoer a hfsco-geo:MineralDeposit, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Bayan Obo Rare Earth Mine"@en, "白云鄂博稀土矿"@zh ;
+    rdfs:comment "世界最大稀土矿床，内蒙古包头，伴生铁铌钍"@zh ;
+    hfsco:hasCoordinate "109.90,41.80" ;
+    hfsco-geo:hasResourceType "稀土/铁/铌/钍" ;
+    hfsco-geo:hasReserve "150000"^^xsd:decimal .
+
+# 农业区划实例
+hfsco-geo:agricultural-region-northeast a hfsco-geo:AgriculturalRegion, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Northeast Plain Agricultural Region"@en, "东北平原农区"@zh ;
+    rdfs:comment "中国重要商品粮基地，黑土地，一熟制，玉米大豆水稻"@zh ;
+    hfsco:hasCoordinate "125.00,45.00" ;
+    hfsco-geo:hasCropSystem "一熟制" ;
+    hfsco-geo:hasMainCrops "玉米/大豆/水稻/小麦" .
+
+hfsco-geo:agricultural-region-jiangnan a hfsco-geo:AgriculturalRegion, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Jiangnan Hilly Agricultural Region"@en, "江南丘陵农区"@zh ;
+    rdfs:comment "双季稻区，茶桑油茶，经济作物发达"@zh ;
+    hfsco:hasCoordinate "119.00,29.00" ;
+    hfsco-geo:hasCropSystem "双季稻" ;
+    hfsco-geo:hasMainCrops "水稻/油菜/茶叶/柑橘/竹子" .

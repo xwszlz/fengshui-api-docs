@@ -1,0 +1,119 @@
+@prefix hfsco: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> .
+@prefix hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#> .
+@prefix hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#> .
+@prefix hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> .
+@prefix hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+
+# ============================================================
+# 核心实体实例
+# ============================================================
+
+hfsco:yuan-yun-8 a hfsco:FengShuiProcess, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Period 8"@en, "八元运"@zh ;
+    rdfs:comment "下元八运 (2004-2023)，艮卦当令，东北方旺"@zh ;
+    hfsco:hasTimeRange "2004-02-04/2024-02-03" ;
+    hfsco:hasQuality hfsco:auspicious-northeast .
+
+hfsco:auspicious-northeast a hfsco:FengShuiQuality, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:subClassOf bfo:Quality ;
+    rdfs:label "Northeast Auspicious"@en, "东北方吉庆"@zh ;
+    hfsco:hasAuspiciousnessLevel "大吉" ;
+    rdfs:comment "八运期间东北方为旺方，利山向、利丁财"@zh .
+
+# 案例实例
+hfsco-ext:case-longchuan a hfsco-ext:CaseStudy, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Longchuan Ancient Village Protection"@en, "龙川古村落保护与活化"@zh ;
+    hfsco-ext:caseId "CASE-002" ;
+    hfsco-ext:caseType "古村落保护/文旅激活" ;
+    hfsco-ext:location "安徽绩溪" ;
+    hfsco-ext:coreTheory "龙脉/穴场/砂水/朝案/水口/风水林/文旅IP/故事线" ;
+    hfsco-ext:dataIndicator "游客量提升30%/收入倍增/获国家级奖项" ;
+    hfsco-ext:outcome "✅ 落地" .
+
+hfsco-ext:case-xiong an a hfsco-ext:CaseStudy, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Xiong'an Startup Area Ecological Corridor Planning"@en, "雄安新区起步区生态廊道规划"@zh ;
+    hfsco-ext:caseId "CASE-001" ;
+    hfsco-ext:caseType "国土空间规划" ;
+    hfsco-ext:location "河北雄安" ;
+    hfsco-ext:coreTheory "易学时空观/生态廊道/九龙入首→九条微丘湿地廊道" ;
+    hfsco-ext:dataIndicator "GIS模型/生态指标/规划指标" ;
+    hfsco-ext:outcome "✅ 落地" .
+
+hfsco-ext:case-changjiang a hfsco-ext:CaseStudy, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Yangtze Delta Green Ecological Corridor Planning"@en, "长三角绿色生态廊道规划"@zh ;
+    hfsco-ext:caseId "CASE-004" ;
+    hfsco-ext:caseType "区域生态规划" ;
+    hfsco-ext:location "长三角" ;
+    hfsco-ext:coreTheory "元运/卦气/生态廊道/水系连通/生物多样性" ;
+    hfsco-ext:dataIndicator "GIS模型/生态指标/气候模型" ;
+    hfsco-ext:outcome "✅ 落地" .
+
+# 数据资产实例
+hfsco-ext:asset-fieldnotes a hfsco-ext:DataAsset, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Hu Yanzhao 30 Years Field Notes"@en, "胡焱照30年田野笔记/录音/照片"@zh ;
+    hfsco-ext:assetId "ASSET-THEORY-001" ;
+    hfsco-ext:category "理论文本语料" ;
+    hfsco-ext:format "PDF/MP3/JPG/手写扫描件" ;
+    hfsco-ext:scale "约 50 GB" ;
+    hfsco-ext:accessLevel "核心团队只读" ;
+    hfsco-ext:status "🟡 数字化进行中" .
+
+hfsco-ext:asset-classics a hfsco-ext:DataAsset, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "Classics Text Corpus"@en, "古籍文本语料库"@zh ;
+    hfsco-ext:assetId "ASSET-THEORY-002" ;
+    hfsco-ext:category "理论文本语料" ;
+    hfsco-ext:format "JSONL / XML-TEI / Markdown" ;
+    hfsco-ext:scale "约 2 GB" ;
+    hfsco-ext:accessLevel "核心团队读写" ;
+    hfsco-ext:status "🟢 已就绪" .
+
+hfsco-ext:asset-dem a hfsco-ext:DataAsset, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "National DEM Slope Aspect Flow"@en, "全国 DEM/坡度/坡向/流向/流累积"@zh ;
+    hfsco-ext:assetId "ASSET-GIS-001" ;
+    hfsco-ext:category "GIS 空间数据" ;
+    hfsco-ext:format "GeoTIFF / Cloud Optimized GeoTIFF (COG)" ;
+    hfsco-ext:scale "约 2 TB" ;
+    hfsco-ext:accessLevel "数据工程组读写、模型组只读" ;
+    hfsco-ext:status "🟢 已就绪" .
+
+hfsco-ext:asset-ckb a hfsco-ext:DataAsset, owl:NamedIndividual ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf bfo:Entity ;
+    rdfs:label "CKB Biobank Data Subset"@en, "CKB (China Kadoorie Biobank) 数据子集"@zh ;
+    hfsco-ext:assetId "ASSET-COHORT-001" ;
+    hfsco-ext:category "队列表型组学" ;
+    hfsco-ext:format "Parquet / VCF / BED / CSV / HDF5" ;
+    hfsco-ext:scale "约 10 TB" ;
+    hfsco-ext:accessLevel "精算组/模型组核心成员" ;
+    hfsco-ext:status "🟢 已就绪" .
