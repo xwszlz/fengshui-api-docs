@@ -39,12 +39,13 @@ help:
 # ============================================================
 dev-up:
 	@echo "🚀 启动开发环境..."
-	cd deployment/docker && docker-compose up -d
-	@echo "✅ 服务已启动:"
-	@echo "  Fuseki:      http://localhost:3030  (admin/admin)"
-	@echo "  Neo4j:       http://localhost:7474  (neo4j/password)"
-	@echo "  GraphDB:     http://localhost:7200  (admin/admin)"
-	@echo "  MinIO:       http://localhost:9001  (minioadmin/minioadmin)"
+	cd deployment/docker && docker compose up -d
+	@echo "✅ 服务已启动 (仅绑定 127.0.0.1，公网不可达):"
+	@echo "  Fuseki:      http://127.0.0.1:3030"
+	@echo "  Neo4j:       http://127.0.0.1:7474"
+	@echo "  GraphDB:     http://127.0.0.1:7200"
+	@echo "  MinIO:       http://127.0.0.1:9001"
+	@echo "⚠️  凭据见 Bitwarden，勿在终端/代码中明文记录"
 
 dev-down:
 	@echo "🛑 关闭开发环境..."

@@ -1,0 +1,50 @@
+# ============================================================
+# P0 安全基线 2026-11-28
+# 当前 git 根是个人目录 E:/胡焱照，工作区 79 处变更/67 未跟踪。
+# 数据目录、shiro.ini、备份文件一旦 git add -A 会把口令和三元组库一起提交。
+# ============================================================
+
+# ---- 服务持久化数据（含 shiro.ini、TDB2 二进制、Postgres 数据文件）----
+deployment/docker/*-data/
+deployment/docker/*-logs/
+deployment/docker/*-import/
+deployment/docker/*-plugins/
+deployment/docker/*-workbench/
+
+# ---- 凭据与密钥（任何位置） ----
+shiro.ini
+.env
+.env.*
+*.pem
+*.key
+
+# ---- 备份与临时文件 ----
+*.bak
+*.bak-*
+*.p0bak-*
+*.tmp
+*.orig
+*~
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- 虚拟环境 ----
+venv/
+.venv/
+env/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 说明：site/ 是 MkDocs 构建产物，但文档站部署依赖它，
+# 当前策略为保留跟踪（如需改为忽略，取消下一行注释）。
+# site/

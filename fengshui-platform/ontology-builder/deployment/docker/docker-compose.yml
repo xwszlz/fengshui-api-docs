@@ -1,25 +1,24 @@
-version: '3.8'
-
 services:
   # ============================================================
   # Fuseki - Apache Jena SPARQL 端点 (主三元组存储)
   # ============================================================
   fuseki:
-    image: stain/jena-fuseki:4.10.0
+    image: stain/jena-fuseki:5.1.0
     container_name: fengshui-fuseki
     ports:
-      - "3030:3030"
+      - "127.0.0.1:3030:3030"
     volumes:
       - ./fuseki-data:/fuseki
       - ./fuseki-config:/fuseki-config
     environment:
-      - ADMIN_PASSWORD=admin
+      # P0 2026-11-28: 与 shiro.ini 中已物化口令保持一致；
+      # 注意此变量仅首次启动生效，轮换口令须改 shiro.ini
+      - ADMIN_PASSWORD=M9c2iaSWylg-e9fQp5GNi5hwzAl_50zZ
       - JVM_ARGS=-Xmx4g -Xms2g
     command: >
       /jena-fuseki/fuseki-server
       --config=/fuseki-config/config.ttl
       --update
-      --mem=4096
     networks:
       - fengshui-net
     healthcheck:
@@ -36,23 +35,23 @@ services:
     image: neo4j:5.15-community
     container_name: fengshui-neo4j
     ports:
-      - "7474:7474"
-      - "7687:7687"
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
     volumes:
       - ./neo4j-data:/data
       - ./neo4j-logs:/logs
       - ./neo4j-import:/var/lib/neo4j/import
       - ./neo4j-plugins:/plugins
     environment:
-      - NEO4J_AUTH=neo4j/password
-      - NEO4J_dbms_memory_heap_max__size=4G
-      - NEO4J_dbms_memory_pagecache_size=2G
+      - NEO4J_AUTH=neo4j/sM1HJn2iYOe9iAopPwkBvKd6DPowd8b1
+      - NEO4J_server_memory_heap_max__size=3G
+      - NEO4J_server_memory_pagecache_size=1G
       - NEO4J_dbms_security_procedures_unrestricted=gds.*,apoc.*
       - NEO4JLABS_PLUGINS=["graph-data-science", "apoc"]
     networks:
       - fengshui-net
     healthcheck:
-      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "password", "RETURN 1"]
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "sM1HJn2iYOe9iAopPwkBvKd6DPowd8b1", "RETURN 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -65,7 +64,7 @@ services:
     image: ontotext/graphdb:10.6.1
     container_name: fengshui-graphdb
     ports:
-      - "7200:7200"
+      - "127.0.0.1:7200:7200"
     volumes:
       - ./graphdb-data:/opt/graphdb/home
       - ./graphdb-import:/opt/graphdb/import
@@ -86,16 +85,16 @@ services:
   # MinIO - 对象存储 (模型权重/数据集/归档/备份)
   # ============================================================
   minio:
-    image: minio/minio:RELEASE.2024-06-15T17-19-04Z
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     container_name: fengshui-minio
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
       - ./minio-data:/data
     environment:
       - MINIO_ROOT_USER=minioadmin
-      - MINIO_ROOT_PASSWORD=minioadmin
+      - MINIO_ROOT_PASSWORD=PSpW9jj2hSZFv1yiBvZHVSUvtW13aCir
     command: server /data --console-address ":9001"
     networks:
       - fengshui-net
@@ -113,14 +112,14 @@ services:
     image: postgis/postgis:16-3.4
     container_name: fengshui-postgres
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./postgres-data:/var/lib/postgresql/data
       - ./postgres-init:/docker-entrypoint-initdb.d
     environment:
       - POSTGRES_DB=fengshui
       - POSTGRES_USER=fengshui
-      - POSTGRES_PASSWORD=fengshui123
+      - POSTGRES_PASSWORD=UrNyLC5-7Dfw2rv0iISMZYJv63GoTJJ_
       - POSTGRES_MAX_CONNECTIONS=200
       - POSTGRES_SHARED_BUFFERS=1GB
     networks:
@@ -139,14 +138,15 @@ services:
     image: redis:7.2-alpine
     container_name: fengshui-redis
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     volumes:
       - ./redis-data:/data
-    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru
+    # P0 2026-11-28: 加 requirepass，消除无鉴权裸奔；凭据存入 Bitwarden
+    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru --requirepass lk0JvPGLkeEXCd_ML4q4gEs-WaIhUA_4
     networks:
       - fengshui-net
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD-SHELL", "redis-cli -a lk0JvPGLkeEXCd_ML4q4gEs-WaIhUA_4 ping | grep -q PONG"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -159,8 +159,8 @@ services:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.13.2
     container_name: fengshui-elasticsearch
     ports:
-      - "9200:9200"
-      - "9300:9300"
+      - "127.0.0.1:9200:9200"
+      - "127.0.0.1:9300:9300"
     volumes:
       - ./es-data:/usr/share/elasticsearch/data
     environment:
