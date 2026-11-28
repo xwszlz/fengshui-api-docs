@@ -1,0 +1,3203 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix ns1: <http://huyanzhao.org/ontology/hfsco/ecology#> .
+@prefix ns2: <http://huyanzhao.org/ontology/hfsco/yijing#> .
+@prefix ns3: <http://huyanzhao.org/ontology/hfsco#> .
+@prefix ns4: <http://huyanzhao.org/ontology/hfsco/actuarial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns3: a rdfs:Resource,
+        owl:Ontology ;
+    rdfs:label "Huyanzhao Feng Shui Core Ontology"@en,
+        "胡焱照人文风水核心本体"@zh ;
+    dcterms:created "2025-11-27"^^xsd:date ;
+    dcterms:creator "胡焱照" ;
+    rdfs:comment "整合易学时空、地理环境、人文生态、精算生存四大领域的核心上层本体，对齐 BFO 2.0/DUL/SSN-SOSA/GeoSPARQL/PROV-O 标准。"@zh ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo/2.0/bfo.owl>,
+        <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl>,
+        geo:,
+        prov:,
+        sosa: ;
+    owl:sameAs ns3: ;
+    owl:versionInfo "0.1.0" .
+
+ns3:yuan-yun-8 a ns3:FengShuiEntity,
+        ns3:FengShuiProcess,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Period 8"@en,
+        "八元运"@zh ;
+    ns3:hasQuality ns3:auspicious-northeast ;
+    ns3:hasTimeRange "2004-02-04/2024-02-03" ;
+    rdfs:comment "下元八运 (2004-2023)，艮卦当令，东北方旺"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process> ;
+    owl:sameAs ns3:yuan-yun-8 .
+
+ns4: a rdfs:Resource,
+        owl:Ontology ;
+    rdfs:label "Actuarial Survival Ontology"@en,
+        "精算生存本体"@zh ;
+    dcterms:creator "首席精算师/胡焱照" ;
+    dcterms:source "中国精算师协会标准/《中国人寿表》/CKB/CHARLS/CLHLS/百岁老人研究/精算教材/监管规则" ;
+    rdfs:comment "建模精算生存核心概念：表观遗传时钟(Chinese-GrimAge/PhenoAge/DunedinPACE)、表型年龄、衰老速度、生存函数/风险函数/累积风险、竞争风险/多状态模型、精算假设(死亡率/疾病率/退保率/费用率/投资收益率)、Level 1A 假设验证、监管合规/精算备忘录/偿付能力/因子治理。对齐 Actuarial Ontology/PROV-O/OM/QUDT。"@zh ;
+    owl:sameAs ns4: ;
+    owl:versionInfo "0.1.0" .
+
+ns4:assumption-level1a-v2 a ns3:FengShuiProcess,
+        ns4:Level1AAssumption,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Level 1A Assumption v2.0"@en,
+        "Level 1A 假设 v2.0"@zh ;
+    ns4:validatesAgainst ns4:memo-v2 ;
+    rdfs:comment "Chinese-GrimAge v2.0 + 精算生存模型集成，10个核心假设全达标，C-index 0.871"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Process> ;
+    owl:sameAs ns4:assumption-level1a-v2 .
+
+ns4:model-chinese-grimage-v2 a ns3:FengShuiEntity,
+        ns4:ChineseGrimAge,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Chinese-GrimAge v2.0"@en,
+        "Chinese-GrimAge v2.0"@zh ;
+    ns4:calibratedOn ns4:cohort-ckb-charls-clhls ;
+    rdfs:comment "基于 CKB/CHARLS/CLHLS/百岁/自建队列训练，C-index 0.871，校准良好，Level 1A 10/10"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns4:model-chinese-grimage-v2 .
+
+ns1: a rdfs:Resource,
+        owl:Ontology ;
+    rdfs:label "Human Ecology Ontology"@en,
+        "人文生态本体"@zh ;
+    dcterms:creator "胡焱照/知识工程组" ;
+    dcterms:source "田野调查笔记/族谱/口述史/统计年鉴/心理量表/访谈录音/社会学/人类学/环境心理学/文化地理学" ;
+    rdfs:comment "建模人文生态核心要素：聚落空间/族群结构/姓氏谱系/聚落记忆/产业形态/心理安全感/场所依恋/社群凝聚力/文化传承/社会治理/生态系统服务/文化生态系统服务。对齐 DUL/SSN-SOSA/PROV-O/Schema.org/SKO/SSO。"@zh ;
+    owl:sameAs ns1: ;
+    owl:versionInfo "0.1.0" .
+
+ns1:clan-hu a ns3:FengShuiEntity,
+        ns1:Clan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Hu Clan (Longchuan)"@en,
+        "胡氏宗族(龙川)"@zh ;
+    ns1:inheritsCulturalHeritage ns1:heritage-hu-clan ;
+    rdfs:comment "龙川胡氏，始迁祖胡荣，胡宗宪家族，族谱完备，祠堂宏伟，族规严明，族田族学完备"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns1:clan-hu .
+
+ns1:longchuan-settlement a ns3:FengShuiEntity,
+        ns3:FengShuiSite,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Longchuan Settlement"@en,
+        "龙川聚落"@zh ;
+    ns3:hasCoordinate "118.15,29.85" ;
+    ns1:hasCollectiveMemory ns1:memory-longchuan ;
+    ns1:hasIndustryPattern ns1:industry-tourism-culture ;
+    ns1:hasPlaceIdentity ns1:identity-longchuan ;
+    ns1:hasPsychologicalSecurity ns1:security-longchuan ;
+    ns1:hasSocialCohesion ns1:cohesion-longchuan ;
+    rdfs:comment "安徽绩溪龙川村聚落，胡宗宪家族聚居地，国家级历史文化名村，5A景区"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature ;
+    owl:sameAs ns1:longchuan-settlement .
+
+<http://huyanzhao.org/ontology/hfsco/geography#> a rdfs:Resource,
+        owl:Ontology ;
+    rdfs:label "Geographic Environment Ontology"@en,
+        "地理环境本体"@zh ;
+    dcterms:creator "胡焱照" ;
+    dcterms:source "《青囊经》《地理千金赋》《青囊奥语》《地理入门指掌诀》《罗盘诀》" ;
+    rdfs:comment "建模风水地理环境核心要素：地形单元(山/水/平/谷/峡/口)、水文要素(江/河/湖/泉/口/流向/水质)、气场/微气候(风/光/热/湿/负氧离子/能量场)、植被/土壤/人文景观、空间拓扑关系。对齐 GeoSPARQL/SSN-SOSA/OM/QUDT。"@zh ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#> ;
+    owl:versionInfo "0.1.0" .
+
+ns2: a rdfs:Resource,
+        owl:Ontology ;
+    rdfs:label "Yijing Spatiotemporal Ontology"@en,
+        "易学时空本体"@zh ;
+    dcterms:creator "胡焱照" ;
+    dcterms:source "《周易》《葬书》《青囊经》《青囊奥语》《地理千金赋》《地理入门指掌诀》" ;
+    rdfs:comment "建模易学时空核心概念：元运周期、卦气旺衰、纳甲配属、河图洛书数理、九宫/紫白/飞星排布、二十四山方位、三元九运时空演化。对齐 Time Ontology / GeoSPARQL。"@zh ;
+    owl:sameAs ns2: ;
+    owl:versionInfo "0.1.0" .
+
+ns2:xue-chang-case-001 a ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:XueChang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Longchuan Village Acupoint"@en,
+        "龙川村穴场"@zh ;
+    ns2:faces ns2:shan-gen-xiang-kun ;
+    ns2:hasChaoAn ns2:chao-an-001 ;
+    ns2:hasMingTang ns2:ming-tang-001 ;
+    ns2:hasShuiKou ns2:shui-kou-001 ;
+    rdfs:comment "绩溪龙川村主穴，坐艮向坤，明堂开阔，水口锁钥，朝案层层"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature ;
+    owl:sameAs ns2:xue-chang-case-001 .
+
+ns2:yuan-yun-8 a ns3:FengShuiProcess,
+        ns2:YuanYun,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Period 8 (Lower Cycle)"@en,
+        "下元八运"@zh ;
+    ns2:hasGuaQi ns2:gen-gua-qi ;
+    rdfs:comment "2004-2023，艮卦当令，东北方旺，五黄中宫"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Process> ;
+    owl:sameAs ns2:yuan-yun-8 .
+
+rdf:HTML a rdfs:Datatype ;
+    owl:sameAs rdf:HTML .
+
+rdf:PlainLiteral a rdfs:Datatype ;
+    owl:sameAs rdf:PlainLiteral .
+
+rdf:XMLLiteral a rdfs:Datatype ;
+    owl:sameAs rdf:XMLLiteral .
+
+rdf:langString a rdfs:Datatype ;
+    owl:sameAs rdf:langString .
+
+rdfs:Literal a rdfs:Datatype ;
+    owl:sameAs rdfs:Literal .
+
+rdfs:isDefinedBy a owl:AnnotationProperty ;
+    owl:sameAs rdfs:isDefinedBy .
+
+rdfs:seeAlso a owl:AnnotationProperty ;
+    owl:sameAs rdfs:seeAlso .
+
+xsd:NCName a rdfs:Datatype ;
+    owl:sameAs xsd:NCName .
+
+xsd:NMTOKEN a rdfs:Datatype ;
+    owl:sameAs xsd:NMTOKEN .
+
+xsd:Name a rdfs:Datatype ;
+    owl:sameAs xsd:Name .
+
+xsd:anyURI a rdfs:Datatype ;
+    owl:sameAs xsd:anyURI .
+
+xsd:base64Binary a rdfs:Datatype ;
+    owl:sameAs xsd:base64Binary .
+
+xsd:byte a rdfs:Datatype ;
+    owl:sameAs xsd:byte .
+
+xsd:dateTime a rdfs:Datatype ;
+    owl:sameAs xsd:dateTime .
+
+xsd:dateTimeStamp a rdfs:Datatype ;
+    owl:sameAs xsd:dateTimeStamp .
+
+xsd:double a rdfs:Datatype ;
+    owl:sameAs xsd:double .
+
+xsd:float a rdfs:Datatype ;
+    owl:sameAs xsd:float .
+
+xsd:hexBinary a rdfs:Datatype ;
+    owl:sameAs xsd:hexBinary .
+
+xsd:int a rdfs:Datatype ;
+    owl:sameAs xsd:int .
+
+xsd:integer a rdfs:Datatype ;
+    owl:sameAs xsd:integer .
+
+xsd:language a rdfs:Datatype ;
+    owl:sameAs xsd:language .
+
+xsd:long a rdfs:Datatype ;
+    owl:sameAs xsd:long .
+
+xsd:negativeInteger a rdfs:Datatype ;
+    owl:sameAs xsd:negativeInteger .
+
+xsd:nonNegativeInteger a rdfs:Datatype ;
+    owl:sameAs xsd:nonNegativeInteger .
+
+xsd:nonPositiveInteger a rdfs:Datatype ;
+    owl:sameAs xsd:nonPositiveInteger .
+
+xsd:normalizedString a rdfs:Datatype ;
+    owl:sameAs xsd:normalizedString .
+
+xsd:positiveInteger a rdfs:Datatype ;
+    owl:sameAs xsd:positiveInteger .
+
+xsd:short a rdfs:Datatype ;
+    owl:sameAs xsd:short .
+
+xsd:time a rdfs:Datatype ;
+    owl:sameAs xsd:time .
+
+xsd:token a rdfs:Datatype ;
+    owl:sameAs xsd:token .
+
+xsd:unsignedByte a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedByte .
+
+xsd:unsignedInt a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedInt .
+
+xsd:unsignedLong a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedLong .
+
+xsd:unsignedShort a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedShort .
+
+owl:backwardCompatibleWith a owl:AnnotationProperty ;
+    owl:sameAs owl:backwardCompatibleWith .
+
+owl:deprecated a owl:AnnotationProperty ;
+    owl:sameAs owl:deprecated .
+
+owl:disjointWith owl:sameAs owl:disjointWith .
+
+owl:equivalentClass owl:sameAs owl:equivalentClass .
+
+owl:equivalentProperty owl:sameAs owl:equivalentProperty .
+
+owl:incompatibleWith a owl:AnnotationProperty ;
+    owl:sameAs owl:incompatibleWith .
+
+owl:priorVersion a owl:AnnotationProperty ;
+    owl:sameAs owl:priorVersion .
+
+owl:sameAs owl:sameAs owl:sameAs .
+
+ns3:auspicious-northeast a ns3:FengShuiEntity,
+        ns3:FengShuiQuality,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Northeast Auspicious"@en,
+        "东北方吉庆"@zh ;
+    ns3:hasAuspiciousnessLevel "大吉",
+        "大吉"@zh ;
+    rdfs:comment "八运期间东北方为旺方，利山向、利丁财"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality> ;
+    owl:sameAs ns3:auspicious-northeast .
+
+ns4:cohort-ckb-charls-clhls a ns3:FengShuiEntity,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "CKB+CHARLS+CLHLS+Centenarian+Custom Cohort"@en,
+        "CKB+CHARLS+CLHLS+百岁+自建队列"@zh ;
+    rdfs:comment "多队列联合训练数据集，样本量>100k，覆盖全龄段/城乡/地区/职业"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns4:cohort-ckb-charls-clhls .
+
+ns4:memo-v2 a ns3:FengShuiEntity,
+        ns4:ActuarialMemorandum,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Chinese-GrimAge v2.0 Actuarial Memorandum"@en,
+        "Chinese-GrimAge v2.0 精算备忘录"@zh ;
+    rdfs:comment "完整记录：数据/模型/假设/验证/敏感性/压力测试/独立验证/治理/合规/建议"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns4:memo-v2 .
+
+ns1:cohesion-longchuan a ns3:FengShuiQuality,
+        ns1:SocialCohesion,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Longchuan Social Cohesion"@en,
+        "龙川社群凝聚力"@zh ;
+    rdfs:comment "村民互信互助，族规约束，公共事务参与度高，冲突解决机制有效，集体行动能力强"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Quality> ;
+    owl:sameAs ns1:cohesion-longchuan .
+
+ns1:heritage-hu-clan a ns3:FengShuiEntity,
+        ns1:CulturalHeritage,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns1:heritage-hu-clan .
+
+ns1:identity-longchuan a ns3:FengShuiQuality,
+        ns1:PlaceIdentity,
+        ns1:PsychologicalSecurity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Longchuan Place Identity"@en,
+        "龙川场所认同"@zh ;
+    rdfs:comment "村民以'龙川人'为荣，文化认同深厚，族群边界清晰，精神家园稳固"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Quality> ;
+    owl:sameAs ns1:identity-longchuan .
+
+ns1:industry-tourism-culture a ns3:FengShuiEntity,
+        ns1:IndustryPattern,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Cultural Tourism Industry"@en,
+        "文旅融合/文化产业"@zh ;
+    rdfs:comment "以文化遗产/风水文化/家族文化/非遗体验/研学旅行/康养度假为核心的文旅融合产业"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns1:industry-tourism-culture .
+
+ns1:memory-longchuan a ns3:FengShuiEntity,
+        ns1:CollectiveMemory,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Longchuan Collective Memory"@en,
+        "龙川集体记忆"@zh ;
+    rdfs:comment "胡宗宪抗倭/家族兴衰/族规传承/古树传说/古井故事/古桥传说/戏台记忆/非遗技艺/家族荣誉/家族使命"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity> ;
+    owl:sameAs ns1:memory-longchuan .
+
+ns1:security-longchuan a ns3:FengShuiQuality,
+        ns1:PsychologicalSecurity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Longchuan Psychological Security"@en,
+        "龙川心理安全感"@zh ;
+    rdfs:comment "村民对居住环境高度认同，归属感强，场所依恋深，生活满意度高，焦虑水平低"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Quality> ;
+    owl:sameAs ns1:security-longchuan .
+
+ns2:chao-an-001 a ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:ChaoAn,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature ;
+    owl:sameAs ns2:chao-an-001 .
+
+ns2:gen-gua-qi a ns3:FengShuiQuality,
+        ns2:GuaQi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Gen Gua Qi"@en,
+        "艮卦气"@zh ;
+    rdfs:comment "艮卦主东北，属土，主少男，主门户、阀门、脾胃、皮肤"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Quality> ;
+    owl:sameAs ns2:gen-gua-qi .
+
+ns2:ming-tang-001 a ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:MingTang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature ;
+    owl:sameAs ns2:ming-tang-001 .
+
+ns2:shan-gen-xiang-kun a ns3:FengShuiProcess,
+        ns2:ErShiSiShan,
+        ns2:NaJia,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:label "Gen Mountain Kun Facing"@en,
+        "艮山坤向"@zh ;
+    rdfs:comment "坐东北向西南，八运旺山旺向组合"@zh ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Process> ;
+    owl:sameAs ns2:shan-gen-xiang-kun .
+
+ns2:shui-kou-001 a ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        ns2:ShuiKou,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        rdfs:Resource,
+        owl:Thing ;
+    rdfs:subClassOf <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature ;
+    owl:sameAs ns2:shui-kou-001 .
+
+<http://purl.obolibrary.org/obo/bfo/2.0/bfo.owl> a rdfs:Resource ;
+    owl:sameAs <http://purl.obolibrary.org/obo/bfo/2.0/bfo.owl> .
+
+<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> a rdfs:Resource ;
+    owl:sameAs <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .
+
+geo: a rdfs:Resource ;
+    owl:sameAs geo: .
+
+xsd:boolean a rdfs:Datatype ;
+    owl:disjointWith xsd:string ;
+    owl:sameAs xsd:boolean .
+
+xsd:date a rdfs:Datatype ;
+    owl:sameAs xsd:date .
+
+prov: a rdfs:Resource ;
+    owl:sameAs prov: .
+
+sosa: a rdfs:Resource ;
+    owl:sameAs sosa: .
+
+ns3:hasAuspiciousnessLevel a rdf:Property,
+        rdfs:Resource,
+        owl:DatatypeProperty ;
+    rdfs:label "auspiciousness level"@en,
+        "吉凶等级"@zh ;
+    rdfs:comment "吉凶等级：大吉/吉/平/凶/大凶 或 数值化评分"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ns3:hasAuspiciousnessLevel ;
+    owl:equivalentProperty ns3:hasAuspiciousnessLevel ;
+    owl:sameAs ns3:hasAuspiciousnessLevel .
+
+ns3:hasConfidenceScore a rdfs:Resource,
+        owl:DatatypeProperty ;
+    rdfs:label "confidence score"@en,
+        "置信度分数"@zh ;
+    rdfs:comment "模型预测/专家判断/推理结果的置信度 [0,1]"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf ns3:hasConfidenceScore ;
+    owl:equivalentProperty ns3:hasConfidenceScore ;
+    owl:sameAs ns3:hasConfidenceScore .
+
+ns3:hasCoordinate a rdf:Property,
+        rdfs:Resource,
+        owl:DatatypeProperty ;
+    rdfs:label "coordinate"@en,
+        "坐标"@zh ;
+    rdfs:comment "WGS84 经纬度坐标，格式: 'lon,lat' 或 WKT Point"@zh ;
+    rdfs:domain ns3:FengShuiSite,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ns3:hasCoordinate ;
+    owl:equivalentProperty ns3:hasCoordinate ;
+    owl:sameAs ns3:hasCoordinate .
+
+ns3:hasElevation a rdfs:Resource,
+        owl:DatatypeProperty ;
+    rdfs:label "elevation"@en,
+        "海拔"@zh ;
+    rdfs:comment "海拔高度 (米)"@zh ;
+    rdfs:domain ns3:FengShuiSite,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf ns3:hasElevation ;
+    owl:equivalentProperty ns3:hasElevation ;
+    owl:sameAs ns3:hasElevation .
+
+ns3:hasFengShuiSignificance a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has feng shui significance"@en,
+        "具有风水意义"@zh ;
+    rdfs:comment "实体/场所/过程具有特定的风水学意义/象义/吉凶判断"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:hasFengShuiSignificance ;
+    owl:equivalentProperty ns3:hasFengShuiSignificance ;
+    owl:sameAs ns3:hasFengShuiSignificance .
+
+ns3:hasPart a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has part"@en,
+        "包含部分"@zh ;
+    rdfs:comment "整体-部分关系，传递性。对齐 BFO:hasPart / DUL:hasPart"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:hasPart ;
+    owl:equivalentProperty ns3:hasPart ;
+    owl:inverseOf ns3:partOf ;
+    owl:sameAs ns3:hasPart ;
+    owl:transitiveProperty true .
+
+ns3:hasQuality a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has quality"@en,
+        "具有质量"@zh ;
+    rdfs:comment "实体具有某种风水质量。对齐 BFO:hasQuality"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:hasQuality ;
+    owl:equivalentProperty ns3:hasQuality ;
+    owl:sameAs ns3:hasQuality .
+
+ns3:hasRole a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has role"@en,
+        "具有角色"@zh ;
+    rdfs:comment "实体在特定语境下扮演某种风水角色。对齐 BFO:hasRole"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiRole,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Role>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:hasRole ;
+    owl:equivalentProperty ns3:hasRole ;
+    owl:sameAs ns3:hasRole .
+
+ns3:hasTimeRange a rdf:Property,
+        rdfs:Resource,
+        owl:DatatypeProperty ;
+    rdfs:label "time range"@en,
+        "时间范围"@zh ;
+    rdfs:comment "元运/卦气/流年等时间范围，ISO 8601 格式"@zh ;
+    rdfs:domain ns3:FengShuiProcess,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ns3:hasTimeRange ;
+    owl:equivalentProperty ns3:hasTimeRange ;
+    owl:sameAs ns3:hasTimeRange .
+
+ns3:locatedIn a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "located in"@en,
+        "位于"@zh ;
+    rdfs:comment "实体位于某风水场所。对齐 BFO:locatedIn / GeoSPARQL:sfWithin"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiSite,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:locatedIn ;
+    owl:equivalentProperty ns3:locatedIn ;
+    owl:sameAs ns3:locatedIn .
+
+ns3:participatesIn a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "participates in"@en,
+        "参与"@zh ;
+    rdfs:comment "实体参与某风水过程。对齐 BFO:participatesIn"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiProcess,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:participatesIn ;
+    owl:equivalentProperty ns3:participatesIn ;
+    owl:sameAs ns3:participatesIn .
+
+ns4:calibratedOn a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "calibrated on"@en,
+        "基于...校准"@zh ;
+    rdfs:comment "表观遗传时钟基于特定队列/数据集校准"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns4:calibratedOn ;
+    owl:equivalentProperty ns4:calibratedOn ;
+    owl:sameAs ns4:calibratedOn .
+
+ns4:governs a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "governs"@en,
+        "治理"@zh ;
+    rdfs:comment "因子治理过程管辖特定精算因子"@zh ;
+    rdfs:domain ns3:FengShuiProcess,
+        ns4:FactorGovernance,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns4:governs ;
+    owl:equivalentProperty ns4:governs ;
+    owl:sameAs ns4:governs .
+
+ns4:hasFactorVersion a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has factor version"@en,
+        "具有因子版本"@zh ;
+    rdfs:comment "精算因子版本管理关系"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns4:hasFactorVersion ;
+    owl:equivalentProperty ns4:hasFactorVersion ;
+    owl:sameAs ns4:hasFactorVersion .
+
+ns4:predicts a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "predicts"@en,
+        "预测"@zh ;
+    rdfs:comment "生存模型预测特定经验率/因子"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns4:SurvivalModel,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns4:predicts ;
+    owl:equivalentProperty ns4:predicts ;
+    owl:sameAs ns4:predicts .
+
+ns4:validatesAgainst a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "validates against"@en,
+        "验证对标"@zh ;
+    rdfs:comment "Level 1A 假设在精算备忘录中验证对标"@zh ;
+    rdfs:domain ns3:FengShuiProcess,
+        ns4:Level1AAssumption,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns4:ActuarialMemorandum,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns4:validatesAgainst ;
+    owl:equivalentProperty ns4:validatesAgainst ;
+    owl:sameAs ns4:validatesAgainst .
+
+ns1:governs a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "governs"@en,
+        "治理/管辖"@zh ;
+    rdfs:comment "治理体系管辖特定聚落/社区"@zh ;
+    rdfs:domain ns3:FengShuiProcess,
+        ns1:Governance,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:governs ;
+    owl:equivalentProperty ns1:governs ;
+    owl:sameAs ns1:governs .
+
+ns1:hasCollectiveMemory a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has collective memory"@en,
+        "具有集体记忆"@zh ;
+    rdfs:comment "聚落具有特定的集体记忆内容"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns1:CollectiveMemory,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:hasCollectiveMemory ;
+    owl:equivalentProperty ns1:hasCollectiveMemory ;
+    owl:sameAs ns1:hasCollectiveMemory .
+
+ns1:hasIndustryPattern a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has industry pattern"@en,
+        "具有产业形态"@zh ;
+    rdfs:comment "聚落具有特定的产业形态/生计方式"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns1:IndustryPattern,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:hasIndustryPattern ;
+    owl:equivalentProperty ns1:hasIndustryPattern ;
+    owl:sameAs ns1:hasIndustryPattern .
+
+ns1:hasPlaceIdentity a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has place identity"@en,
+        "具有场所认同"@zh ;
+    rdfs:comment "聚落群体具有特定的场所认同/文化认同"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        ns1:PlaceIdentity,
+        ns1:PsychologicalSecurity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:hasPlaceIdentity ;
+    owl:equivalentProperty ns1:hasPlaceIdentity ;
+    owl:sameAs ns1:hasPlaceIdentity .
+
+ns1:hasPsychologicalSecurity a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has psychological security"@en,
+        "具有心理安全感"@zh ;
+    rdfs:comment "聚落群体具有特定水平的心理安全感/场所依恋"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        ns1:PsychologicalSecurity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:hasPsychologicalSecurity ;
+    owl:equivalentProperty ns1:hasPsychologicalSecurity ;
+    owl:sameAs ns1:hasPsychologicalSecurity .
+
+ns1:hasSocialCohesion a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has social cohesion"@en,
+        "具有社群凝聚力"@zh ;
+    rdfs:comment "聚落具有特定水平的社群凝聚力/社会资本"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        ns1:SocialCohesion,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:hasSocialCohesion ;
+    owl:equivalentProperty ns1:hasSocialCohesion ;
+    owl:sameAs ns1:hasSocialCohesion .
+
+ns1:inheritsCulturalHeritage a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "inherits cultural heritage"@en,
+        "传承文化遗产"@zh ;
+    rdfs:comment "族群传承特定文化遗产/非遗/传统技艺"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns1:Clan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns1:CulturalHeritage,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:inheritsCulturalHeritage ;
+    owl:equivalentProperty ns1:inheritsCulturalHeritage ;
+    owl:sameAs ns1:inheritsCulturalHeritage .
+
+ns1:providesEcosystemService a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "provides ecosystem service"@en,
+        "提供生态系统服务"@zh ;
+    rdfs:comment "人文/自然景观提供特定生态系统服务"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        ns1:EcosystemService,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns1:providesEcosystemService ;
+    owl:equivalentProperty ns1:providesEcosystemService ;
+    owl:sameAs ns1:providesEcosystemService .
+
+<http://huyanzhao.org/ontology/hfsco/geography#FacesTowardsDomainRange> a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "facesTowards Domain Range Constraint"@en,
+        "facesTowards 域范围约束"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf <http://huyanzhao.org/ontology/hfsco/geography#FacesTowardsDomainRange> ;
+    owl:equivalentProperty <http://huyanzhao.org/ontology/hfsco/geography#FacesTowardsDomainRange> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#FacesTowardsDomainRange> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#FlowsIntoDomainRange> a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "flowsInto Domain Range Constraint"@en,
+        "flowsInto 域范围约束"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf <http://huyanzhao.org/ontology/hfsco/geography#FlowsIntoDomainRange> ;
+    owl:equivalentProperty <http://huyanzhao.org/ontology/hfsco/geography#FlowsIntoDomainRange> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#FlowsIntoDomainRange> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#ProtectsDomainRange> a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "protects Domain Range Constraint"@en,
+        "protects 域范围约束"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Vegetation>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf <http://huyanzhao.org/ontology/hfsco/geography#ProtectsDomainRange> ;
+    owl:equivalentProperty <http://huyanzhao.org/ontology/hfsco/geography#ProtectsDomainRange> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#ProtectsDomainRange> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#RegulatesMicroclimateDomainRange> a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "regulatesMicroclimate Domain Range Constraint"@en,
+        "regulatesMicroclimate 域范围约束"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Vegetation>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        <http://huyanzhao.org/ontology/hfsco/geography#Microclimate>,
+        <http://huyanzhao.org/ontology/hfsco/geography#QiField>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf <http://huyanzhao.org/ontology/hfsco/geography#RegulatesMicroclimateDomainRange> ;
+    owl:equivalentProperty <http://huyanzhao.org/ontology/hfsco/geography#RegulatesMicroclimateDomainRange> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#RegulatesMicroclimateDomainRange> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#SurroundsDomainRange> a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "surrounds Domain Range Constraint"@en,
+        "surrounds 域范围约束"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf <http://huyanzhao.org/ontology/hfsco/geography#SurroundsDomainRange> ;
+    owl:equivalentProperty <http://huyanzhao.org/ontology/hfsco/geography#SurroundsDomainRange> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#SurroundsDomainRange> .
+
+ns2:faces a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "faces"@en,
+        "坐向"@zh ;
+    rdfs:comment "穴场/建筑的坐山向向关系"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:XueChang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiProcess,
+        ns2:ErShiSiShan,
+        ns2:NaJia,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:faces ;
+    owl:equivalentProperty ns2:faces ;
+    owl:sameAs ns2:faces .
+
+ns2:fliesTo a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "flies to"@en,
+        "飞至"@zh ;
+    rdfs:comment "飞星按顺飞/逆飞规则飞布至九宫某宫位"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:fliesTo ;
+    owl:equivalentProperty ns2:fliesTo ;
+    owl:sameAs ns2:fliesTo .
+
+ns2:hasChaoAn a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has facing mountain"@en,
+        "具有朝案"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:XueChang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:ChaoAn,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:hasChaoAn ;
+    owl:equivalentProperty ns2:hasChaoAn ;
+    owl:sameAs ns2:hasChaoAn .
+
+ns2:hasGuaQi a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has gua qi"@en,
+        "具有卦气"@zh ;
+    rdfs:comment "元运具有特定的卦气分布"@zh ;
+    rdfs:domain ns3:FengShuiProcess,
+        ns2:YuanYun,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiQuality,
+        ns2:GuaQi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:hasGuaQi ;
+    owl:equivalentProperty ns2:hasGuaQi ;
+    owl:sameAs ns2:hasGuaQi .
+
+ns2:hasMingTang a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has bright hall"@en,
+        "具有明堂"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:XueChang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:MingTang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:hasMingTang ;
+    owl:equivalentProperty ns2:hasMingTang ;
+    owl:sameAs ns2:hasMingTang .
+
+ns2:hasShuiKou a rdf:Property,
+        rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "has water mouth"@en,
+        "具有水口"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:XueChang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        ns2:ShuiKou,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:hasShuiKou ;
+    owl:equivalentProperty ns2:hasShuiKou ;
+    owl:sameAs ns2:hasShuiKou .
+
+ns2:originatesFrom a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "originates from"@en,
+        "发源于"@zh ;
+    rdfs:comment "龙脉源头追溯关系"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:LongMai,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:LongMai,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    rdfs:subPropertyOf ns2:originatesFrom ;
+    owl:equivalentProperty ns2:originatesFrom ;
+    owl:sameAs ns2:originatesFrom .
+
+dcterms:created a rdf:Property ;
+    rdfs:subPropertyOf dcterms:created ;
+    owl:equivalentProperty dcterms:created ;
+    owl:sameAs dcterms:created .
+
+dcterms:creator a rdf:Property ;
+    rdfs:subPropertyOf dcterms:creator ;
+    owl:equivalentProperty dcterms:creator ;
+    owl:sameAs dcterms:creator .
+
+dcterms:source a rdf:Property ;
+    rdfs:subPropertyOf dcterms:source ;
+    owl:equivalentProperty dcterms:source ;
+    owl:sameAs dcterms:source .
+
+rdf:type a rdf:Property ;
+    rdfs:subPropertyOf rdf:type ;
+    owl:equivalentProperty rdf:type ;
+    owl:sameAs rdf:type .
+
+rdfs:comment a rdf:Property,
+        owl:AnnotationProperty ;
+    rdfs:subPropertyOf rdfs:comment ;
+    owl:equivalentProperty rdfs:comment ;
+    owl:sameAs rdfs:comment .
+
+rdfs:domain a rdf:Property ;
+    rdfs:subPropertyOf rdfs:domain ;
+    owl:equivalentProperty rdfs:domain ;
+    owl:sameAs rdfs:domain .
+
+rdfs:label a rdf:Property,
+        owl:AnnotationProperty ;
+    rdfs:subPropertyOf rdfs:label ;
+    owl:equivalentProperty rdfs:label ;
+    owl:sameAs rdfs:label .
+
+rdfs:range a rdf:Property ;
+    rdfs:subPropertyOf rdfs:range ;
+    owl:equivalentProperty rdfs:range ;
+    owl:sameAs rdfs:range .
+
+rdfs:subClassOf a rdf:Property ;
+    rdfs:subPropertyOf rdfs:subClassOf ;
+    owl:equivalentProperty rdfs:subClassOf ;
+    owl:sameAs rdfs:subClassOf .
+
+rdfs:subPropertyOf a rdf:Property ;
+    rdfs:subPropertyOf rdfs:subPropertyOf ;
+    owl:equivalentProperty rdfs:subPropertyOf ;
+    owl:sameAs rdfs:subPropertyOf .
+
+xsd:decimal a rdfs:Datatype,
+        rdfs:Resource ;
+    owl:sameAs xsd:decimal .
+
+owl:Nothing a owl:Class ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns3:FengShuiProcess,
+        ns3:FengShuiQuality,
+        ns3:FengShuiRole,
+        ns3:FengShuiSite,
+        ns4:ActuarialMemorandum,
+        ns4:ChineseGrimAge,
+        ns4:ChineseLifeTable,
+        ns4:CompetingRiskModel,
+        ns4:DunedinPACE,
+        ns4:EpigeneticClock,
+        ns4:ExperienceRate,
+        ns4:FactorGovernance,
+        ns4:Level1AAssumption,
+        ns4:MultiStateModel,
+        ns4:PhenoAge,
+        ns4:ReserveFactor,
+        ns4:SolvencyFactor,
+        ns4:SurvivalModel,
+        ns1:Clan,
+        ns1:CollectiveMemory,
+        ns1:CulturalHeritage,
+        ns1:EcosystemService,
+        ns1:Governance,
+        ns1:IndustryPattern,
+        ns1:PlaceIdentity,
+        ns1:PsychologicalSecurity,
+        ns1:Settlement,
+        ns1:SocialCohesion,
+        ns1:Surname,
+        <http://huyanzhao.org/ontology/hfsco/geography#Building>,
+        <http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Gorge>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Hill>,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Lake>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Microclimate>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Mountain>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Pass>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Plain>,
+        <http://huyanzhao.org/ontology/hfsco/geography#QiField>,
+        <http://huyanzhao.org/ontology/hfsco/geography#River>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Soil>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Spring>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Tower>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Valley>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Vegetation>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Village>,
+        <http://huyanzhao.org/ontology/hfsco/geography#WaterMouth>,
+        ns2:AuspiciousnessLevel,
+        ns2:BaBaiZuoFu,
+        ns2:BaGua,
+        ns2:BaiHu,
+        ns2:ChaoAn,
+        ns2:DaJi,
+        ns2:DaXiong,
+        ns2:DiLiQianJinFu,
+        ns2:DiLiRuMenZhiZhangJue,
+        ns2:DiZhi,
+        ns2:DingXiang,
+        ns2:DuiGua,
+        ns2:ErHeiJuMen,
+        ns2:ErShiSiShan,
+        ns2:FenJin,
+        ns2:GenGua,
+        ns2:GuaQi,
+        ns2:HeTuLuoShu,
+        ns2:HuoXing,
+        ns2:Ji,
+        ns2:JinXing,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:JiuZiYouBi,
+        ns2:KanGua,
+        ns2:KunGua,
+        ns2:LaiShui,
+        ns2:LiGua,
+        ns2:LingZhengShen,
+        ns2:LiuBaiWuQu,
+        ns2:LiuSiSiGua,
+        ns2:LongMai,
+        ns2:LuoPan,
+        ns2:MingTang,
+        ns2:MuXing,
+        ns2:NaJia,
+        ns2:Ping,
+        ns2:QiChiPoJun,
+        ns2:QianGua,
+        ns2:QingLong,
+        ns2:QingNangAoYu,
+        ns2:QingNangJing,
+        ns2:Qiu,
+        ns2:QuKou,
+        ns2:SanBiLuCun,
+        ns2:SanYuanJiuYun,
+        ns2:Sha,
+        ns2:ShangYuan,
+        ns2:ShuiKou,
+        ns2:ShuiXing,
+        ns2:Si,
+        ns2:SiLvWenQu,
+        ns2:TiGan,
+        ns2:TiGua,
+        ns2:TianGan,
+        ns2:TuXing,
+        ns2:Wang,
+        ns2:WangXiangXiuQiuSi,
+        ns2:WuHuangLianZhen,
+        ns2:WuXing,
+        ns2:XiaYuan,
+        ns2:Xiang,
+        ns2:Xiong,
+        ns2:Xiu,
+        ns2:XuanKongFeiXing,
+        ns2:XuanWu,
+        ns2:XueChang,
+        ns2:XunGua,
+        ns2:YiBaiTanLang,
+        ns2:YuanYun,
+        ns2:ZhenGua,
+        ns2:ZhongYuan,
+        ns2:ZhuQue,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Role>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature,
+        owl:Nothing,
+        owl:Thing ;
+    owl:equivalentClass owl:Nothing ;
+    owl:sameAs owl:Nothing .
+
+owl:imports a rdf:Property ;
+    rdfs:subPropertyOf owl:imports ;
+    owl:equivalentProperty owl:imports ;
+    owl:sameAs owl:imports .
+
+owl:inverseOf a rdf:Property ;
+    rdfs:subPropertyOf owl:inverseOf ;
+    owl:equivalentProperty owl:inverseOf ;
+    owl:sameAs owl:inverseOf .
+
+owl:transitiveProperty a rdf:Property ;
+    rdfs:subPropertyOf owl:transitiveProperty ;
+    owl:equivalentProperty owl:transitiveProperty ;
+    owl:sameAs owl:transitiveProperty .
+
+owl:versionInfo a rdf:Property,
+        owl:AnnotationProperty ;
+    rdfs:subPropertyOf owl:versionInfo ;
+    owl:equivalentProperty owl:versionInfo ;
+    owl:sameAs owl:versionInfo .
+
+ns3:partOf a rdfs:Resource,
+        owl:ObjectProperty ;
+    rdfs:label "part of"@en,
+        "是...的一部分"@zh ;
+    rdfs:domain ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:range ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    rdfs:subPropertyOf ns3:partOf ;
+    owl:equivalentProperty ns3:partOf ;
+    owl:sameAs ns3:partOf .
+
+ns4:ChineseLifeTable a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Chinese Life Table"@en,
+        "中国人寿表"@zh ;
+    dcterms:source "中国精算师协会/《中国人寿表》第4-7次" ;
+    rdfs:comment "中国精算师协会发布的第4/5/6/7次国家人寿表、行业经验寿表、分地区/城乡/职业/收入分层寿表。精算定价/储备/偿付能力核心依据。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:ChineseLifeTable,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:ChineseLifeTable ;
+    owl:sameAs ns4:ChineseLifeTable .
+
+ns4:DunedinPACE a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "DunedinPACE (Pace of Aging)"@en,
+        "DunedinPACE (衰老速度)"@zh ;
+    dcterms:source "Belsky et al. 2022 / CKB/CHARLS验证" ;
+    rdfs:comment "基于DNA甲基化纵向追踪的衰老速度指标。输出：每年衰老年数/相对衰老速度/器官系统衰老分解。Dunedin研究队列/中国队列验证。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:DunedinPACE,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:DunedinPACE ;
+    owl:sameAs ns4:DunedinPACE .
+
+ns4:MultiStateModel a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Multi-State Model"@en,
+        "多状态模型"@zh ;
+    dcterms:source "《多状态模型在精算中的应用》" ;
+    rdfs:comment "健康/亚健康/疾病/重疾/残疾/康复/死亡等多状态转移：转移强度矩阵/转移概率/停留时间/吸收状态/可逆/不可逆/马尔可夫/半马尔可夫/非马尔可夫。精算/健康管理/疾病管理核心。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:CompetingRiskModel,
+        ns4:MultiStateModel,
+        ns4:SurvivalModel,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:MultiStateModel ;
+    owl:sameAs ns4:MultiStateModel .
+
+ns4:PhenoAge a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "PhenoAge"@en,
+        "PhenoAge (表型年龄)"@zh ;
+    dcterms:source "Levine et al. 2018 / CHARLS队列验证" ;
+    rdfs:comment "基于常规生化指标(白蛋白/肌酐/葡萄糖/CRP/淋巴细胞比值/平均红细胞体积/红细胞分布宽度/白细胞计数/年龄)预测表型年龄/加速衰老/死亡风险。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:EpigeneticClock,
+        ns4:PhenoAge,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:PhenoAge ;
+    owl:sameAs ns4:PhenoAge .
+
+ns4:ReserveFactor a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Reserve Factor"@en,
+        "储备金因子"@zh ;
+    dcterms:source "精算准则/监管报送标准" ;
+    rdfs:comment "未到期责任准备金/未决赔款准备金/风险准备金/灾害准备金/充足性测试/锁定假设/最佳估计/风险边际/释放利润/盈余测试。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        ns4:ReserveFactor,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:ReserveFactor ;
+    owl:sameAs ns4:ReserveFactor .
+
+ns4:SolvencyFactor a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Solvency Factor"@en,
+        "偿付能力因子"@zh ;
+    dcterms:source "C-ROSS/偿二代规则/中国银保监会" ;
+    rdfs:comment "C-ROSS/偿二代核心因子：风险边界/相关性/分散化/调整系数/冲击场景/恢复期/资本充足率/最低资本要求/风险触发事件/整改措施。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        ns4:SolvencyFactor,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:SolvencyFactor ;
+    owl:sameAs ns4:SolvencyFactor .
+
+ns1:Surname a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Surname / Surname Lineage"@en,
+        "姓氏/姓氏谱系"@zh ;
+    dcterms:source "《百家姓》《中国姓氏地理》《姓氏文化》" ;
+    rdfs:comment "中国姓氏系统：单姓/复姓/姓氏起源/得姓始祖/迁徙路线/分布热点/人口规模/姓氏文化/姓氏认同/同姓不婚/姓氏联谊/寻根问祖。核心：百家姓/大姓/稀姓/姓氏地理分布/姓氏聚类/姓氏与风水/姓氏与族群/姓氏与产业。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:Surname,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns1:Surname ;
+    owl:sameAs ns1:Surname .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Gorge> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Gorge"@en,
+        "峡谷/峡口"@zh ;
+    dcterms:source "《地理入门指掌诀》" ;
+    rdfs:comment "两岸陡峭、河流深切的狭长峡谷。风水称'过峡'、'峡口'、'关口'。核心：宽度/深度/水流/险要度。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Gorge>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Valley>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Gorge> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Gorge> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Hill> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Hill"@en,
+        "丘陵/小山"@zh ;
+    dcterms:source "《地理入门指掌诀》" ;
+    rdfs:comment "海拔相对高差 50-200m 的地形隆起。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Hill>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Hill> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Hill> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Lake> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Lake"@en,
+        "湖泊/水库"@zh ;
+    dcterms:source "《水口诀》《地理千金赋》" ;
+    rdfs:comment "陆地凹陷积水形成的水体。风水称'汇水'、'聚水'、'明堂水'、'零堂水'。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Lake>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Lake> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Lake> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Mountain> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Mountain"@en,
+        "山体"@zh ;
+    dcterms:source "《地理入门指掌诀》《地貌学》" ;
+    rdfs:comment "海拔相对高差>200m 的地形隆起。核心：主峰/支脉/山脊/山谷/山口/垭口/山麓/山腰/山腹/山顶。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Mountain>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Mountain> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Mountain> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Pass> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Mountain Pass"@en,
+        "山口/垭口/关口"@zh ;
+    dcterms:source "《地理入门指掌诀》" ;
+    rdfs:comment "山脉中供通行的低洼缺口。风水称'气口'、'过峡'、'关口'、'锁口'。核心：宽度/高度/气场通行度/锁钥作用。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Pass>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Pass> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Pass> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Plain> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Plain"@en,
+        "平原/平地"@zh ;
+    dcterms:source "《地理入门指掌诀》" ;
+    rdfs:comment "地表平坦、起伏微小的区域。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Plain>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Plain> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Plain> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#River> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "River"@en,
+        "河流/江河"@zh ;
+    dcterms:source "《水口诀》《地理千金赋》" ;
+    rdfs:comment "天然水流，有固定河床、常年/季节性流动。核心：干流/支流/一级/二级/源头/河口/流域/水系/流向/流速/水深/宽度/河床/河岸/滩地/岛屿/分叉/汇合。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://huyanzhao.org/ontology/hfsco/geography#River>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#River> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#River> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Soil> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Soil / Geology"@en,
+        "土壤/地质"@zh ;
+    dcterms:source "《土壤学》《地质学》" ;
+    rdfs:comment "土壤剖面/质地/酸碱度/有机质/矿物组成/地质构造/岩性/断层/褶皱/节理/裂隙/渗透性/承载力/地基稳定性。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Soil>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Soil> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Soil> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Spring> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Spring"@en,
+        "泉眼/水源"@zh ;
+    dcterms:source "《水口诀》" ;
+    rdfs:comment "地下水自然涌出地表。风水称'生气口'、'财库口'、'龙眼'。核心：水量/水温/水质/常年/季节性/方位。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Spring>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Spring> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Spring> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Tower> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Tower / Feng Shui Tower"@en,
+        "塔/文笔塔/镇山塔/风水塔"@zh ;
+    dcterms:source "《文笔塔研究》《风水塔志》" ;
+    rdfs:comment "为风水目的建造的塔：文笔/镇山/镇煞/补缺/旺文/旺武/旺财/旺丁/化煞/锁水/锁气/标志/景观。核心：高度/层数/形制/位置/坐向/功能/吉凶。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Building>,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Tower>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Tower> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Tower> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Village> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Traditional Village"@en,
+        "传统聚落/村落"@zh ;
+    dcterms:source "《传统聚落风水格局识别》《中国传统村落保护》" ;
+    rdfs:comment "自然/人工选址、依山傍水、风水布局、族群聚居、宗法组织、公共空间(祠堂/戏台/古树/古井/古道/古桥/古塔/古井/古碑/古道)、风水林/水系/产业/文化/记忆。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Village>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Village> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Village> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#WaterMouth> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Water Mouth / Outlet"@en,
+        "水口/出口"@zh ;
+    dcterms:source "《水口诀》《青囊经》" ;
+    rdfs:comment "水流汇聚流出区域之口。风水核心：聚拢/锁钥/朝应/去向/有无冲射/吉凶/锁钥作用/拦砂/拦水。对应易学 hfsco-yj:ShuiKou。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://huyanzhao.org/ontology/hfsco/geography#WaterMouth>,
+        ns2:ShuiKou,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#WaterMouth> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#WaterMouth> .
+
+ns2:BaBaiZuoFu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ba Bai Zuo Fu"@en,
+        "八白左辅"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaBaiZuoFu,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:BaBaiZuoFu ;
+    owl:sameAs ns2:BaBaiZuoFu .
+
+ns2:BaiHu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Bai Hu (White Tiger)"@en,
+        "白虎砂"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:BaiHu,
+        ns2:Sha,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:BaiHu ;
+    owl:sameAs ns2:BaiHu .
+
+ns2:DaJi a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "大吉",
+        "Great Auspicious"@en,
+        "大吉"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:AuspiciousnessLevel,
+        ns2:DaJi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DaJi ;
+    owl:sameAs ns2:DaJi .
+
+ns2:DaXiong a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Great Inauspicious"@en,
+        "大凶"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:AuspiciousnessLevel,
+        ns2:DaXiong,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DaXiong ;
+    owl:sameAs ns2:DaXiong .
+
+ns2:DiLiQianJinFu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Di Li Qian Jin Fu"@en,
+        "地理千金赋"@zh ;
+    dcterms:source "《地理千金赋》" ;
+    rdfs:comment "杨筠松著，风水操作实务总纲。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:DiLiQianJinFu,
+        ns2:QingNangJing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DiLiQianJinFu ;
+    owl:sameAs ns2:DiLiQianJinFu .
+
+ns2:DiLiRuMenZhiZhangJue a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Di Li Ru Men Zhi Zhang Jue"@en,
+        "地理入门指掌诀"@zh ;
+    dcterms:source "《地理入门指掌诀》" ;
+    rdfs:comment "风水入门指诀，口诀实用。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:DiLiRuMenZhiZhangJue,
+        ns2:QingNangJing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DiLiRuMenZhiZhangJue ;
+    owl:sameAs ns2:DiLiRuMenZhiZhangJue .
+
+ns2:DiZhi a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Earthly Branches"@en,
+        "地支"@zh ;
+    dcterms:source "《周易》《纳甲筌蹄》" ;
+    rdfs:comment "子/丑/寅/卯/辰/巳/午/未/申/酉/戌/亥十二地支。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:DiZhi,
+        ns2:NaJia,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DiZhi ;
+    owl:sameAs ns2:DiZhi .
+
+ns2:DingXiang a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ding Xiang (Orientation)"@en,
+        "定向"@zh ;
+    dcterms:source "《罗盘诀》" ;
+    rdfs:comment "坐山向向确定，风水布局核心。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:DingXiang,
+        ns2:LuoPan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DingXiang ;
+    owl:sameAs ns2:DingXiang .
+
+ns2:DuiGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Dui Trigram"@en,
+        "兑卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:DuiGua,
+        ns2:HeTuLuoShu,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:DuiGua ;
+    owl:sameAs ns2:DuiGua .
+
+ns2:ErHeiJuMen a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Er Hei Ju Men"@en,
+        "二黑巨门"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:ErHeiJuMen,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ErHeiJuMen ;
+    owl:sameAs ns2:ErHeiJuMen .
+
+ns2:FenJin a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Fen Jin (Gold Division)"@en,
+        "分金"@zh ;
+    dcterms:source "《罗盘诀》" ;
+    rdfs:comment "罗盘分金精度，二十四山每山15度细分。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:FenJin,
+        ns2:LuoPan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:FenJin ;
+    owl:sameAs ns2:FenJin .
+
+ns2:GenGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Gen Trigram"@en,
+        "艮卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:GenGua,
+        ns2:HeTuLuoShu,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:GenGua ;
+    owl:sameAs ns2:GenGua .
+
+ns2:HuoXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Fire Element"@en,
+        "火行"@zh ;
+    dcterms:source "《五行大义》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:HuoXing,
+        ns2:WuXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:HuoXing ;
+    owl:sameAs ns2:HuoXing .
+
+ns2:Ji a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Auspicious"@en,
+        "吉"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:AuspiciousnessLevel,
+        ns2:Ji,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Ji ;
+    owl:sameAs ns2:Ji .
+
+ns2:JinXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Metal Element"@en,
+        "金行"@zh ;
+    dcterms:source "《五行大义》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JinXing,
+        ns2:WuXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:JinXing ;
+    owl:sameAs ns2:JinXing .
+
+ns2:JiuZiYouBi a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Jiu Zi You Bi"@en,
+        "九紫右弼"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:JiuZiYouBi,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:JiuZiYouBi ;
+    owl:sameAs ns2:JiuZiYouBi .
+
+ns2:KanGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Kan Trigram"@en,
+        "坎卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:KanGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:KanGua ;
+    owl:sameAs ns2:KanGua .
+
+ns2:KunGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Kun Trigram"@en,
+        "坤卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:KunGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:KunGua ;
+    owl:sameAs ns2:KunGua .
+
+ns2:LaiShui a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Incoming Water"@en,
+        "来水"@zh ;
+    dcterms:source "《水口诀》" ;
+    rdfs:comment "穴场前方来水方向，判断财气来源。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        ns2:LaiShui,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:LaiShui ;
+    owl:sameAs ns2:LaiShui .
+
+ns2:LiGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Li Trigram"@en,
+        "离卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:LiGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:LiGua ;
+    owl:sameAs ns2:LiGua .
+
+ns2:LingZhengShen a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ling Zheng Shen"@en,
+        "零正神"@zh ;
+    dcterms:source "《玄空秘诀》" ;
+    rdfs:comment "玄空飞星零正神判断，区分来水去口吉凶。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:LingZhengShen,
+        ns2:XuanKongFeiXing,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:LingZhengShen ;
+    owl:sameAs ns2:LingZhengShen .
+
+ns2:LiuBaiWuQu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Liu Bai Wu Qu"@en,
+        "六白武曲"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:LiuBaiWuQu,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:LiuBaiWuQu ;
+    owl:sameAs ns2:LiuBaiWuQu .
+
+ns2:LiuSiSiGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Sixty-Four Hexagrams"@en,
+        "六十四卦"@zh ;
+    dcterms:source "《周易》《卦序》" ;
+    rdfs:comment "八卦重叠生成六十四卦，易学完备符号系统。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:LiuSiSiGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:LiuSiSiGua ;
+    owl:sameAs ns2:LiuSiSiGua .
+
+ns2:MuXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Wood Element"@en,
+        "木行"@zh ;
+    dcterms:source "《五行大义》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:MuXing,
+        ns2:WuXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:MuXing ;
+    owl:sameAs ns2:MuXing .
+
+ns2:Ping a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Neutral"@en,
+        "平"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:AuspiciousnessLevel,
+        ns2:Ping,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Ping ;
+    owl:sameAs ns2:Ping .
+
+ns2:QiChiPoJun a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qi Chi Po Jun"@en,
+        "七赤破军"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:QiChiPoJun,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:QiChiPoJun ;
+    owl:sameAs ns2:QiChiPoJun .
+
+ns2:QianGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qian Trigram"@en,
+        "乾卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:QianGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:QianGua ;
+    owl:sameAs ns2:QianGua .
+
+ns2:QingLong a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qing Long (Green Dragon)"@en,
+        "青龙砂"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:QingLong,
+        ns2:Sha,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:QingLong ;
+    owl:sameAs ns2:QingLong .
+
+ns2:QingNangAoYu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qing Nang Ao Yu"@en,
+        "青囊奥语"@zh ;
+    dcterms:source "《青囊奥语》" ;
+    rdfs:comment "青囊经注疏，阐述龙法穴法砂水法。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:QingNangAoYu,
+        ns2:QingNangJing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:QingNangAoYu ;
+    owl:sameAs ns2:QingNangAoYu .
+
+ns2:Qiu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qiu (Imprisoned)"@en,
+        "囚"@zh ;
+    dcterms:source "《玄空秘诀》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        ns2:Qiu,
+        ns2:WangXiangXiuQiuSi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Qiu ;
+    owl:sameAs ns2:Qiu .
+
+ns2:QuKou a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Outgoing Water"@en,
+        "去口"@zh ;
+    dcterms:source "《水口诀》" ;
+    rdfs:comment "穴场水流去向，判断财气去留。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        ns2:QuKou,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:QuKou ;
+    owl:sameAs ns2:QuKou .
+
+ns2:SanBiLuCun a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "San Bi Lu Cun"@en,
+        "三碧禄存"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:SanBiLuCun,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:SanBiLuCun ;
+    owl:sameAs ns2:SanBiLuCun .
+
+ns2:ShangYuan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Upper Cycle"@en,
+        "上元"@zh ;
+    dcterms:source "《三元经》" ;
+    rdfs:comment "上元一白/二黑/三碧，1864-1923年。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:SanYuanJiuYun,
+        ns2:ShangYuan,
+        ns2:YuanYun,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ShangYuan ;
+    owl:sameAs ns2:ShangYuan .
+
+ns2:ShuiXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Water Element"@en,
+        "水行"@zh ;
+    dcterms:source "《五行大义》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:ShuiXing,
+        ns2:WuXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ShuiXing ;
+    owl:sameAs ns2:ShuiXing .
+
+ns2:Si a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Si (Dead)"@en,
+        "死"@zh ;
+    dcterms:source "《玄空秘诀》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        ns2:Si,
+        ns2:WangXiangXiuQiuSi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Si ;
+    owl:sameAs ns2:Si .
+
+ns2:SiLvWenQu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Si Lv Wen Qu"@en,
+        "四绿文曲"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:SiLvWenQu,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:SiLvWenQu ;
+    owl:sameAs ns2:SiLvWenQu .
+
+ns2:TiGan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ti Gan (Substitute Stem)"@en,
+        "替干"@zh ;
+    dcterms:source "《罗盘诀》" ;
+    rdfs:comment "二十四山中的替干山：壬/癸/丙/丁四维替干。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:ErShiSiShan,
+        ns2:NaJia,
+        ns2:TiGan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:TiGan ;
+    owl:sameAs ns2:TiGan .
+
+ns2:TiGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ti Gua (Substitute Trigram)"@en,
+        "替卦"@zh ;
+    dcterms:source "《罗盘诀》" ;
+    rdfs:comment "二十四山中的替卦山：乾/坤/艮/巽四隅替卦。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:ErShiSiShan,
+        ns2:NaJia,
+        ns2:TiGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:TiGua ;
+    owl:sameAs ns2:TiGua .
+
+ns2:TianGan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Heavenly Stems"@en,
+        "天干"@zh ;
+    dcterms:source "《周易》《纳甲筌蹄》" ;
+    rdfs:comment "甲/乙/丙/丁/戊/己/庚/辛/壬/癸十天干。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:NaJia,
+        ns2:TianGan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:TianGan ;
+    owl:sameAs ns2:TianGan .
+
+ns2:TuXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Earth Element"@en,
+        "土行"@zh ;
+    dcterms:source "《五行大义》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:TuXing,
+        ns2:WuXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:TuXing ;
+    owl:sameAs ns2:TuXing .
+
+ns2:Wang a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Wang (Prosperous)"@en,
+        "旺"@zh ;
+    dcterms:source "《玄空秘诀》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        ns2:Wang,
+        ns2:WangXiangXiuQiuSi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Wang ;
+    owl:sameAs ns2:Wang .
+
+ns2:WuHuangLianZhen a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Wu Huang Lian Zhen"@en,
+        "五黄廉贞"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:WuHuangLianZhen,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:WuHuangLianZhen ;
+    owl:sameAs ns2:WuHuangLianZhen .
+
+ns2:XiaYuan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Lower Cycle"@en,
+        "下元"@zh ;
+    dcterms:source "《三元经》" ;
+    rdfs:comment "下元七赤/八白/九紫，1984-2043年。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:SanYuanJiuYun,
+        ns2:XiaYuan,
+        ns2:YuanYun,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:XiaYuan ;
+    owl:sameAs ns2:XiaYuan .
+
+ns2:Xiang a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Xiang (Thriving)"@en,
+        "相"@zh ;
+    dcterms:source "《玄空秘诀》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        ns2:WangXiangXiuQiuSi,
+        ns2:Xiang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Xiang ;
+    owl:sameAs ns2:Xiang .
+
+ns2:Xiong a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Inauspicious"@en,
+        "凶"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:AuspiciousnessLevel,
+        ns2:Xiong,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Xiong ;
+    owl:sameAs ns2:Xiong .
+
+ns2:Xiu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Xiu (Dormant)"@en,
+        "休"@zh ;
+    dcterms:source "《玄空秘诀》" ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        ns2:WangXiangXiuQiuSi,
+        ns2:Xiu,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:Xiu ;
+    owl:sameAs ns2:Xiu .
+
+ns2:XuanWu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Xuan Wu (Black Tortoise)"@en,
+        "玄武砂"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:Sha,
+        ns2:XuanWu,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:XuanWu ;
+    owl:sameAs ns2:XuanWu .
+
+ns2:XunGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Xun Trigram"@en,
+        "巽卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:XunGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:XunGua ;
+    owl:sameAs ns2:XunGua .
+
+ns2:YiBaiTanLang a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Yi Bai Tan Lang"@en,
+        "一白贪狼"@zh ;
+    dcterms:source "《紫白诀》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:YiBaiTanLang,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:YiBaiTanLang ;
+    owl:sameAs ns2:YiBaiTanLang .
+
+ns2:ZhenGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Zhen Trigram"@en,
+        "震卦"@zh ;
+    dcterms:source "《周易》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        ns2:ZhenGua,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ZhenGua ;
+    owl:sameAs ns2:ZhenGua .
+
+ns2:ZhongYuan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Middle Cycle"@en,
+        "中元"@zh ;
+    dcterms:source "《三元经》" ;
+    rdfs:comment "中元四绿/五黄/六白，1924-1983年。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:SanYuanJiuYun,
+        ns2:YuanYun,
+        ns2:ZhongYuan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ZhongYuan ;
+    owl:sameAs ns2:ZhongYuan .
+
+ns2:ZhuQue a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Zhu Que (Red Phoenix)"@en,
+        "朱雀砂"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:Sha,
+        ns2:ZhuQue,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:ZhuQue ;
+    owl:sameAs ns2:ZhuQue .
+
+<http://purl.obolibrary.org/obo/bfo/2.0#Role> a rdfs:Resource ;
+    owl:sameAs <http://purl.obolibrary.org/obo/bfo/2.0#Role> .
+
+ns3:FengShuiRole a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Feng Shui Role"@en,
+        "风水角色"@zh ;
+    rdfs:comment "实体在特定风水语境下扮演的角色，对齐 BFO:Role。如：龙脉、穴场、砂、水、朝、案等。"@zh ;
+    rdfs:subClassOf ns3:FengShuiRole,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Role>,
+        owl:Thing ;
+    owl:equivalentClass ns3:FengShuiRole ;
+    owl:sameAs ns3:FengShuiRole .
+
+ns4:ChineseGrimAge a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Chinese-GrimAge"@en,
+        "Chinese-GrimAge"@zh ;
+    dcterms:source "《Chinese Journal of Epidemiology》2023 / CKB队列" ;
+    rdfs:comment "基于中国人队列(CKB/CHARLS/CLHLS)训练的表观遗传死亡率/寿命预测模型。整合血浆蛋白/甲基化/吸烟包年/性别/年龄，输出GrimAge/剩余寿命/死亡风险分层。C-index ≥ 0.85。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:ChineseGrimAge,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:ChineseGrimAge ;
+    owl:sameAs ns4:ChineseGrimAge .
+
+ns4:CompetingRiskModel a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Competing Risk Model"@en,
+        "竞争风险模型"@zh ;
+    dcterms:source "《竞争风险生存分析》《多状态模型》" ;
+    rdfs:comment "多重终点事件(死亡/疾病/退保/给付/转移/失访)竞争风险建模：Fine-Gray 亚分布风险/原因特异性风险/累积发生函数/灰色模型/多状态模型转移强度。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:CompetingRiskModel,
+        ns4:SurvivalModel,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:CompetingRiskModel ;
+    owl:sameAs ns4:CompetingRiskModel .
+
+ns4:FactorGovernance a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Factor Governance"@en,
+        "因子治理"@zh ;
+    dcterms:source "精算因子治理规范/监管规则/国际精算实务准则" ;
+    rdfs:comment "精算因子全生命周期管理：数据血缘/版本控制/变更审批/独立验证/回测/监控/报告/审计/归档/合规/监管报送。核心：因子库/因子版本/因子变更/因子审计。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns4:FactorGovernance,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns4:FactorGovernance ;
+    owl:sameAs ns4:FactorGovernance .
+
+ns1:EcosystemService a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ecosystem Service / Cultural Ecosystem Service"@en,
+        "生态系统服务/文化生态系统服务"@zh ;
+    dcterms:source "《千年生态系统评估》《生态系统服务评估》《文化生态系统服务》" ;
+    rdfs:comment "自然/人文环境提供给人类的效益：供给服务(粮食/水/木材/药材/能源)/调节服务(气候/水文/水质/土壤/病虫害/授粉/碳汇/微气候/负氧离子)/支持服务(土壤形成/养分循环/初级生产/生物多样性/基因库/物种库/生境/生态廊道/生态安全格局)/文化服务(审美/休闲/旅游/教育/科学/精神/文化/身份/归属/遗产/传承/灵感/艺术/宗教/信仰/场所感/心理健康/社区凝聚/社会资本/文化认同/文化多样性/文化传承/文化创新)。风水'吉庆/福泽/富贵/长寿/康宁/好德/善终'的现代表达。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns1:EcosystemService,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns1:EcosystemService ;
+    owl:sameAs ns1:EcosystemService .
+
+ns1:Governance a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Governance / Community Governance / Self-Governance"@en,
+        "社会治理/社区治理/自治"@zh ;
+    dcterms:source "《基层治理》《社区治理》《乡村治理》" ;
+    rdfs:comment "聚落/社区治理体系：村委会/党支部/村民代表会议/村规民约/理事会/合作社/社工站/网格化/网格员/智慧治理/数字化治理/精细化治理/共建共治共享/党建引领/多元共治/法治/德治/自治/智治/信用治理/网格化治理/问题导向/结果导向/满意度导向。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns1:Governance,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns1:Governance ;
+    owl:sameAs ns1:Governance .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Building> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Building"@en,
+        "建筑/宅院/楼宇"@zh ;
+    dcterms:source "《建筑学》" ;
+    rdfs:comment "居住/祭祀/办公/商业/工业/农业/军事/纪念/景观等功能建筑。核心：坐向/布局/结构/材料/装饰/风水布局/吉凶/等级。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Building>,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Building> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Building> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Microclimate> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Microclimate"@en,
+        "微气候"@zh ;
+    dcterms:source "《地气篇》《微气候学》" ;
+    rdfs:comment "局地尺度气候特征：温度/湿度/风速/风向/日照/辐射/降水/雾露/负氧离子/臭氧/挥发性有机物。风水'气场'的现代物理表征。对齐 SSN-SOSA/O&M/QUDT。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        <http://huyanzhao.org/ontology/hfsco/geography#Microclimate>,
+        <http://huyanzhao.org/ontology/hfsco/geography#QiField>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Microclimate> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Microclimate> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Valley> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Valley"@en,
+        "山谷/沟谷"@zh ;
+    dcterms:source "《地理入门指掌诀》" ;
+    rdfs:comment "两山/岭之间狭长低洼地带，常有水流通过。核心：谷口/谷底/谷肩/谷坡/水系/宽深比。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Valley>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Valley> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Valley> .
+
+ns2:XuanKongFeiXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Xuan Kong Flying Stars"@en,
+        "玄空飞星"@zh ;
+    dcterms:source "《玄空秘诀》《青囊奥语》" ;
+    rdfs:comment "结合元运/卦气/山向/年月日时的动态飞星模型。核心：坐山/向山/来水/去口/零正神判断。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:XuanKongFeiXing,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:XuanKongFeiXing ;
+    owl:sameAs ns2:XuanKongFeiXing .
+
+ns4:ActuarialMemorandum a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Actuarial Memorandum"@en,
+        "精算备忘录"@zh ;
+    dcterms:source "精算备忘录规范/监管规则" ;
+    rdfs:comment "精算师对模型/假设/数据/方法/结果/不确定性/敏感性/合规性/建议的完整书面记录。监管审核/偿付能力报告/产品备案核心文档。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:ActuarialMemorandum,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:ActuarialMemorandum ;
+    owl:sameAs ns4:ActuarialMemorandum .
+
+ns4:Level1AAssumption a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Level 1A Assumption"@en,
+        "Level 1A 假设"@zh ;
+    dcterms:source "精算备忘录规范/监管规则/国际精算实务准则" ;
+    rdfs:comment "精算模型最高级验证标准：10个核心假设全达标。1)数据质量 2)模型规范 3)参数估计 4)模型验证 5)敏感性分析 6)压力测试 7)独立验证 7)文档完整 9)治理流程 10)监管报送。C-index ≥ 0.85，校准曲线良好，NRI/IDI 显著。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns4:Level1AAssumption,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns4:Level1AAssumption ;
+    owl:sameAs ns4:Level1AAssumption .
+
+ns1:Clan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Clan / Lineage / Surname Group"@en,
+        "族群/宗族/姓氏群体"@zh ;
+    dcterms:source "《宗族社会学》《中国族群研究》《族谱学》" ;
+    rdfs:comment "基于血缘/姓氏/祖先崇拜/族谱/祠堂/祭祀/宗法规则/家族规约/家族资产/家族声望形成的社会群体。核心：始迁祖/世系/分支/支系/族规/族约/祠堂/祭祀/族产/族田/族学/族谱/口述史/家族记忆/家族荣誉/家族使命。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:Clan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns1:Clan ;
+    owl:sameAs ns1:Clan .
+
+ns1:CollectiveMemory a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Collective Memory / Village Memory"@en,
+        "聚落记忆/集体记忆"@zh ;
+    dcterms:source "《集体记忆社会学》《口述史学》《文化地理学》" ;
+    rdfs:comment "聚落群体共享的历史记忆：起源传说/迁徙史/战争/灾荒/瘟疫/丰收/名人/事件/传说/传统/习俗/节日/仪式/禁忌/地名由来/古树古井古道古桥古塔古碑古井古道/口述史/族谱/碑记/家谱/地方志/方志/家训/家规/家风。核心：记忆载体/记忆主体/记忆内容/记忆传承/记忆重构/记忆认同/记忆冲突/记忆保护/记忆激活。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:CollectiveMemory,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns1:CollectiveMemory ;
+    owl:sameAs ns1:CollectiveMemory .
+
+ns1:CulturalHeritage a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Cultural Heritage / Intangible Cultural Heritage"@en,
+        "文化遗产/非遗/传统技艺"@zh ;
+    dcterms:source "《非物质文化遗产保护法》《文化遗产保护》" ;
+    rdfs:comment "物质/非物质文化遗产：古建筑/古遗址/古墓葬/石窟寺/石刻/近现代史迹/代表性建筑/传统技艺/传统医药/民间文学/传统音乐/传统舞蹈/传统戏剧/曲艺/传统体育/游艺与杂技/传统美术/传统工艺/传统医药/民俗/传统节日/传统礼仪/传统游艺/传统饮食/传统服饰/传统建筑营造技艺/传统手工技艺/传统农耕技艺/传统渔猎技艺/传统畜牧技艺/传统手工艺/传统生活技艺。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:CulturalHeritage,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns1:CulturalHeritage ;
+    owl:sameAs ns1:CulturalHeritage .
+
+ns1:IndustryPattern a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Industry Pattern / Livelihood Pattern"@en,
+        "产业形态/生计方式"@zh ;
+    dcterms:source "《产业地理学》《乡村振兴》《生计多样化》" ;
+    rdfs:comment "聚落群体的生产生活方式：农/林/牧/渔/工/商/服/旅/文/创/教/医/养/新业态。核心：主导产业/产业结构/产业链/产业集群/产业集聚/产业转型/产业升级/产业融合/产业生态/产业风水/产业与聚落空间/产业与族群/产业与记忆/产业与生态。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:IndustryPattern,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns1:IndustryPattern ;
+    owl:sameAs ns1:IndustryPattern .
+
+ns1:PlaceIdentity a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Place Identity / Cultural Identity"@en,
+        "场所认同/文化认同"@zh ;
+    dcterms:source "《场所认同理论》《文化认同理论》《环境心理学》" ;
+    rdfs:comment "个体/群体对特定场所的认同感：归属感/自豪感/独特性/连续性/自尊/自我延伸/群体区分/边界维护/象征意义/叙事建构/记忆锚定/仪式确认/符号标记/景观标识/文化地标/精神地标/精神家园/心灵归宿/根脉寻找/寻根问祖/认祖归宗。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns1:PlaceIdentity,
+        ns1:PsychologicalSecurity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns1:PlaceIdentity ;
+    owl:sameAs ns1:PlaceIdentity .
+
+ns1:SocialCohesion a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Social Cohesion / Social Capital"@en,
+        "社群凝聚力/社会资本"@zh ;
+    dcterms:source "《社会资本理论》《社区凝聚力》《集体行动理论》" ;
+    rdfs:comment "群体内部连接紧密程度：信任/互助/互惠/规范/网络/参与/共识/共享愿景/集体行动/冲突解决/共同利益/公共产品/治理效能/社区治理/自治/共治/共享/共享愿景/共享价值/共享目标。核心：纽带资本/桥梁资本/连接资本/结构洞/网络密度/中心度/聚类系数/模块度。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns1:SocialCohesion,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns1:SocialCohesion ;
+    owl:sameAs ns1:SocialCohesion .
+
+<http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Feng Shui Forest"@en,
+        "风水林/护村林"@zh ;
+    dcterms:source "《风水林研究》《传统聚落生态学》" ;
+    rdfs:comment "为风水目的人工/自然保护的林木带：护村/护岸/护路/护田/护宅/护坟/隔煞/聚气/导气/调节微气候/生物多样性/文化传承。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest>,
+        <http://huyanzhao.org/ontology/hfsco/geography#Vegetation>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#FengShuiForest> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#QiField> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qi Field / Energy Field"@en,
+        "气场/能量场"@zh ;
+    dcterms:source "《葬书》《青囊经》《地气篇》" ;
+    rdfs:comment "地理空间中不可见的能量场分布：龙气/穴气/明堂气/砂气/水气/煞气/生气/死气/旺气/衰气。可通过微气候/负氧离子/地磁/地电/辐射/植被/动物行为间接测量。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        <http://huyanzhao.org/ontology/hfsco/geography#QiField>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#QiField> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#QiField> .
+
+ns2:ChaoAn a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Chao An (Facing Mountain)"@en,
+        "朝案"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》" ;
+    rdfs:comment "穴场/明堂正前方层层叠叠朝应之山。核心：层数/高度/距离/形态/连贯性/有无尖煞。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:ChaoAn,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:ChaoAn ;
+    owl:sameAs ns2:ChaoAn .
+
+ns2:LongMai a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Long Mai (Dragon Vein)"@en,
+        "龙脉"@zh ;
+    dcterms:source "《葬书》《青囊经》《地理千金赋》" ;
+    rdfs:comment "山脉走向/起伏/气场流动的连贯脉络。核心：来龙/去脉/过峡/发脉/结穿/气场浓淡/阴阳属性。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:LongMai,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:LongMai ;
+    owl:sameAs ns2:LongMai .
+
+ns2:LuoPan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Luo Pan (Compass)"@en,
+        "罗盘"@zh ;
+    dcterms:source "《罗盘诀》" ;
+    rdfs:comment "风水核心工具，包含天地人三盘、二十四山方位系统。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:LuoPan,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:LuoPan ;
+    owl:sameAs ns2:LuoPan .
+
+ns2:MingTang a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ming Tang (Bright Hall)"@en,
+        "明堂"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》" ;
+    rdfs:comment "穴场前方聚气平缓开阔区域。核心指标：宽度/深度/高度差/水口/朝案/照应关系。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:MingTang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:MingTang ;
+    owl:sameAs ns2:MingTang .
+
+owl:DatatypeProperty a rdfs:Resource ;
+    owl:sameAs owl:DatatypeProperty .
+
+owl:Ontology a rdfs:Resource ;
+    owl:sameAs owl:Ontology .
+
+ns4:SurvivalModel a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Survival Model"@en,
+        "生存模型"@zh ;
+    dcterms:source "《精算数学》《生存分析》《机器学习生存分析》" ;
+    rdfs:comment "预测个体/群体生存时间/风险函数/生存函数/累积风险的统计/机器学习模型。核心：Cox比例风险/随机生存森林/深度学习(DeepSurv/DSM/MTLR)/贝叶斯模型平均/Super Learner集成。C-index ≥ 0.85。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:SurvivalModel,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:SurvivalModel ;
+    owl:sameAs ns4:SurvivalModel .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Vegetation> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Vegetation"@en,
+        "植被/林木"@zh ;
+    dcterms:source "《风水林研究》" ;
+    rdfs:comment "植物群落：乔木/灌木/草本/苔藓/林分/林龄/树种/胸径/高度/冠幅/郁闭度/物种丰富度/古树名木/风水林/护村林/护岸林/护路林。风水'砂'的生物表征。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Vegetation>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Vegetation> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Vegetation> .
+
+ns2:QingNangJing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Qing Nang Jing"@en,
+        "青囊经"@zh ;
+    dcterms:source "《青囊经》" ;
+    rdfs:comment "杨救贫著，风水核心经典，龙脉穴场核心理论。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:QingNangJing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:QingNangJing ;
+    owl:sameAs ns2:QingNangJing .
+
+ns2:SanYuanJiuYun a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Three Cycles Nine Periods"@en,
+        "三元九运"@zh ;
+    dcterms:source "《三元经》《玄空大成》" ;
+    rdfs:comment "180年大周期：上元(一白/二黑/三碧)、中元(四绿/五黄/六白)、下元(七赤/八白/九紫)。每运20年。时空宏观演化框架。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:SanYuanJiuYun,
+        ns2:YuanYun,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:SanYuanJiuYun ;
+    owl:sameAs ns2:SanYuanJiuYun .
+
+ns2:ShuiKou a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Shui Kou (Water Mouth)"@en,
+        "水口"@zh ;
+    dcterms:source "《青囊经》《水口诀》" ;
+    rdfs:comment "水流汇聚流出之口。核心：聚拢/锁钥/朝应/去向/有无冲射/吉凶判断。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        ns2:ShuiKou,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:ShuiKou ;
+    owl:sameAs ns2:ShuiKou .
+
+ns3:FengShuiSite a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Feng Shui Site"@en,
+        "风水场所"@zh ;
+    rdfs:comment "具有风水意义的空间区域，对齐 BFO:Site / GeoSPARQL:Feature。包含地理边界、坐标、拓扑关系。"@zh ;
+    rdfs:subClassOf ns3:FengShuiSite,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Site>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns3:FengShuiSite ;
+    owl:sameAs ns3:FengShuiSite .
+
+ns2:ErShiSiShan a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Twenty-Four Mountains"@en,
+        "二十四山"@zh ;
+    dcterms:source "《罗盘诀》《地理指蒙诀》" ;
+    rdfs:comment "罗盘核心方位系统：八卦(8) + 天干(8) + 地支(4) + 替卦/替干(4) = 24山。每山15度。纳甲/飞星/定向/分金核心。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:ErShiSiShan,
+        ns2:NaJia,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ErShiSiShan ;
+    owl:sameAs ns2:ErShiSiShan .
+
+ns2:Sha a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Sha (Guardian Hills)"@en,
+        "砂"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》" ;
+    rdfs:comment "穴场周围护卫山体：左青龙/右白虎/前朱雀/后玄武。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:Sha,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:Sha ;
+    owl:sameAs ns2:Sha .
+
+<http://purl.obolibrary.org/obo/bfo/2.0#Site> a rdfs:Resource ;
+    owl:sameAs <http://purl.obolibrary.org/obo/bfo/2.0#Site> .
+
+ns1:PsychologicalSecurity a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Psychological Security / Place Attachment"@en,
+        "心理安全感/场所依恋"@zh ;
+    dcterms:source "《环境心理学》《场所依恋理论》《社区心理学》" ;
+    rdfs:comment "个体/群体对居住环境的心理感知：安全感/归属感/认同感/自豪感/掌控感/舒适度/满意度/幸福感/焦虑/恐惧/压力/应激/应对/韧性/适应/意义感/价值感/自我效能/集体效能。核心量表：场所依恋量表/心理安全感量表/环境心理量表/生活满意度量表/主观幸福感量表/社区凝聚力量表。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns1:PsychologicalSecurity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns1:PsychologicalSecurity ;
+    owl:sameAs ns1:PsychologicalSecurity .
+
+ns2:AuspiciousnessLevel a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Auspiciousness Level"@en,
+        "吉凶等级"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》" ;
+    rdfs:comment "大吉/吉/平/凶/大凶五级吉凶判断体系。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:AuspiciousnessLevel,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:AuspiciousnessLevel ;
+    owl:sameAs ns2:AuspiciousnessLevel .
+
+ns2:WangXiangXiuQiuSi a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Wang Xiang Xiu Qiu Si"@en,
+        "旺相休囚死"@zh ;
+    dcterms:source "《青囊经》《玄空秘诀》" ;
+    rdfs:comment "卦气五种状态：旺/相/休/囚/死，随元运更替。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        ns2:WangXiangXiuQiuSi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:WangXiangXiuQiuSi ;
+    owl:sameAs ns2:WangXiangXiuQiuSi .
+
+ns2:WuXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Wu Xing (Five Elements)"@en,
+        "五行"@zh ;
+    dcterms:source "《尚书·洪范》《五行大义》" ;
+    rdfs:comment "木/火/土/金/水五行，易学与中医核心理论。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:WuXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:WuXing ;
+    owl:sameAs ns2:WuXing .
+
+ns2:XueChang a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Xue Chang (Acupoint Field)"@en,
+        "穴场"@zh ;
+    dcterms:source "《葬书》《青囊经》《地理千金赋》" ;
+    rdfs:comment "龙脉气场聚结之处，可安葬/建宅/立向。核心：穴心/明堂/砂/水/向/水口/吉凶/等级。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        ns2:XueChang,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns2:XueChang ;
+    owl:sameAs ns2:XueChang .
+
+xsd:string a rdfs:Datatype,
+        rdfs:Resource ;
+    owl:sameAs xsd:string .
+
+ns4:ExperienceRate a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Experience Rate / Actuarial Factor"@en,
+        "经验率/精算因子"@zh ;
+    dcterms:source "中国精算师协会/行业经验率/自产经验率" ;
+    rdfs:comment "基于行业/自产数据统计的：死亡率/疾病率/重疾率/给付率/退保率/费用率/投资收益率/红利演示利率/偿付能力因子/风险保费率/净保费/储备金因子。分年龄/性别/职业/地区/险种/渠道/时期。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:ExperienceRate,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:ExperienceRate ;
+    owl:sameAs ns4:ExperienceRate .
+
+ns2:YuanYun a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Yuan Yun (Great Cycle)"@en,
+        "元运"@zh ;
+    dcterms:source "《周易》《玄空秘诀》" ;
+    rdfs:comment "三元九运中的一个元运，时长20年，对应八卦之一。上元(1-3)、中元(4-6)、下元(7-9)，周期180年。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:YuanYun,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:YuanYun ;
+    owl:sameAs ns2:YuanYun .
+
+owl:AnnotationProperty owl:sameAs owl:AnnotationProperty .
+
+ns4:EpigeneticClock a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Epigenetic Clock"@en,
+        "表观遗传时钟"@zh ;
+    dcterms:source "《Nature Aging》《Aging Cell》《Chinese Journal of Epidemiology》" ;
+    rdfs:comment "基于DNA甲基化/组蛋白修饰/染色质可及性预测生物学年龄/死亡风险/疾病风险的模型。核心：Chinese-GrimAge/PhenoAge/DunedinPACE/Horvath/Hannum/Zhang/Levine/Lu/Yang/自研时钟。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns4:EpigeneticClock,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns4:EpigeneticClock ;
+    owl:sameAs ns4:EpigeneticClock .
+
+ns2:NaJia a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Na Jia (Heavenly Stems & Earthly Branches Mapping)"@en,
+        "纳甲"@zh ;
+    dcterms:source "《周易》《纳甲筌蹄》" ;
+    rdfs:comment "天干地支与八卦/六十四卦/二十四山的配属体系。核心推演规则。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        ns2:NaJia,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns2:NaJia ;
+    owl:sameAs ns2:NaJia .
+
+ns1:Settlement a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Settlement / Village / Community"@en,
+        "聚落/村落/社区"@zh ;
+    dcterms:source "《文化地理学》《人类学》《传统聚落研究》" ;
+    rdfs:comment "人类群体聚居的空间单元：自然村/行政村/社区/街区/镇区/城市/都市圈。核心：空间边界/人口规模/族群构成/产业结构/公共设施/文化设施/治理结构/风水格局/生态环境/历史记忆。对应地理 hfsco-geo:Village。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns1:Settlement,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass ns1:Settlement ;
+    owl:sameAs ns1:Settlement .
+
+ns2:GuaQi a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Gua Qi (Trigram Qi)"@en,
+        "卦气"@zh ;
+    dcterms:source "《青囊经》《玄空飞星》" ;
+    rdfs:comment "八卦在时空中的气场分布状态：旺/相/休/囚/死。随元运更替而周期性变化。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        ns2:GuaQi,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns2:GuaQi ;
+    owl:sameAs ns2:GuaQi .
+
+ns2:BaGua a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Ba Gua (Eight Trigrams)"@en,
+        "八卦"@zh ;
+    dcterms:source "《周易》《说卦传》" ;
+    rdfs:comment "乾/坤/震/巽/坎/离/艮/兑八卦，易学核心符号体系。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:BaGua,
+        ns2:HeTuLuoShu,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:BaGua ;
+    owl:sameAs ns2:BaGua .
+
+ns2:JiuXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Nine Stars"@en,
+        "九星"@zh ;
+    dcterms:source "《紫白诀》《玄空飞星》" ;
+    rdfs:comment "一白贪狼/二黑巨门/三碧禄存/四绿文曲/五黄廉贞/六白武曲/七赤破军/八白左辅/九紫右弼。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:JiuXing,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:JiuXing ;
+    owl:sameAs ns2:JiuXing .
+
+<http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Hydrological Feature"@en,
+        "水文要素"@zh ;
+    dcterms:source "《水口诀》《地理千金赋》" ;
+    rdfs:comment "地表水/地下水要素：江/河/湖/泉/溪/涧/沟/渠/塘/堰/坝/口/流/汇/源/口/流向/水质/水量/水温/水色/水味。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#HydrologyFeature> .
+
+<http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Human Landscape / Building"@en,
+        "人文景观/建筑"@zh ;
+    dcterms:source "《传统聚落风水格局识别》" ;
+    rdfs:comment "人类活动形成的空间实体：村落/宅院/祠堂/塔/桥/路/井/田/园/庙/观/碑/碣/牌坊/牌楼/界石/界碑/界沟/界河/界渠/界道/界墙/界树/界石/界碑。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#HumanLandscape> .
+
+ns2:ZiBaiFeiXing a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Purple White Flying Stars"@en,
+        "紫白飞星"@zh ;
+    dcterms:source "《紫白诀》《玄空飞星秘诀》" ;
+    rdfs:comment "以洛书九宫为矩阵，按年/月/日/时飞布九星(一白贪狼/二黑巨门/三碧禄存/四绿文曲/五黄廉贞/六白武曲/七赤破军/八白左辅/九紫右弼)。判断时空吉凶核心模型。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        ns2:ZiBaiFeiXing,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:ZiBaiFeiXing ;
+    owl:sameAs ns2:ZiBaiFeiXing .
+
+ns2:JiuGong a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Nine Palaces"@en,
+        "九宫"@zh ;
+    dcterms:source "《洛书》《九宫易》" ;
+    rdfs:comment "洛书九宫空间矩阵：坎一/坤二/震三/巽四/中五/乾六/兑七/艮八/离九。紫白飞星/玄空排布基础。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        ns2:JiuGong,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:JiuGong ;
+    owl:sameAs ns2:JiuGong .
+
+ns3:FengShuiProcess a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Feng Shui Process"@en,
+        "风水过程"@zh ;
+    dcterms:source "BFO 2.0 规范" ;
+    rdfs:comment "风水领域的过程/活动/事件，对齐 BFO:Process。包括推演、布局、调整、验证等。"@zh ;
+    rdfs:subClassOf ns3:FengShuiProcess,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Process>,
+        owl:Thing ;
+    owl:equivalentClass ns3:FengShuiProcess ;
+    owl:sameAs ns3:FengShuiProcess .
+
+<http://purl.obolibrary.org/obo/bfo/2.0#Process> a rdfs:Resource ;
+    owl:sameAs <http://purl.obolibrary.org/obo/bfo/2.0#Process> .
+
+rdf:Property owl:sameAs rdf:Property .
+
+owl:ObjectProperty a rdfs:Resource ;
+    owl:sameAs owl:ObjectProperty .
+
+<http://huyanzhao.org/ontology/hfsco/geography#Landform> a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Landform Unit"@en,
+        "地形单元"@zh ;
+    dcterms:source "《地理入门指掌诀》《地貌学》" ;
+    rdfs:comment "地表形态基本单元：山/岭/峰/峦/峡/谷/盆/平/坡/崖/石/洞/台/原/滩/洲/岛/礁/滩等。核心属性：高程/坡度/坡向/起伏度/切割度/形态指数。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://huyanzhao.org/ontology/hfsco/geography#Landform>,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        geo:Feature,
+        owl:Thing ;
+    owl:equivalentClass <http://huyanzhao.org/ontology/hfsco/geography#Landform> ;
+    owl:sameAs <http://huyanzhao.org/ontology/hfsco/geography#Landform> .
+
+ns3:FengShuiQuality a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Feng Shui Quality"@en,
+        "风水质量"@zh ;
+    rdfs:comment "风水实体固有的质量/属性/特征，对齐 BFO:Quality。包括吉凶、旺衰、浓淡、流向等。"@zh ;
+    rdfs:subClassOf ns3:FengShuiQuality,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Quality>,
+        owl:Thing ;
+    owl:equivalentClass ns3:FengShuiQuality ;
+    owl:sameAs ns3:FengShuiQuality .
+
+ns2:HeTuLuoShu a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "He Tu Luo Shu (River Map & Luo Book)"@en,
+        "河图洛书"@zh ;
+    dcterms:source "《礼记·中庸》《易纂》" ;
+    rdfs:comment "先天/后天数理基础：河图十数(1-10)、洛书九宫(1-9)。空间布局/时间推演的数学内核。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        ns2:HeTuLuoShu,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns2:HeTuLuoShu ;
+    owl:sameAs ns2:HeTuLuoShu .
+
+rdfs:Datatype owl:sameAs rdfs:Datatype .
+
+<http://purl.obolibrary.org/obo/bfo/2.0#Quality> a rdfs:Resource ;
+    owl:sameAs <http://purl.obolibrary.org/obo/bfo/2.0#Quality> .
+
+geo:Feature a rdfs:Resource ;
+    owl:sameAs geo:Feature .
+
+owl:Class a rdfs:Resource ;
+    owl:sameAs owl:Class .
+
+ns3:FengShuiEntity a rdfs:Resource,
+        owl:Class ;
+    rdfs:label "Feng Shui Entity"@en,
+        "风水实体"@zh ;
+    dcterms:source "BFO 2.0 规范" ;
+    rdfs:comment "所有人文风水领域实体的根类，对齐 BFO:Entity。所有领域实体均为其子类。"@zh ;
+    rdfs:subClassOf ns3:FengShuiEntity,
+        <http://purl.obolibrary.org/obo/bfo/2.0#Entity>,
+        owl:Thing ;
+    owl:equivalentClass ns3:FengShuiEntity ;
+    owl:sameAs ns3:FengShuiEntity .
+
+<http://purl.obolibrary.org/obo/bfo/2.0#Entity> a rdfs:Resource ;
+    owl:sameAs <http://purl.obolibrary.org/obo/bfo/2.0#Entity> .
+
+owl:Thing a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass owl:Thing ;
+    owl:sameAs owl:Thing .
+
+rdfs:Resource owl:sameAs rdfs:Resource .
+
+
