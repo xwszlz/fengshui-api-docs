@@ -22,9 +22,15 @@ shiro.ini
 *.bak
 *.bak-*
 *.p0bak-*
+*.consolebak-*
+deployment/_backup-plugins/
 *.tmp
 *.orig
 *~
+
+# ---- 根目录临时验证文件（非测试套件）----
+# 注意：此规则仅作用于 ontology-builder/ 下，不影响 tests/ 目录
+test_*.ttl
 
 # ---- Python ----
 __pycache__/
