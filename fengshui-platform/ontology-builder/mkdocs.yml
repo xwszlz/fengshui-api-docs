@@ -1,0 +1,152 @@
+site_name: "HFSCO - 胡焱照人文风水核心本体"
+site_description: "整合易学时空、地理环境、人文生态、精算生存四大领域的语义互操作平台"
+site_author: "本体工程团队"
+site_url: "https://huyanzhao.org/ontology/hfsco"
+
+repo_name: "huyanzhao/fengshui-ontology"
+repo_url: "https://github.com/xwszlz/fengshui-platform"
+
+copyright: "© 2025 胡焱照人文风水研究团队"
+
+docs_dir: "docs_src"
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: 切换至深色模式
+    - scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: 切换至浅色模式
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.tabs.link
+    - toc.integrate
+
+plugins:
+  - search:
+      lang: zh
+  - macros
+  - gen-files:
+      scripts:
+        - scripts/gen_class_docs.py
+        - scripts/gen_query_docs.py
+  - literate-nav:
+      nav_file: SUMMARY.md
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: sparql
+          class: sparql
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra:
+  version: "0.1.0"
+  status: "M1 Milestone (127 classes, 65 queries, 100+ instances)"
+  sparql_endpoint: "http://127.0.0.1:3030/hfsco/query"
+  ontology_iri: "http://huyanzhao.org/ontology/hfsco#"
+  namespaces:
+    hfsco: "http://huyanzhao.org/ontology/hfsco#"
+    hfsco-yj: "http://huyanzhao.org/ontology/hfsco/yijing#"
+    hfsco-geo: "http://huyanzhao.org/ontology/hfsco/geography#"
+    hfsco-eco: "http://huyanzhao.org/ontology/hfsco/ecology#"
+    hfsco-act: "http://huyanzhao.org/ontology/hfsco/actuarial#"
+    hfsco-ext: "http://huyanzhao.org/ontology/hfsco/extension#"
+    bfo: "http://purl.obolibrary.org/obo/bfo/2.0#"
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+nav:
+  - 首页: index.md
+  - 快速开始: getting-started.md
+  - 本体概览:
+      - 设计原则: ontology/design-principles.md
+      - 命名空间: ontology/namespaces.md
+      - 核心类层级: ontology/core-hierarchy.md
+      - BFO 对齐: ontology/bfo-alignment.md
+  - 领域本体:
+      - 易学时空 (yijing):
+          - 概览: domains/yijing/overview.md
+      - 地理环境 (geography):
+          - 概览: domains/geography/overview.md
+      - 人文生态 (ecology):
+          - 概览: domains/ecology/overview.md
+      - 精算生存 (actuarial):
+          - 概览: domains/actuarial/overview.md
+  - 实例与案例:
+      - 核心实例: instances/core-instances.md
+      - 穴场案例: instances/xue-chang-cases.md
+  - SPARQL 查询库:
+      - 概览: sparql/overview.md
+      - 交互查询台: sparql/console.md
+      - 核心查询: sparql/core.md
+      - 易学查询: sparql/yijing.md
+      - 地理查询: sparql/geography.md
+  - 度量与验证:
+      - 质量度量: metrics/quality-metrics.md
+      - SHACL 验证: metrics/shacl-validation.md
+      - 命名规范: metrics/naming-conventions.md
+      - 版本基线: metrics/version-baseline.md
+  - 部署与运维:
+      - 本地开发: deployment/local-dev.md
+      - Docker 部署: deployment/docker.md
+      - Fuseki 配置: deployment/fuseki.md
+      - CI/CD: deployment/ci-cd.md
+  - 开发指南:
+      - 管线架构: development/pipeline-architecture.md
+      - 扩展本体: development/extending-ontology.md
+      - 贡献指南: development/contributing.md
+      - 变更日志: development/changelog.md
