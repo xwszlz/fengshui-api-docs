@@ -39,86 +39,525 @@ hfsco-yj:YuanYun a owl:Class ;
     rdfs:label "元运"@zh, "Yuan Yun (Great Cycle)"@en ;
     rdfs:comment "三元九运中的一个元运，时长20年，对应八卦之一。上元(1-3)、中元(4-6)、下元(7-9)，周期180年。"@zh ;
     rdfs:subClassOf hfsco:FengShuiProcess ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《周易》《玄空秘诀》" .
 
 hfsco-yj:GuaQi a owl:Class ;
     rdfs:label "卦气"@zh, "Gua Qi (Trigram Qi)"@en ;
     rdfs:comment "八卦在时空中的气场分布状态：旺/相/休/囚/死。随元运更替而周期性变化。"@zh ;
     rdfs:subClassOf hfsco:FengShuiQuality ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《青囊经》《玄空飞星》" .
 
 hfsco-yj:NaJia a owl:Class ;
     rdfs:label "纳甲"@zh, "Na Jia (Heavenly Stems & Earthly Branches Mapping)"@en ;
     rdfs:comment "天干地支与八卦/六十四卦/二十四山的配属体系。核心推演规则。"@zh ;
     rdfs:subClassOf hfsco:FengShuiProcess ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《周易》《纳甲筌蹄》" .
 
 hfsco-yj:HeTuLuoShu a owl:Class ;
     rdfs:label "河图洛书"@zh, "He Tu Luo Shu (River Map & Luo Book)"@en ;
     rdfs:comment "先天/后天数理基础：河图十数(1-10)、洛书九宫(1-9)。空间布局/时间推演的数学内核。"@zh ;
     rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《礼记·中庸》《易纂》" .
 
 hfsco-yj:JiuGong a owl:Class ;
     rdfs:label "九宫"@zh, "Nine Palaces"@en ;
     rdfs:comment "洛书九宫空间矩阵：坎一/坤二/震三/巽四/中五/乾六/兑七/艮八/离九。紫白飞星/玄空排布基础。"@zh ;
     rdfs:subClassOf hfsco-yj:HeTuLuoShu ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《洛书》《九宫易》" .
 
 hfsco-yj:ZiBaiFeiXing a owl:Class ;
     rdfs:label "紫白飞星"@zh, "Purple White Flying Stars"@en ;
     rdfs:comment "以洛书九宫为矩阵，按年/月/日/时飞布九星(一白贪狼/二黑巨门/三碧禄存/四绿文曲/五黄廉贞/六白武曲/七赤破军/八白左辅/九紫右弼)。判断时空吉凶核心模型。"@zh ;
     rdfs:subClassOf hfsco-yj:JiuGong ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《紫白诀》《玄空飞星秘诀》" .
 
 hfsco-yj:XuanKongFeiXing a owl:Class ;
     rdfs:label "玄空飞星"@zh, "Xuan Kong Flying Stars"@en ;
     rdfs:comment "结合元运/卦气/山向/年月日时的动态飞星模型。核心：坐山/向山/来水/去口/零正神判断。"@zh ;
     rdfs:subClassOf hfsco-yj:ZiBaiFeiXing ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《玄空秘诀》《青囊奥语》" .
 
 hfsco-yj:ErShiSiShan a owl:Class ;
     rdfs:label "二十四山"@zh, "Twenty-Four Mountains"@en ;
     rdfs:comment "罗盘核心方位系统：八卦(8) + 天干(8) + 地支(4) + 替卦/替干(4) = 24山。每山15度。纳甲/飞星/定向/分金核心。"@zh ;
     rdfs:subClassOf hfsco-yj:NaJia ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《罗盘诀》《地理指蒙诀》" .
 
 hfsco-yj:SanYuanJiuYun a owl:Class ;
     rdfs:label "三元九运"@zh, "Three Cycles Nine Periods"@en ;
     rdfs:comment "180年大周期：上元(一白/二黑/三碧)、中元(四绿/五黄/六白)、下元(七赤/八白/九紫)。每运20年。时空宏观演化框架。"@zh ;
     rdfs:subClassOf hfsco-yj:YuanYun ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《三元经》《玄空大成》" .
 
 hfsco-yj:MingTang a owl:Class ;
     rdfs:label "明堂"@zh, "Ming Tang (Bright Hall)"@en ;
     rdfs:comment "穴场前方聚气平缓开阔区域。核心指标：宽度/深度/高度差/水口/朝案/照应关系。"@zh ;
     rdfs:subClassOf hfsco-geo:Landform ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《青囊经》《地理千金赋》" .
 
 hfsco-yj:ChaoAn a owl:Class ;
     rdfs:label "朝案"@zh, "Chao An (Facing Mountain)"@en ;
     rdfs:comment "穴场/明堂正前方层层叠叠朝应之山。核心：层数/高度/距离/形态/连贯性/有无尖煞。"@zh ;
     rdfs:subClassOf hfsco-geo:Landform ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《青囊经》《地理千金赋》" .
 
 hfsco-yj:ShuiKou a owl:Class ;
     rdfs:label "水口"@zh, "Shui Kou (Water Mouth)"@en ;
     rdfs:comment "水流汇聚流出之口。核心：聚拢/锁钥/朝应/去向/有无冲射/吉凶判断。"@zh ;
     rdfs:subClassOf hfsco-geo:HydrologyFeature ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《青囊经》《水口诀》" .
 
 hfsco-yj:LongMai a owl:Class ;
     rdfs:label "龙脉"@zh, "Long Mai (Dragon Vein)"@en ;
     rdfs:comment "山脉走向/起伏/气场流动的连贯脉络。核心：来龙/去脉/过峡/发脉/结穿/气场浓淡/阴阳属性。"@zh ;
     rdfs:subClassOf hfsco-geo:Landform ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《葬书》《青囊经》《地理千金赋》" .
 
 hfsco-yj:XueChang a owl:Class ;
     rdfs:label "穴场"@zh, "Xue Chang (Acupoint Field)"@en ;
     rdfs:comment "龙脉气场聚结之处，可安葬/建宅/立向。核心：穴心/明堂/砂/水/向/水口/吉凶/等级。"@zh ;
     rdfs:subClassOf hfsco-geo:Landform ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《葬书》《青囊经》《地理千金赋》" .
 
+
+
+# ============================================================
+# 扩展类：八卦与五行体系
+# ============================================================
+
+hfsco-yj:BaGua a owl:Class ;
+    rdfs:label "八卦"@zh, "Ba Gua (Eight Trigrams)"@en ;
+    rdfs:comment "乾/坤/震/巽/坎/离/艮/兑八卦，易学核心符号体系。"@zh ;
+    rdfs:subClassOf hfsco-yj:HeTuLuoShu ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》《说卦传》" .
+
+hfsco-yj:QianGua a owl:Class ;
+    rdfs:label "乾卦"@zh, "Qian Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:KunGua a owl:Class ;
+    rdfs:label "坤卦"@zh, "Kun Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:ZhenGua a owl:Class ;
+    rdfs:label "震卦"@zh, "Zhen Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:XunGua a owl:Class ;
+    rdfs:label "巽卦"@zh, "Xun Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:KanGua a owl:Class ;
+    rdfs:label "坎卦"@zh, "Kan Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:LiGua a owl:Class ;
+    rdfs:label "离卦"@zh, "Li Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:GenGua a owl:Class ;
+    rdfs:label "艮卦"@zh, "Gen Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+hfsco-yj:DuiGua a owl:Class ;
+    rdfs:label "兑卦"@zh, "Dui Trigram"@en ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》" .
+
+# ============================================================
+# 扩展类：五行体系
+# ============================================================
+
+hfsco-yj:WuXing a owl:Class ;
+    rdfs:label "五行"@zh, "Wu Xing (Five Elements)"@en ;
+    rdfs:comment "木/火/土/金/水五行，易学与中医核心理论。"@zh ;
+    rdfs:subClassOf hfsco-yj:HeTuLuoShu ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《尚书·洪范》《五行大义》" .
+
+hfsco-yj:MuXing a owl:Class ;
+    rdfs:label "木行"@zh, "Wood Element"@en ;
+    rdfs:subClassOf hfsco-yj:WuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《五行大义》" .
+
+hfsco-yj:HuoXing a owl:Class ;
+    rdfs:label "火行"@zh, "Fire Element"@en ;
+    rdfs:subClassOf hfsco-yj:WuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《五行大义》" .
+
+hfsco-yj:TuXing a owl:Class ;
+    rdfs:label "土行"@zh, "Earth Element"@en ;
+    rdfs:subClassOf hfsco-yj:WuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《五行大义》" .
+
+hfsco-yj:JinXing a owl:Class ;
+    rdfs:label "金行"@zh, "Metal Element"@en ;
+    rdfs:subClassOf hfsco-yj:WuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《五行大义》" .
+
+hfsco-yj:ShuiXing a owl:Class ;
+    rdfs:label "水行"@zh, "Water Element"@en ;
+    rdfs:subClassOf hfsco-yj:WuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《五行大义》" .
+
+# ============================================================
+# 扩展类：天干地支与六十四卦
+# ============================================================
+
+hfsco-yj:TianGan a owl:Class ;
+    rdfs:label "天干"@zh, "Heavenly Stems"@en ;
+    rdfs:comment "甲/乙/丙/丁/戊/己/庚/辛/壬/癸十天干。"@zh ;
+    rdfs:subClassOf hfsco-yj:NaJia ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》《纳甲筌蹄》" .
+
+hfsco-yj:DiZhi a owl:Class ;
+    rdfs:label "地支"@zh, "Earthly Branches"@en ;
+    rdfs:comment "子/丑/寅/卯/辰/巳/午/未/申/酉/戌/亥十二地支。"@zh ;
+    rdfs:subClassOf hfsco-yj:NaJia ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》《纳甲筌蹄》" .
+
+hfsco-yj:LiuSiSiGua a owl:Class ;
+    rdfs:label "六十四卦"@zh, "Sixty-Four Hexagrams"@en ;
+    rdfs:comment "八卦重叠生成六十四卦，易学完备符号系统。"@zh ;
+    rdfs:subClassOf hfsco-yj:BaGua ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《周易》《卦序》" .
+
+# ============================================================
+# 扩展类：九星与吉凶体系
+# ============================================================
+
+hfsco-yj:JiuXing a owl:Class ;
+    rdfs:label "九星"@zh, "Nine Stars"@en ;
+    rdfs:comment "一白贪狼/二黑巨门/三碧禄存/四绿文曲/五黄廉贞/六白武曲/七赤破军/八白左辅/九紫右弼。"@zh ;
+    rdfs:subClassOf hfsco-yj:ZiBaiFeiXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》《玄空飞星》" .
+
+hfsco-yj:AuspiciousnessLevel a owl:Class ;
+    rdfs:label "吉凶等级"@zh, "Auspiciousness Level"@en ;
+    rdfs:comment "大吉/吉/平/凶/大凶五级吉凶判断体系。"@zh ;
+    rdfs:subClassOf hfsco:FengShuiQuality ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》《地理千金赋》" .
+
+hfsco-yj:DaJi a owl:Class ;
+    rdfs:label "大吉"@zh, "Great Auspicious"@en ;
+    rdfs:subClassOf hfsco-yj:AuspiciousnessLevel ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:Ji a owl:Class ;
+    rdfs:label "吉"@zh, "Auspicious"@en ;
+    rdfs:subClassOf hfsco-yj:AuspiciousnessLevel ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:Ping a owl:Class ;
+    rdfs:label "平"@zh, "Neutral"@en ;
+    rdfs:subClassOf hfsco-yj:AuspiciousnessLevel ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:Xiong a owl:Class ;
+    rdfs:label "凶"@zh, "Inauspicious"@en ;
+    rdfs:subClassOf hfsco-yj:AuspiciousnessLevel ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:DaXiong a owl:Class ;
+    rdfs:label "大凶"@zh, "Great Inauspicious"@en ;
+    rdfs:subClassOf hfsco-yj:AuspiciousnessLevel ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》" .
+
+# ============================================================
+# 扩展类：旺相休囚死与零正神
+# ============================================================
+
+hfsco-yj:WangXiangXiuQiuSi a owl:Class ;
+    rdfs:label "旺相休囚死"@zh, "Wang Xiang Xiu Qiu Si"@en ;
+    rdfs:comment "卦气五种状态：旺/相/休/囚/死，随元运更替。"@zh ;
+    rdfs:subClassOf hfsco-yj:GuaQi ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《青囊经》《玄空秘诀》" .
+
+hfsco-yj:Wang a owl:Class ;
+    rdfs:label "旺"@zh, "Wang (Prosperous)"@en ;
+    rdfs:subClassOf hfsco-yj:WangXiangXiuQiuSi ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《玄空秘诀》" .
+
+hfsco-yj:Xiang a owl:Class ;
+    rdfs:label "相"@zh, "Xiang (Thriving)"@en ;
+    rdfs:subClassOf hfsco-yj:WangXiangXiuQiuSi ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《玄空秘诀》" .
+
+hfsco-yj:Xiu a owl:Class ;
+    rdfs:label "休"@zh, "Xiu (Dormant)"@en ;
+    rdfs:subClassOf hfsco-yj:WangXiangXiuQiuSi ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《玄空秘诀》" .
+
+hfsco-yj:Qiu a owl:Class ;
+    rdfs:label "囚"@zh, "Qiu (Imprisoned)"@en ;
+    rdfs:subClassOf hfsco-yj:WangXiangXiuQiuSi ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《玄空秘诀》" .
+
+hfsco-yj:Si a owl:Class ;
+    rdfs:label "死"@zh, "Si (Dead)"@en ;
+    rdfs:subClassOf hfsco-yj:WangXiangXiuQiuSi ;
+    rdfs:subClassOf bfo:Quality ;
+    dcterms:source "《玄空秘诀》" .
+
+hfsco-yj:LingZhengShen a owl:Class ;
+    rdfs:label "零正神"@zh, "Ling Zheng Shen"@en ;
+    rdfs:comment "玄空飞星零正神判断，区分来水去口吉凶。"@zh ;
+    rdfs:subClassOf hfsco-yj:XuanKongFeiXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《玄空秘诀》" .
+
+# ============================================================
+# 扩展类：三元九运细分
+# ============================================================
+
+hfsco-yj:ShangYuan a owl:Class ;
+    rdfs:label "上元"@zh, "Upper Cycle"@en ;
+    rdfs:comment "上元一白/二黑/三碧，1864-1923年。"@zh ;
+    rdfs:subClassOf hfsco-yj:SanYuanJiuYun ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《三元经》" .
+
+hfsco-yj:ZhongYuan a owl:Class ;
+    rdfs:label "中元"@zh, "Middle Cycle"@en ;
+    rdfs:comment "中元四绿/五黄/六白，1924-1983年。"@zh ;
+    rdfs:subClassOf hfsco-yj:SanYuanJiuYun ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《三元经》" .
+
+hfsco-yj:XiaYuan a owl:Class ;
+    rdfs:label "下元"@zh, "Lower Cycle"@en ;
+    rdfs:comment "下元七赤/八白/九紫，1984-2043年。"@zh ;
+    rdfs:subClassOf hfsco-yj:SanYuanJiuYun ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《三元经》" .
+
+# ============================================================
+# 扩展类：九星详细
+# ============================================================
+
+hfsco-yj:YiBaiTanLang a owl:Class ;
+    rdfs:label "一白贪狼"@zh, "Yi Bai Tan Lang"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:ErHeiJuMen a owl:Class ;
+    rdfs:label "二黑巨门"@zh, "Er Hei Ju Men"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:SanBiLuCun a owl:Class ;
+    rdfs:label "三碧禄存"@zh, "San Bi Lu Cun"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:SiLvWenQu a owl:Class ;
+    rdfs:label "四绿文曲"@zh, "Si Lv Wen Qu"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:WuHuangLianZhen a owl:Class ;
+    rdfs:label "五黄廉贞"@zh, "Wu Huang Lian Zhen"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:LiuBaiWuQu a owl:Class ;
+    rdfs:label "六白武曲"@zh, "Liu Bai Wu Qu"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:QiChiPoJun a owl:Class ;
+    rdfs:label "七赤破军"@zh, "Qi Chi Po Jun"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:BaBaiZuoFu a owl:Class ;
+    rdfs:label "八白左辅"@zh, "Ba Bai Zuo Fu"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+hfsco-yj:JiuZiYouBi a owl:Class ;
+    rdfs:label "九紫右弼"@zh, "Jiu Zi You Bi"@en ;
+    rdfs:subClassOf hfsco-yj:JiuXing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《紫白诀》" .
+
+# ============================================================
+# 扩展类：二十四山细分
+# ============================================================
+
+hfsco-yj:TiGua a owl:Class ;
+    rdfs:label "替卦"@zh, "Ti Gua (Substitute Trigram)"@en ;
+    rdfs:comment "二十四山中的替卦山：乾/坤/艮/巽四隅替卦。"@zh ;
+    rdfs:subClassOf hfsco-yj:ErShiSiShan ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《罗盘诀》" .
+
+hfsco-yj:TiGan a owl:Class ;
+    rdfs:label "替干"@zh, "Ti Gan (Substitute Stem)"@en ;
+    rdfs:comment "二十四山中的替干山：壬/癸/丙/丁四维替干。"@zh ;
+    rdfs:subClassOf hfsco-yj:ErShiSiShan ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《罗盘诀》" .
+
+hfsco-yj:LuoPan a owl:Class ;
+    rdfs:label "罗盘"@zh, "Luo Pan (Compass)"@en ;
+    rdfs:comment "风水核心工具，包含天地人三盘、二十四山方位系统。"@zh ;
+    rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《罗盘诀》" .
+
+hfsco-yj:FenJin a owl:Class ;
+    rdfs:label "分金"@zh, "Fen Jin (Gold Division)"@en ;
+    rdfs:comment "罗盘分金精度，二十四山每山15度细分。"@zh ;
+    rdfs:subClassOf hfsco-yj:LuoPan ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《罗盘诀》" .
+
+hfsco-yj:DingXiang a owl:Class ;
+    rdfs:label "定向"@zh, "Ding Xiang (Orientation)"@en ;
+    rdfs:comment "坐山向向确定，风水布局核心。"@zh ;
+    rdfs:subClassOf hfsco-yj:LuoPan ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《罗盘诀》" .
+
+# ============================================================
+# 扩展类：砂水朝案细分
+# ============================================================
+
+hfsco-yj:Sha a owl:Class ;
+    rdfs:label "砂"@zh, "Sha (Guardian Hills)"@en ;
+    rdfs:comment "穴场周围护卫山体：左青龙/右白虎/前朱雀/后玄武。"@zh ;
+    rdfs:subClassOf hfsco-geo:Landform ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊经》《地理千金赋》" .
+
+hfsco-yj:QingLong a owl:Class ;
+    rdfs:label "青龙砂"@zh, "Qing Long (Green Dragon)"@en ;
+    rdfs:subClassOf hfsco-yj:Sha ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:BaiHu a owl:Class ;
+    rdfs:label "白虎砂"@zh, "Bai Hu (White Tiger)"@en ;
+    rdfs:subClassOf hfsco-yj:Sha ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:ZhuQue a owl:Class ;
+    rdfs:label "朱雀砂"@zh, "Zhu Que (Red Phoenix)"@en ;
+    rdfs:subClassOf hfsco-yj:Sha ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:XuanWu a owl:Class ;
+    rdfs:label "玄武砂"@zh, "Xuan Wu (Black Tortoise)"@en ;
+    rdfs:subClassOf hfsco-yj:Sha ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:LaiShui a owl:Class ;
+    rdfs:label "来水"@zh, "Incoming Water"@en ;
+    rdfs:comment "穴场前方来水方向，判断财气来源。"@zh ;
+    rdfs:subClassOf hfsco-geo:HydrologyFeature ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《水口诀》" .
+
+hfsco-yj:QuKou a owl:Class ;
+    rdfs:label "去口"@zh, "Outgoing Water"@en ;
+    rdfs:comment "穴场水流去向，判断财气去留。"@zh ;
+    rdfs:subClassOf hfsco-geo:HydrologyFeature ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《水口诀》" .
+
+# ============================================================
+# 扩展类：经典文献实体
+# ============================================================
+
+hfsco-yj:QingNangJing a owl:Class ;
+    rdfs:label "青囊经"@zh, "Qing Nang Jing"@en ;
+    rdfs:comment "杨救贫著，风水核心经典，龙脉穴场核心理论。"@zh ;
+    rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊经》" .
+
+hfsco-yj:QingNangAoYu a owl:Class ;
+    rdfs:label "青囊奥语"@zh, "Qing Nang Ao Yu"@en ;
+    rdfs:comment "青囊经注疏，阐述龙法穴法砂水法。"@zh ;
+    rdfs:subClassOf hfsco-yj:QingNangJing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《青囊奥语》" .
+
+hfsco-yj:DiLiQianJinFu a owl:Class ;
+    rdfs:label "地理千金赋"@zh, "Di Li Qian Jin Fu"@en ;
+    rdfs:comment "杨筠松著，风水操作实务总纲。"@zh ;
+    rdfs:subClassOf hfsco-yj:QingNangJing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《地理千金赋》" .
+
+hfsco-yj:DiLiRuMenZhiZhangJue a owl:Class ;
+    rdfs:label "地理入门指掌诀"@zh, "Di Li Ru Men Zhi Zhang Jue"@en ;
+    rdfs:comment "风水入门指诀，口诀实用。"@zh ;
+    rdfs:subClassOf hfsco-yj:QingNangJing ;
+    rdfs:subClassOf bfo:Entity ;
+    dcterms:source "《地理入门指掌诀》" .
 # ============================================================
 # 核心关系 (易学时空特有)
 # ============================================================

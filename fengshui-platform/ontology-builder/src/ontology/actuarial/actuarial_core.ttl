@@ -41,84 +41,98 @@ hfsco-act:EpigeneticClock a owl:Class ;
     rdfs:label "表观遗传时钟"@zh, "Epigenetic Clock"@en ;
     rdfs:comment "基于DNA甲基化/组蛋白修饰/染色质可及性预测生物学年龄/死亡风险/疾病风险的模型。核心：Chinese-GrimAge/PhenoAge/DunedinPACE/Horvath/Hannum/Zhang/Levine/Lu/Yang/自研时钟。"@zh ;
     rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《Nature Aging》《Aging Cell》《Chinese Journal of Epidemiology》" .
 
 hfsco-act:ChineseGrimAge a owl:Class ;
     rdfs:label "Chinese-GrimAge"@zh, "Chinese-GrimAge"@en ;
     rdfs:comment "基于中国人队列(CKB/CHARLS/CLHLS)训练的表观遗传死亡率/寿命预测模型。整合血浆蛋白/甲基化/吸烟包年/性别/年龄，输出GrimAge/剩余寿命/死亡风险分层。C-index ≥ 0.85。"@zh ;
     rdfs:subClassOf hfsco-act:EpigeneticClock ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《Chinese Journal of Epidemiology》2023 / CKB队列" .
 
 hfsco-act:PhenoAge a owl:Class ;
     rdfs:label "PhenoAge (表型年龄)"@zh, "PhenoAge"@en ;
     rdfs:comment "基于常规生化指标(白蛋白/肌酐/葡萄糖/CRP/淋巴细胞比值/平均红细胞体积/红细胞分布宽度/白细胞计数/年龄)预测表型年龄/加速衰老/死亡风险。"@zh ;
     rdfs:subClassOf hfsco-act:EpigeneticClock ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "Levine et al. 2018 / CHARLS队列验证" .
 
 hfsco-act:DunedinPACE a owl:Class ;
     rdfs:label "DunedinPACE (衰老速度)"@zh, "DunedinPACE (Pace of Aging)"@en ;
     rdfs:comment "基于DNA甲基化纵向追踪的衰老速度指标。输出：每年衰老年数/相对衰老速度/器官系统衰老分解。Dunedin研究队列/中国队列验证。"@zh ;
     rdfs:subClassOf hfsco-act:EpigeneticClock ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "Belsky et al. 2022 / CKB/CHARLS验证" .
 
 hfsco-act:SurvivalModel a owl:Class ;
     rdfs:label "生存模型"@zh, "Survival Model"@en ;
     rdfs:comment "预测个体/群体生存时间/风险函数/生存函数/累积风险的统计/机器学习模型。核心：Cox比例风险/随机生存森林/深度学习(DeepSurv/DSM/MTLR)/贝叶斯模型平均/Super Learner集成。C-index ≥ 0.85。"@zh ;
     rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《精算数学》《生存分析》《机器学习生存分析》" .
 
 hfsco-act:ChineseLifeTable a owl:Class ;
     rdfs:label "中国人寿表"@zh, "Chinese Life Table"@en ;
     rdfs:comment "中国精算师协会发布的第4/5/6/7次国家人寿表、行业经验寿表、分地区/城乡/职业/收入分层寿表。精算定价/储备/偿付能力核心依据。"@zh ;
     rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "中国精算师协会/《中国人寿表》第4-7次" .
 
 hfsco-act:ExperienceRate a owl:Class ;
     rdfs:label "经验率/精算因子"@zh, "Experience Rate / Actuarial Factor"@en ;
     rdfs:comment "基于行业/自产数据统计的：死亡率/疾病率/重疾率/给付率/退保率/费用率/投资收益率/红利演示利率/偿付能力因子/风险保费率/净保费/储备金因子。分年龄/性别/职业/地区/险种/渠道/时期。"@zh ;
     rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "中国精算师协会/行业经验率/自产经验率" .
 
 hfsco-act:Level1AAssumption a owl:Class ;
     rdfs:label "Level 1A 假设"@zh, "Level 1A Assumption"@en ;
     rdfs:comment "精算模型最高级验证标准：10个核心假设全达标。1)数据质量 2)模型规范 3)参数估计 4)模型验证 5)敏感性分析 6)压力测试 7)独立验证 7)文档完整 9)治理流程 10)监管报送。C-index ≥ 0.85，校准曲线良好，NRI/IDI 显著。"@zh ;
     rdfs:subClassOf hfsco:FengShuiProcess ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "精算备忘录规范/监管规则/国际精算实务准则" .
 
 hfsco-act:ActuarialMemorandum a owl:Class ;
     rdfs:label "精算备忘录"@zh, "Actuarial Memorandum"@en ;
     rdfs:comment "精算师对模型/假设/数据/方法/结果/不确定性/敏感性/合规性/建议的完整书面记录。监管审核/偿付能力报告/产品备案核心文档。"@zh ;
     rdfs:subClassOf hfsco:FengShuiEntity ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "精算备忘录规范/监管规则" .
 
 hfsco-act:SolvencyFactor a owl:Class ;
     rdfs:label "偿付能力因子"@zh, "Solvency Factor"@en ;
     rdfs:comment "C-ROSS/偿二代核心因子：风险边界/相关性/分散化/调整系数/冲击场景/恢复期/资本充足率/最低资本要求/风险触发事件/整改措施。"@zh ;
     rdfs:subClassOf hfsco-act:ExperienceRate ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "C-ROSS/偿二代规则/中国银保监会" .
 
 hfsco-act:ReserveFactor a owl:Class ;
     rdfs:label "储备金因子"@zh, "Reserve Factor"@en ;
     rdfs:comment "未到期责任准备金/未决赔款准备金/风险准备金/灾害准备金/充足性测试/锁定假设/最佳估计/风险边际/释放利润/盈余测试。"@zh ;
     rdfs:subClassOf hfsco-act:ExperienceRate ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "精算准则/监管报送标准" .
 
 hfsco-act:CompetingRiskModel a owl:Class ;
     rdfs:label "竞争风险模型"@zh, "Competing Risk Model"@en ;
     rdfs:comment "多重终点事件(死亡/疾病/退保/给付/转移/失访)竞争风险建模：Fine-Gray 亚分布风险/原因特异性风险/累积发生函数/灰色模型/多状态模型转移强度。"@zh ;
     rdfs:subClassOf hfsco-act:SurvivalModel ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《竞争风险生存分析》《多状态模型》" .
 
 hfsco-act:MultiStateModel a owl:Class ;
     rdfs:label "多状态模型"@zh, "Multi-State Model"@en ;
     rdfs:comment "健康/亚健康/疾病/重疾/残疾/康复/死亡等多状态转移：转移强度矩阵/转移概率/停留时间/吸收状态/可逆/不可逆/马尔可夫/半马尔可夫/非马尔可夫。精算/健康管理/疾病管理核心。"@zh ;
     rdfs:subClassOf hfsco-act:CompetingRiskModel ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "《多状态模型在精算中的应用》" .
 
 hfsco-act:FactorGovernance a owl:Class ;
     rdfs:label "因子治理"@zh, "Factor Governance"@en ;
     rdfs:comment "精算因子全生命周期管理：数据血缘/版本控制/变更审批/独立验证/回测/监控/报告/审计/归档/合规/监管报送。核心：因子库/因子版本/因子变更/因子审计。"@zh ;
     rdfs:subClassOf hfsco:FengShuiProcess ;
+    rdfs:subClassOf bfo:Entity ;
     dcterms:source "精算因子治理规范/监管规则/国际精算实务准则" .
 
 # ============================================================
