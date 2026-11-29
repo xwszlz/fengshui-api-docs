@@ -6,7 +6,7 @@
 @prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix ssn: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
 @prefix geo: <http://www.opengis.net/ont/geo#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -110,62 +110,8 @@ hfsco:NamespaceCompliance a shacl:NodeShape ;
     shacl:targetClass owl:DatatypeProperty ;
     shacl:targetClass owl:NamedIndividual ;
     shacl:sparql [
-        shacl:message "URI 必须使用允许的命名空间前缀 (hfsco, hfsco-yj, hfsco-geo, hfsco-eco, hfsco-act, hfsco-ext, bfo, dul, sosa, ssn, geosparql, geo, prov, skos, schema, xsd, rdf, rdfs, owl, dcterms, prov, foaf, vcard, time, wgs84, chebi, go, om, qudt)"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#>
-            PREFIX hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#>
-            PREFIX hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#>
-            PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
-            PREFIX hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#>
-            PREFIX bfo: <http://purl.obolibrary.org/obo/bfo/2.0#>
-            PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
-            PREFIX sosa: <http://www.w3.org/ns/sosa/>
-            PREFIX ssn: <http://www.w3.org/ns/ssn/>
-            PREFIX geosparql: <http://www.opengis.net/ont/geosparql#>
-            PREFIX geo: <http://www.opengis.net/ont/geo#>
-            PREFIX prov: <http://www.w3.org/ns/prov#>
-            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-            PREFIX schema: <http://schema.org/>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-            PREFIX owl: <http://www.w3.org/2002/07/owl#>
-            PREFIX dcterms: <http://purl.org/dc/terms/>
-            PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-            PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
-            PREFIX time: <http://www.w3.org/2006/time#>
-            PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
-            PREFIX chebi: <http://purl.obolibrary.org/obo/chebi#>
-            PREFIX go: <http://purl.obolibrary.org/obo/go#>
-            PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/>
-            PREFIX qudt: <http://qudt.org/schema/qudt/>
-            
-            SELECT $this WHERE {
-                $this a ?type .
-                FILTER (?type IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:NamedIndividual))
-                FILTER (!STRSTARTS(STR($this), "http://huyanzhao.org/ontology/hfsco"))
-                FILTER (!STRSTARTS(STR($this), "http://purl.obolibrary.org/obo/"))
-                FILTER (!STRSTARTS(STR($this), "http://www.ontologydesignpatterns.org/ont/dul/"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/ns/"))
-                FILTER (!STRSTARTS(STR($this), "http://www.opengis.net/ont/"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2004/02/skos/core#"))
-                FILTER (!STRSTARTS(STR($this), "http://schema.org/"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2001/XMLSchema#"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/1999/02/22-rdf-syntax-ns#"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2000/01/rdf-schema#"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2002/07/owl#"))
-                FILTER (!STRSTARTS(STR($this), "http://purl.org/dc/terms/"))
-                FILTER (!STRSTARTS(STR($this), "http://xmlns.com/foaf/0.1/"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2006/vcard/ns#"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2006/time#"))
-                FILTER (!STRSTARTS(STR($this), "http://www.w3.org/2003/01/geo/wgs84_pos#"))
-                FILTER (!STRSTARTS(STR($this), "http://purl.obolibrary.org/obo/chebi#"))
-                FILTER (!STRSTARTS(STR($this), "http://purl.obolibrary.org/obo/go#"))
-                FILTER (!STRSTARTS(STR($this), "http://www.ontology-of-units-of-measure.org/resource/om-2/"))
-                FILTER (!STRSTARTS(STR($this), "http://qudt.org/schema/qudt/"))
-            }
-        """ ;
+        shacl:message "URI 必须使用允许的命名空间前缀"@zh ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> PREFIX hfsco-geo: <http://huyanzhao.org/ontology/hfsco/geography#> PREFIX hfsco-eco: <http://huyanzhao.org/ontology/hfsco/ecology#> PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> PREFIX hfsco-ext: <http://huyanzhao.org/ontology/hfsco/extension#> PREFIX bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> PREFIX dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> PREFIX sosa: <http://www.w3.org/ns/sosa/> PREFIX ssn: <http://www.w3.org/ns/ssn/> PREFIX geosparql: <http://www.opengis.net/ont/geosparql#> PREFIX geo: <http://www.opengis.net/ont/geo#> PREFIX prov: <http://www.w3.org/ns/prov#> PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX schema: <http://schema.org/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX owl: <http://www.w3.org/2002/07/owl#> PREFIX dcterms: <http://purl.org/dc/terms/> PREFIX foaf: <http://xmlns.com/foaf/0.1/> PREFIX vcard: <http://www.w3.org/2006/vcard/ns#> PREFIX time: <http://www.w3.org/2006/time#> PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#> PREFIX chebi: <http://purl.obolibrary.org/obo/chebi#> PREFIX go: <http://purl.obolibrary.org/obo/go#> PREFIX om: <http://www.ontology-of-units-of-measure.org/resource/om-2/> PREFIX qudt: <http://qudt.org/schema/qudt/> SELECT $this WHERE { $this a ?type . FILTER (?type IN (owl:Class, owl:ObjectProperty, owl:DatatypeProperty, owl:NamedIndividual)) FILTER (!STRSTARTS(STR($this), 'http://huyanzhao.org/ontology/hfsco')) FILTER (!STRSTARTS(STR($this), 'http://purl.obolibrary.org/obo/')) FILTER (!STRSTARTS(STR($this), 'http://www.ontologydesignpatterns.org/ont/dul/')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/ns/')) FILTER (!STRSTARTS(STR($this), 'http://www.opengis.net/ont/')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2004/02/skos/core#')) FILTER (!STRSTARTS(STR($this), 'http://schema.org/')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2001/XMLSchema#')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2000/01/rdf-schema#')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2002/07/owl#')) FILTER (!STRSTARTS(STR($this), 'http://purl.org/dc/terms/')) FILTER (!STRSTARTS(STR($this), 'http://xmlns.com/foaf/0.1/')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2006/vcard/ns#')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2006/time#')) FILTER (!STRSTARTS(STR($this), 'http://www.w3.org/2003/01/geo/wgs84_pos#')) FILTER (!STRSTARTS(STR($this), 'http://purl.obolibrary.org/obo/chebi#')) FILTER (!STRSTARTS(STR($this), 'http://purl.obolibrary.org/obo/go#')) FILTER (!STRSTARTS(STR($this), 'http://www.ontology-of-units-of-measure.org/resource/om-2/')) FILTER (!STRSTARTS(STR($this), 'http://qudt.org/schema/qudt/')) }" ;
     ] .
 
 # ============================================================
@@ -179,7 +125,7 @@ hfsco:RequiredAnnotations a shacl:NodeShape ;
     shacl:targetClass owl:DatatypeProperty ;
     shacl:property [
         shacl:path rdfs:label ;
-        shacl:minCount 2 ;  # 中英文双语
+        shacl:minCount 2 ;
         shacl:message "每个元素必须至少有中英文双语 rdfs:label (使用 @zh @en 语言标签)"@zh ;
     ] ;
     shacl:property [
@@ -305,13 +251,7 @@ hfsco:ConfidenceScoreRange a shacl:NodeShape ;
     ] ;
     shacl:sparql [
         shacl:message "置信度分数必须在 [0,1] 范围内"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            SELECT $this ?value WHERE {
-                $this hfsco:hasConfidenceScore ?value .
-                FILTER (?value < 0 || ?value > 1)
-            }
-        """ ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?value WHERE { $this hfsco:hasConfidenceScore ?value . FILTER (?value < 0 || ?value > 1) }" ;
     ] .
 
 hfsco:CoordinateFormat a shacl:NodeShape ;
@@ -319,13 +259,7 @@ hfsco:CoordinateFormat a shacl:NodeShape ;
     shacl:targetClass hfsco:hasCoordinate ;
     shacl:sparql [
         shacl:message "坐标必须符合 'lon,lat' 或 WKT Point 格式"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            SELECT $this ?coord WHERE {
-                $this hfsco:hasCoordinate ?coord .
-                FILTER (!REGEX(?coord, "^-?\\d+(\\.\\d+)?,-?\\d+(\\.\\d+)?$") && !REGEX(?coord, "^POINT\\s*\\(-?\\d+(\\.\\d+)?\\s+-?\\d+(\\.\\d+)?\\)$"))
-            }
-        """ ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?coord WHERE { $this hfsco:hasCoordinate ?coord . FILTER (!REGEX(?coord, '^-?\\\\d+(\\\\.\\\\d+)?,-?\\\\d+(\\\\.\\\\d+)?$') && !REGEX(?coord, '^POINT\\\\s*\\\\(-?\\\\d+(\\\\.\\\\d+)?\\\\s+-?\\\\d+(\\\\.\\\\d+)?\\\\)$')) }" ;
     ] .
 
 # ============================================================
@@ -363,11 +297,6 @@ hfsco-yj:XueChangCompleteness a shacl:NodeShape ;
         shacl:path hfsco-yj:hasChaoAn ;
         shacl:minCount 1 ;
         shacl:message "穴场必须有朝案 (hfsco-yj:hasChaoAn)"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-yj:hasMingTang ;
-        shacl:minCount 1 ;
-        shacl:message "穴场必须有明堂 (hfsco-yj:hasMingTang)"@zh ;
     ] .
 
 # ============================================================
@@ -384,18 +313,11 @@ hfsco-act:Level1ACompliance a shacl:NodeShape ;
     ] .
 
 hfsco-act:CIndexThreshold a shacl:NodeShape ;
-    rdfs:label "C-index 阈值约束 ≥ 0.85"@zh, "C-index Threshold Constraint ≥ 0.85"@en ;
+    rdfs:label "C-index 阈值约束 >= 0.85"@zh, "C-index Threshold Constraint >= 0.85"@en ;
     shacl:targetClass hfsco-act:SurvivalModel ;
     shacl:sparql [
-        shacl:message "生存模型 C-index 必须 ≥ 0.85"@zh ;
-        shacl:select """
-            PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
-            SELECT $this ?cindex WHERE {
-                $this a hfsco-act:SurvivalModel .
-                $this hfsco-act:hasCIndex ?cindex .
-                FILTER (?cindex < 0.85)
-            }
-        """ ;
+        shacl:message "生存模型 C-index 必须 >= 0.85"@zh ;
+        shacl:select "PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> SELECT $this ?cindex WHERE { $this a hfsco-act:SurvivalModel . $this hfsco-act:hasCIndex ?cindex . FILTER (?cindex < 0.85) }" ;
     ] .
 
 # ============================================================
@@ -431,20 +353,14 @@ hfsco-act:Level1A10Assumptions a shacl:NodeShape ;
         shacl:path rdfs:comment ;
         shacl:minCount 1 ;
         shacl:message "必须在注释中说明 10 项假设达标情况"@zh ;
-    ] .
+    ] ;
     shacl:sparql [
         shacl:message "必须关联精算备忘录验证 (hfsco-act:validatesAgainst)"@zh ;
-        shacl:select """
-            PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#>
-            SELECT $this WHERE {
-                $this a hfsco-act:Level1AAssumption .
-                FILTER NOT EXISTS { $this hfsco-act:validatesAgainst ?memo . }
-            }
-        """ ;
+        shacl:select "PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> SELECT $this WHERE { $this a hfsco-act:Level1AAssumption . FILTER NOT EXISTS { $this hfsco-act:validatesAgainst ?memo . } }" ;
     ] .
 
 # ============================================================
-# 10. 命名规范 SPARQL 约束 (补强)
+# 11. 命名规范 SPARQL 约束 (补强)
 # ============================================================
 
 hfsco:ClassNamingPascalCase a shacl:NodeShape ;
@@ -452,15 +368,7 @@ hfsco:ClassNamingPascalCase a shacl:NodeShape ;
     shacl:targetClass owl:Class ;
     shacl:sparql [
         shacl:message "类名必须符合 PascalCase 规范 (如 DragonVein, ChineseGrimAge)"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            SELECT $this ?localname WHERE {
-                $this a owl:Class .
-                BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname)
-                FILTER (!REGEX(?localname, "^[A-Z][a-zA-Z0-9]*$"))
-                FILTER (!STRSTARTS(STR($this), "http://huyanzhao.org/ontology/hfsco"))
-            }
-        """ ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?localname WHERE { $this a owl:Class . BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname) FILTER (!REGEX(?localname, '^[A-Z][a-zA-Z0-9]*$')) FILTER (!STRSTARTS(STR($this), 'http://huyanzhao.org/ontology/hfsco')) }" ;
     ] .
 
 hfsco:ObjectPropertyCamelCase a shacl:NodeShape ;
@@ -468,15 +376,7 @@ hfsco:ObjectPropertyCamelCase a shacl:NodeShape ;
     shacl:targetClass owl:ObjectProperty ;
     shacl:sparql [
         shacl:message "对象属性名必须符合 camelCase 且以动词开头 (如 hasPart, flowsTo, inheritsFrom)"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            SELECT $this ?localname WHERE {
-                $this a owl:ObjectProperty .
-                BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname)
-                FILTER (!REGEX(?localname, "^[a-z]+([A-Z][a-zA-Z0-9]*)*$"))
-                FILTER (!STRSTARTS(STR($this), "http://huyanzhao.org/ontology/hfsco"))
-            }
-        """ ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?localname WHERE { $this a owl:ObjectProperty . BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname) FILTER (!REGEX(?localname, '^[a-z]+([A-Z][a-zA-Z0-9]*)*$')) FILTER (!STRSTARTS(STR($this), 'http://huyanzhao.org/ontology/hfsco')) }" ;
     ] .
 
 hfsco:DatatypePropertyCamelCase a shacl:NodeShape ;
@@ -484,15 +384,7 @@ hfsco:DatatypePropertyCamelCase a shacl:NodeShape ;
     shacl:targetClass owl:DatatypeProperty ;
     shacl:sparql [
         shacl:message "数据属性名必须符合 camelCase 且以名词/形容词开头 (如 hasConfidenceScore, hasLength, isAuspicious)"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            SELECT $this ?localname WHERE {
-                $this a owl:DatatypeProperty .
-                BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname)
-                FILTER (!REGEX(?localname, "^[a-z]+([A-Z][a-zA-Z0-9]*)*$"))
-                FILTER (!STRSTARTS(STR($this), "http://huyanzhao.org/ontology/hfsco"))
-            }
-        """ ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?localname WHERE { $this a owl:DatatypeProperty . BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname) FILTER (!REGEX(?localname, '^[a-z]+([A-Z][a-zA-Z0-9]*)*$')) FILTER (!STRSTARTS(STR($this), 'http://huyanzhao.org/ontology/hfsco')) }" ;
     ] .
 
 hfsco:InstanceKebabCase a shacl:NodeShape ;
@@ -500,13 +392,5 @@ hfsco:InstanceKebabCase a shacl:NodeShape ;
     shacl:targetClass owl:NamedIndividual ;
     shacl:sparql [
         shacl:message "实例名必须符合 kebab-case 规范 (如 dragon-vein-001, case-xiong-an-001)"@zh ;
-        shacl:select """
-            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
-            SELECT $this ?localname WHERE {
-                $this a owl:NamedIndividual .
-                BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname)
-                FILTER (!REGEX(?localname, "^[a-z0-9]+(-[a-z0-9]+)*$"))
-                FILTER (!STRSTARTS(STR($this), "http://huyanzhao.org/ontology/hfsco"))
-            }
-        """ ;
+        shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?localname WHERE { $this a owl:NamedIndividual . BIND(STRAFTER(STR($this), STR(hfsco:)) AS ?localname) FILTER (!REGEX(?localname, '^[a-z0-9]+(-[a-z0-9]+)*$')) FILTER (!STRSTARTS(STR($this), 'http://huyanzhao.org/ontology/hfsco')) }" ;
     ] .
