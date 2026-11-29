@@ -1,26 +1,26 @@
 # Python 依赖 - 本体构建管线
 # 核心 RDF/OWL 处理
-rdflib==7.1.1
-rdflib-jsonld==0.7.0
-owlrl==6.1.1
-pyrdfa3==3.0.0
+rdflib==7.6.0
+rdflib-jsonld==0.6.2
+owlrl==7.6.2
+pyrdfa3==3.6.5
 
 # SHACL 验证
-pyshacl==0.9.0
+pyshacl==0.40.2
 
 # SPARQL 查询
 sparqlwrapper==2.0.0
 
 # 本体度量/分析
-ontopy==1.0.0
+ontopy==0.1.1
 # 备选: ontobio, owlmetrics
 
 # 文本处理 / NLP (实体抽取/关系抽取)
 spacy==3.7.4
-zh-core-web-lg==3.7.0  # 中文大模型 (需单独下载: python -m spacy download zh_core_web_lg)
+# zh-core-web-lg==3.7.0  # 中文大模型 (需单独下载: python -m spacy download zh_core_web_lg)
 jieba==0.42.1
-pkuseg==0.0.25
-hanlp==2.1.0
+# pkuseg==0.0.25  # 暂时注释，编译问题
+# hanlp==2.1.0    # 暂时注释，依赖复杂
 
 # 机器学习 / 深度学习 (关系分类/实体链接)
 torch==2.2.0
@@ -44,10 +44,10 @@ pyproj==3.6.1
 
 # 图数据库客户端
 neo4j==5.14.0
-rdflib-neo4j==0.1.0  # 实验性
+rdflib-neo4j==1.1  # 实验性
 
 # 三元组存储客户端
-fuseki-client==0.1.0  # 自研/简易封装
+# fuseki-client==0.1.0  # 自研/简易封装 - 暂不安装，后续自行实现
 
 # 测试
 pytest==7.4.4
