@@ -51,6 +51,10 @@ env/
 .DS_Store
 Thumbs.db
 
-# 说明：site/ 是 MkDocs 构建产物，但文档站部署依赖它，
-# 当前策略为保留跟踪（如需改为忽略，取消下一行注释）。
+# ---- 数据中间产物：可由管线重建，且 ontology_merged.ttl 含 584 处字面量主语非法块 ----
+data/processed/ontology_merged.ttl
+data/interim/
+
+# 说明：site/ 是 MkDocs 构建产物，但本机无可用 MkDocs 环境且仓库无 CI，
+# 当前策略为保留跟踪（打通 mkdocs build 的 CI 后可改为忽略）。
 # site/

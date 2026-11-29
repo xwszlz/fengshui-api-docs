@@ -1,0 +1,49 @@
+{
+  "basic": {
+    "triple_count": 4065,
+    "class_count": 127,
+    "object_property_count": 32,
+    "datatype_property_count": 5,
+    "individual_count": 0,
+    "namespace_count": 12
+  },
+  "hierarchy": {
+    "max_depth": 2,
+    "avg_depth": 1.95,
+    "leaf_class_count": 0,
+    "root_class_count": 0,
+    "total_classes": 127
+  },
+  "properties": {
+    "object_property_count": 32,
+    "datatype_property_count": 5,
+    "obj_prop_domain_coverage": 100.0,
+    "obj_prop_range_coverage": 100.0,
+    "dt_prop_domain_coverage": 100.0,
+    "dt_prop_range_coverage": 100.0
+  },
+  "instances": {
+    "individual_count": 0,
+    "labeled_individual_ratio": 0
+  },
+  "coupling": {
+    "connected_class_pairs": 161,
+    "avg_connections_per_class": 1.27
+  },
+  "documentation": {
+    "total_elements": 164,
+    "label_coverage": 98.8,
+    "comment_coverage": 71.3,
+    "source_coverage": 74.4
+  },
+  "naming": {
+    "compliance_rate": 97.0,
+    "violations": {
+      "class_not_pascal": 0,
+      "obj_prop_not_camel": 5,
+      "dt_prop_not_camel": 0,
+      "individual_not_kebab": 0
+    },
+    "total_checked": 164
+  }
+}
