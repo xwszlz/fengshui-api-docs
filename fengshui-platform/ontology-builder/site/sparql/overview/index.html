@@ -1,0 +1,2460 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="整合易学时空、地理环境、人文生态、精算生存四大领域的语义互操作平台">
+      
+      
+        <meta name="author" content="本体工程团队">
+      
+      
+        <link rel="canonical" href="https://huyanzhao.org/ontology/hfsco/sparql/overview/">
+      
+      
+        <link rel="prev" href="../../instances/xue-chang-cases/">
+      
+      
+        <link rel="next" href="../core/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.14">
+    
+    
+      
+        <title>概览 - HFSCO - 胡焱照人文风水核心本体</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.fad675c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.356b1318.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+SC:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans SC";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sparql" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="HFSCO - 胡焱照人文风水核心本体" class="md-header__button md-logo" aria-label="HFSCO - 胡焱照人文风水核心本体" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            HFSCO - 胡焱照人文风水核心本体
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              概览
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="amber"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91 1.61 0 2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08Z"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/xwszlz/fengshui-platform" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    huyanzhao/fengshui-ontology
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+    
+  
+  快速开始
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ontology/design-principles/" class="md-tabs__link">
+          
+  
+  本体概览
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../domains/yijing/overview/" class="md-tabs__link">
+          
+  
+  领域本体
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../instances/core-instances/" class="md-tabs__link">
+          
+  
+  实例与案例
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  SPARQL 查询库
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../metrics/quality-metrics/" class="md-tabs__link">
+          
+  
+  度量与验证
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../deployment/local-dev/" class="md-tabs__link">
+          
+  
+  部署与运维
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/pipeline-architecture/" class="md-tabs__link">
+          
+  
+  开发指南
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="HFSCO - 胡焱照人文风水核心本体" class="md-nav__button md-logo" aria-label="HFSCO - 胡焱照人文风水核心本体" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    HFSCO - 胡焱照人文风水核心本体
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/xwszlz/fengshui-platform" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    huyanzhao/fengshui-ontology
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    首页
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    快速开始
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    本体概览
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            本体概览
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ontology/design-principles/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    设计原则
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ontology/namespaces/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    命名空间
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ontology/core-hierarchy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心类层级
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ontology/bfo-alignment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    BFO 对齐
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    领域本体
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            领域本体
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    易学时空 (yijing)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            易学时空 (yijing)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../domains/yijing/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    概览
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    地理环境 (geography)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            地理环境 (geography)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../domains/geography/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    概览
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    人文生态 (ecology)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            人文生态 (ecology)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../domains/ecology/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    概览
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    精算生存 (actuarial)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            精算生存 (actuarial)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../domains/actuarial/overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    概览
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    实例与案例
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            实例与案例
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instances/core-instances/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心实例
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instances/xue-chang-cases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    穴场案例
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    SPARQL 查询库
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            SPARQL 查询库
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    概览
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    概览
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      总览
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      快速开始
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="快速开始">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 列出所有查询
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 执行查询
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 在 Python 中嵌入
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      查询分类详解
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="查询分类详解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coreq1-q8" class="md-nav__link">
+    <span class="md-ellipsis">
+      核心查询 (core:Q1-Q8)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yijingq1-q10" class="md-nav__link">
+    <span class="md-ellipsis">
+      易学时空查询 (yijing:Q1-Q10)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geographyq1-q12" class="md-nav__link">
+    <span class="md-ellipsis">
+      地理环境查询 (geography:Q1-Q12)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ecologyq1-q13" class="md-nav__link">
+    <span class="md-ellipsis">
+      人文生态查询 (ecology:Q1-Q13)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actuarialq1-q12" class="md-nav__link">
+    <span class="md-ellipsis">
+      精算生存查询 (actuarial:Q1-Q12)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cross_domainq1-q10" class="md-nav__link">
+    <span class="md-ellipsis">
+      跨领域综合查询 (cross_domain:Q1-Q10)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      参数化查询说明
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="参数化查询说明">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      参数格式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      常用参数表
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      输出格式
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      性能优化建议
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      查询目录元数据
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    核心查询
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../yijing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    易学查询
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geography/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    地理查询
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    度量与验证
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            度量与验证
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metrics/quality-metrics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    质量度量
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metrics/shacl-validation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SHACL 验证
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metrics/naming-conventions/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    命名规范
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metrics/version-baseline/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    版本基线
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    部署与运维
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            部署与运维
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/local-dev/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    本地开发
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/docker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Docker 部署
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/fuseki/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fuseki 配置
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/ci-cd/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CI/CD
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+      
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    开发指南
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            开发指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/pipeline-architecture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    管线架构
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/extending-ontology/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    扩展本体
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/contributing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    贡献指南
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/changelog/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    变更日志
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="sparql">SPARQL 查询库概览<a class="headerlink" href="#sparql" title="Permanent link">&para;</a></h1>
+<h2 id="_1">总览<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>HFSCO 提供 <strong>65 个标准化 SPARQL 查询模板</strong>，覆盖核心本体、四大领域、跨领域综合查询。</p>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>查询数</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心</td>
+<td>8</td>
+<td><code>core/core_queries.sparql</code></td>
+</tr>
+<tr>
+<td>易学时空</td>
+<td>10</td>
+<td><code>yijing/yijing_queries.sparql</code></td>
+</tr>
+<tr>
+<td>地理环境</td>
+<td>12</td>
+<td><code>geography/geography_queries.sparql</code></td>
+</tr>
+<tr>
+<td>人文生态</td>
+<td>13</td>
+<td><code>ecology/ecology_queries.sparql</code></td>
+</tr>
+<tr>
+<td>精算生存</td>
+<td>12</td>
+<td><code>actuarial/actuarial_queries.sparql</code></td>
+</tr>
+<tr>
+<td>跨领域</td>
+<td>10</td>
+<td><code>cross_domain/cross_domain_queries.sparql</code></td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td><strong>65</strong></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_2">快速开始<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. 列出所有查询<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>sparql/run_query.py<span class="w"> </span>--list
+</span></code></pre></div>
+<h3 id="2">2. 执行查询<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 基础查询</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>sparql/run_query.py<span class="w"> </span>--query<span class="w"> </span>core:Q1
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 带参数查询</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python<span class="w"> </span>sparql/run_query.py<span class="w"> </span>--query<span class="w"> </span>cross_domain:Q1<span class="w"> </span>--params<span class="w"> </span><span class="s1">&#39;{&quot;inputCaseId&quot;:&quot;CASE-002&quot;}&#39;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># 导出 CSV</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>python<span class="w"> </span>sparql/run_query.py<span class="w"> </span>--query<span class="w"> </span>yijing:Q6<span class="w"> </span>--format<span class="w"> </span>csv<span class="w"> </span>--output<span class="w"> </span>xuechang.csv
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># 限制结果数</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>python<span class="w"> </span>sparql/run_query.py<span class="w"> </span>--query<span class="w"> </span>core:Q4<span class="w"> </span>--limit<span class="w"> </span><span class="m">50</span>
+</span></code></pre></div>
+<h3 id="3-python">3. 在 Python 中嵌入<a class="headerlink" href="#3-python" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sparql.run_query</span><span class="w"> </span><span class="kn">import</span> <span class="n">QueryRunner</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">runner</span> <span class="o">=</span> <span class="n">QueryRunner</span><span class="p">(</span><span class="s2">&quot;http://localhost:3030/hfsco/query&quot;</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">runner</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;yijing:Q6&quot;</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{},</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;results&quot;</span><span class="p">][</span><span class="s2">&quot;bindings&quot;</span><span class="p">]:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</span></code></pre></div>
+<hr />
+<h2 id="_3">查询分类详解<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="coreq1-q8">核心查询 (<code>core:Q1-Q8</code>)<a class="headerlink" href="#coreq1-q8" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>用途</th>
+<th>关键变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>核心类层级及 BFO 对齐</td>
+<td>本体浏览、导航</td>
+<td>class, parentClass, bfoAlignment</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>对象属性域范围</td>
+<td>属性检查、建模</td>
+<td>property, domain, range, inverseOf</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>数据属性类型约束</td>
+<td>属性检查</td>
+<td>property, domain, range, comment</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>所有实例及关键属性</td>
+<td>实例浏览</td>
+<td>instance, types, coordinate, elevation</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>命名空间实体统计</td>
+<td>统计分析</td>
+<td>namespace, count</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>必需标注完整性验证</td>
+<td>质量检查</td>
+<td>entity, hasLabel, hasComment, hasSource</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>案例研究索引</td>
+<td>案例浏览</td>
+<td>case, caseId, caseType, location</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>数据资产清单</td>
+<td>资产管理</td>
+<td>asset, assetId, category, status</td>
+</tr>
+</tbody>
+</table>
+<h3 id="yijingq1-q10">易学时空查询 (<code>yijing:Q1-Q10</code>)<a class="headerlink" href="#yijingq1-q10" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>九元运完整信息</td>
+<td>-</td>
+<td>时间范围、卦气、旺方向</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>指定元运卦气状态</td>
+<td><code>inputYuanYun</code></td>
+<td>给定元运查询卦气详情</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>六十甲子完整表</td>
+<td>-</td>
+<td>天干/地支/纳音/五行</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>八卦象义</td>
+<td>-</td>
+<td>卦象/五行/方位/家庭/二进制</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>五行生克关系图谱</td>
+<td>-</td>
+<td>生/克有向图</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>穴场吉凶等级及坐向</td>
+<td>-</td>
+<td>穴场全要素 + 吉凶等级</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>二十四山元运吉凶</td>
+<td>-</td>
+<td>山向/元运/吉凶/卦气五行</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>空间邻近查询</td>
+<td>-</td>
+<td>坐标匹配邻近要素</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>吉凶等级层级及实例</td>
+<td>-</td>
+<td>五级体系 + 对应实例</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>河图洛书/九宫/紫白/玄空</td>
+<td>-</td>
+<td>关联卦气/八卦/数字</td>
+</tr>
+</tbody>
+</table>
+<h3 id="geographyq1-q12">地理环境查询 (<code>geography:Q1-Q12</code>)<a class="headerlink" href="#geographyq1-q12" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>地形单元层级</td>
+<td>父类链路、海拔、地质、植被</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>山体详细信息</td>
+<td>海拔/坐标/地质/植被，按海拔降序</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>河流系统</td>
+<td>长度/流域/源头入海口/流入关系/水质</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>水文网络拓扑</td>
+<td>property path 上下游传递闭包</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>湖泊水库信息</td>
+<td>面积/坐标/水质/来流出流/所属流域</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>关口垭口</td>
+<td>海拔/连接区域/战略意义</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>盆地平原农业区划</td>
+<td>面积/作物制度/主要作物/人口</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>地质断层构造带</td>
+<td>长度/走向/倾角/活动性/地震风险</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>特殊地貌</td>
+<td>喀斯特/丹霞/冰川/沙漠：坐标/岩性/保护等级</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>地热矿产资源</td>
+<td>温度/储量/资源类型/开发状态/经济价值</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>空间范围查询</td>
+<td>经纬度范围内要素</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>人文景观/聚落/建筑</td>
+<td>坐标/海拔/建筑风格/保护等级/世界遗产</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ecologyq1-q13">人文生态查询 (<code>ecology:Q1-Q13</code>)<a class="headerlink" href="#ecologyq1-q13" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>聚落人口姓氏风水林</td>
+<td>人口/姓氏/宗祠/风水林/坐标，按人口降序</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>宗族谱系</td>
+<td>始祖/世系/族谱/族规/祠堂/所属聚落</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>姓氏分布人口</td>
+<td>起源/人口/分布/主要聚居地</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>家谱详情</td>
+<td>卷数/修次/收录人数/数字化状态</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>口述史</td>
+<td>受访者/时长/语言/主题/数字化/转写</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>风水林生态服务</td>
+<td>面积/树种/保护等级/调节微气候/庇护聚落</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>祠堂建筑艺术</td>
+<td>面积/建筑风格/三雕/数字化/保护等级</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>非遗项目保护</td>
+<td>级别/传承人/地点/濒危程度/保护措施/代表作</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>集体记忆载体</td>
+<td>载体类型/内容主题/传承方式/社群</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>治理模式</td>
+<td>自治章程/宗族调解/合作社/财务公开</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>生态系统服务价值</td>
+<td>服务类型/价值/受益群体/可持续性指标</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>产业模式</td>
+<td>文旅/农业/手工业/关联非遗/收入/就业</td>
+</tr>
+<tr>
+<td>Q13</td>
+<td>心理建构测度</td>
+<td>安全感/依恋/归属感/认同感/凝聚力/社会资本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="actuarialq1-q12">精算生存查询 (<code>actuarial:Q1-Q12</code>)<a class="headerlink" href="#actuarialq1-q12" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>表观遗传时钟对比</td>
+<td>Chinese-GrimAge/PhenoAge/DunedinPACE 的 C-index/队列/CpG数</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>寿命表版本管理</td>
+<td>性别/城乡/期间/来源/完整精算函数</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>经验率多维查询</td>
+<td>死亡率/发病率/退保率按年龄/性别/职业/地区/险种</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>多状态模型</td>
+<td>状态定义/转移关系/假设类型/用途</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>储备因子</td>
+<td>产品/预定利率/寿命表/年龄段/缴费期间</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>SCR 风险因子</td>
+<td>风险模块/冲击类型/因子值/适用产品/年龄段</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>精算假设管理</td>
+<td>类型/比率/来源/适用场景/更新时间</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>精算模型部署</td>
+<td>实现语言/功能/验证状态/部署环境/版本</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>生存模型 C-index 排名</td>
+<td>队列/协变量/C-index/Level 1A/输出指标/算法</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>队列数据资产</td>
+<td>规模/组学类型/随访年限/脱敏状态/访问权限/格式</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>精算备忘录验证</td>
+<td>关联模型/假设/验证结果/签署精算师/日期/合规</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>Level 1A 10项假设</td>
+<td>假设类型/验证状态/关联备忘录/通过率/详情</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cross_domainq1-q10">跨领域综合查询 (<code>cross_domain:Q1-Q10</code>)<a class="headerlink" href="#cross_domainq1-q10" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>案例全景视图</td>
+<td><code>inputCaseId</code></td>
+<td>理论/地理/生态/精算/数据资产全关联</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>穴场-地理-生态-吉凶关联</td>
+<td>-</td>
+<td>穴场+附近山川/河流/聚落/风水林/明堂水口朝案</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>古村落保护综合视图</td>
+<td>-</td>
+<td>聚落/宗族/风水林/祠堂/非遗/文旅/案例理论</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>精算模型在风水规划中的应用</td>
+<td>-</td>
+<td>生存模型 C-index/Level 1A 在选址案例中的应用</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>元运周期与环境变化关联</td>
+<td>-</td>
+<td>各元运的气候/地质/聚落/人口代理指标</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>数据资产血缘追踪</td>
+<td>-</td>
+<td>原始数据→模型→案例全链路</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>风水质量传播路径</td>
+<td>-</td>
+<td>龙脉→穴场→聚落→产业→人口健康因果链</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>标准合规检查</td>
+<td>-</td>
+<td>案例/模型/数据/生存模型合规状态与缺口</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>知识图谱统计摘要</td>
+<td>-</td>
+<td>类/属性/实例/案例/资产/穴场/聚落/模型计数</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>SPARQL 端点健康检查</td>
+<td>-</td>
+<td>本体/实例/案例/资产加载情况自检</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">参数化查询说明<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_5">参数格式<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>查询文件中使用 <code>VALUES</code> 或注释标记参数：</p>
+<pre class="sparql"><code># 参数: ?inputCaseId (如 "CASE-002")
+VALUES ?inputCaseId { "CASE-002" }</code></pre>
+<p>运行时传参：</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>sparql/run_query.py<span class="w"> </span>--query<span class="w"> </span>cross_domain:Q1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--params<span class="w"> </span><span class="s1">&#39;{&quot;inputCaseId&quot;:&quot;CASE-002&quot;}&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--output<span class="w"> </span>case_002.json
+</span></code></pre></div>
+<h3 id="_6">常用参数表<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>示例</th>
+<th>适用查询</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputCaseId</code></td>
+<td>String</td>
+<td><code>"CASE-002"</code></td>
+<td>cross_domain:Q1</td>
+</tr>
+<tr>
+<td><code>inputYuanYun</code></td>
+<td>URI</td>
+<td><code>hfsco-yj:yuan-yun-8</code></td>
+<td>yijing:Q2</td>
+</tr>
+<tr>
+<td><code>minLon,maxLon,minLat,maxLat</code></td>
+<td>Float</td>
+<td><code>117.5,119.0,29.0,30.5</code></td>
+<td>geography:Q11</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_7">输出格式<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>适用场景</th>
+<th>命令示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON</td>
+<td>程序化处理、API 返回</td>
+<td><code>--format json</code></td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Excel 分析、报表制作</td>
+<td><code>--format csv --output result.csv</code></td>
+</tr>
+<tr>
+<td>TSV</td>
+<td>大数据导入、管道处理</td>
+<td><code>--format tsv</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_8">性能优化建议<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>加 LIMIT</strong>: 测试时加 <code>--limit 100</code></li>
+<li><strong>早 FILTER</strong>: WHERE 早期过滤减少结果集</li>
+<li><strong>避免 SELECT *</strong>: 只查需要的变量</li>
+<li><strong>索引利用</strong>: Fuseki 自动为 <code>rdfs:label</code>、<code>rdf:type</code> 建立索引</li>
+<li><strong>Property Path 谨慎</strong>: <code>flowsInto+</code> 可能爆炸，必要时限制深度</li>
+</ol>
+<hr />
+<h2 id="_9">查询目录元数据<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>完整元数据见: <a href="../sparql/query_catalog.json">sparql/query_catalog.json</a></p>
+<p>包含：查询 ID、名称、描述、参数定义、文件路径、所属领域。</p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var tab,labels=set.querySelector(".tabbed-labels");for(tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2025 胡焱照人文风水研究团队
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.share", "content.code.copy", "content.tabs.link", "toc.integrate"], "search": "../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": "0.1.0"}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.cd18aaf1.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

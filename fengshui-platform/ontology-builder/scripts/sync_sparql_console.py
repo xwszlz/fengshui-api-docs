@@ -95,8 +95,10 @@ curl -G --data-urlencode "query=SELECT (COUNT(*) AS ?c) WHERE {?s ?p ?o}"   http
     </div>
 
     <h2>排错提示</h2>
-    <p>端点默认 <code>http://127.0.0.1:3030/hfsco/query</code>。P0 加固后 Fuseki 只监听本地回环，
-    请用 <code>127.0.0.1</code> 而非 <code>localhost</code>（后者可能被解析成 <code>::1</code>）。
+    <p>端点优先级：<code>window.HFSCO_ENDPOINT</code>（部署方注入）→ 同源 <code>/sparql</code> → 本机
+    <code>http://127.0.0.1:3030/hfsco/query</code>。公网部署请在页面头部注入
+    <code>&lt;script&gt;window.HFSCO_ENDPOINT='https://你的域名/sparql'&lt;/script&gt;</code>，或用 nginx 反代 <code>/sparql</code>。
+    P0 加固后 Fuseki 只监听本地回环，请用 <code>127.0.0.1</code> 而非 <code>localhost</code>（后者可能被解析成 <code>::1</code>）。
     若浏览器报 CORS，点「复制 curl 命令」在终端执行即可绕过浏览器同源策略。</p>
   </div>
 

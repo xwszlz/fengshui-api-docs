@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="amber">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="HFSCO sync_sparql_console.py (self-contained)">
+  <title>SPARQL 交互查询台 - HFSCO</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #1c2b2d; font-family: "Noto Sans SC", -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+    [data-md-color-scheme="slate"] body { background: #1e2224; color: #e3ebec; }
+    .page-wrap { max-width: 1000px; margin: 0 auto; padding: 1.6rem 1.4rem 3rem; }
+    .page-head { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid #d5dedf; padding-bottom: .8rem; margin-bottom: 1rem; }
+    .page-head h1 { margin: 0; font-size: 1.6rem; }
+    .theme-btn { margin-left: auto; padding: .35rem .7rem; border: 1px solid #d5dedf; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; font-size: .8rem; }
+    .note { border-left: 4px solid #00897b; background: #e0f2f1; padding: .7rem .9rem; border-radius: 4px; font-size: .88rem; margin: 1rem 0; }
+    [data-md-color-scheme="slate"] .note { background: #23413f; color: #c8e6e2; }
+    pre.cmd { background: #263238; color: #e6f0ef; padding: .8rem 1rem; border-radius: 6px; overflow-x: auto; font-size: .8rem; line-height: 1.6; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #d5dedf; padding-bottom: .3rem; }
+    a { color: #00897b; }
+
+/* ---- extra.css 内联 ---- */
+/* HFSCO SPARQL 交互查询控制台样式
+ * 兼容 MkDocs Material 的 default / slate 双主题
+ */
+
+.hfsco-console {
+  --hc-bg: #ffffff;
+  --hc-panel: #f7f9fa;
+  --hc-border: #d5dedf;
+  --hc-text: #1c2b2d;
+  --hc-muted: #5c6f72;
+  --hc-primary: #00897b;
+  --hc-primary-weak: #e0f2f1;
+  --hc-ok: #2e7d32;
+  --hc-warn: #9a6700;
+  --hc-err: #c62828;
+  --hc-code: #263238;
+
+  background: var(--hc-bg);
+  border: 1px solid var(--hc-border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem 1.2rem;
+  margin: 1.4rem 0;
+  color: var(--hc-text);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .05);
+}
+
+[data-md-color-scheme="slate"] .hfsco-console {
+  --hc-bg: #1e2224;
+  --hc-panel: #252b2e;
+  --hc-border: #3c474b;
+  --hc-text: #e3ebec;
+  --hc-muted: #9fb2b5;
+  --hc-primary: #4db6ac;
+  --hc-primary-weak: #23413f;
+  --hc-ok: #81c784;
+  --hc-warn: #ffd54f;
+  --hc-err: #ef9a9a;
+  --hc-code: #121719;
+}
+
+.hfsco-console h2,
+.hfsco-console h3 { margin-top: 0; }
+
+.hc-head {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--hc-border);
+  padding-bottom: .7rem;
+  margin-bottom: .9rem;
+}
+
+.hc-head strong { font-size: 1.05rem; }
+.hc-badge {
+  font-size: .72rem;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: var(--hc-primary-weak);
+  color: var(--hc-primary);
+  font-weight: 700;
+}
+.hc-head .hc-hint {
+  margin-left: auto;
+  font-size: .78rem;
+  color: var(--hc-muted);
+}
+
+.hc-bar {
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: .7rem;
+}
+.hc-field { display: flex; flex-direction: column; gap: .25rem; flex: 1 1 260px; }
+.hc-field label { font-size: .78rem; font-weight: 600; color: var(--hc-muted); }
+.hc-field input,
+.hc-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .45rem .6rem;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-panel);
+  color: var(--hc-text);
+  font: inherit;
+  font-size: .86rem;
+}
+.hc-field input:focus,
+.hc-field select:focus,
+.hc-query:focus { outline: 2px solid var(--hc-primary); outline-offset: 0; }
+
+.hc-btn {
+  padding: .5rem .9rem;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-panel);
+  color: var(--hc-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.hc-btn:hover { border-color: var(--hc-primary); }
+.hc-btn:disabled { opacity: .55; cursor: not-allowed; }
+.hc-btn--primary {
+  background: var(--hc-primary);
+  border-color: var(--hc-primary);
+  color: #fff;
+}
+[data-md-color-scheme="slate"] .hc-btn--primary { color: #102423; }
+.hc-btn--primary:hover { filter: brightness(1.08); }
+
+.hc-prefixes {
+  display: flex;
+  gap: .3rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: .5rem;
+}
+.hc-prefixes > span { font-size: .76rem; color: var(--hc-muted); margin-right: .2rem; }
+.hc-chip {
+  font-family: var(--md-code-font-family, monospace);
+  font-size: .72rem;
+  padding: .12rem .45rem;
+  border: 1px solid var(--hc-border);
+  border-radius: 4px;
+  background: var(--hc-panel);
+  color: var(--hc-primary);
+  cursor: pointer;
+}
+.hc-chip:hover { background: var(--hc-primary-weak); }
+
+.hc-query {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 190px;
+  resize: vertical;
+  padding: .75rem;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-code);
+  color: #e6f0ef;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: .82rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.hc-status {
+  margin: .6rem 0;
+  padding: .4rem .6rem;
+  border-radius: 5px;
+  font-size: .8rem;
+  font-family: var(--md-code-font-family, monospace);
+  background: var(--hc-panel);
+  color: var(--hc-muted);
+  border-left: 3px solid var(--hc-border);
+}
+.hc-status--ok   { color: var(--hc-ok);   border-left-color: var(--hc-ok); }
+.hc-status--warn { color: var(--hc-warn); border-left-color: var(--hc-warn); }
+.hc-status--err  { color: var(--hc-err);  border-left-color: var(--hc-err); }
+.hc-status--busy { color: var(--hc-primary); border-left-color: var(--hc-primary); }
+
+.hc-results {
+  max-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--hc-border);
+  border-radius: 6px;
+  background: var(--hc-panel);
+}
+.hc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+.hc-table th,
+.hc-table td {
+  text-align: left;
+  padding: .4rem .6rem;
+  border-bottom: 1px solid var(--hc-border);
+  vertical-align: top;
+  max-width: 420px;
+  word-break: break-all;
+}
+.hc-table th {
+  position: sticky;
+  top: 0;
+  background: var(--hc-bg);
+  color: var(--hc-primary);
+  font-weight: 700;
+  z-index: 1;
+}
+.hc-table tr:hover td { background: var(--hc-primary-weak); }
+.hc-idx { width: 2.5rem; text-align: right !important; color: var(--hc-muted); }
+.hc-uri { color: var(--hc-primary); font-family: var(--md-code-font-family, monospace); cursor: help; }
+.hc-bnode { color: var(--hc-warn); }
+.hc-meta { color: var(--hc-muted); font-size: .72rem; margin-left: .25rem; }
+.hc-empty { padding: 1rem; color: var(--hc-muted); font-size: .85rem; }
+.hc-ask { padding: 1rem; font-size: 1rem; font-weight: 700; color: var(--hc-primary); }
+
+.hc-error { padding: .9rem 1rem; font-size: .84rem; }
+.hc-error-title { font-weight: 700; color: var(--hc-err); font-size: .95rem; margin-bottom: .5rem; }
+.hc-error-body {
+  background: var(--hc-code);
+  color: #ffcdd2;
+  padding: .6rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  font-size: .75rem;
+}
+.hc-error-steps { margin: .5rem 0 0; padding-left: 1.3rem; }
+.hc-error-steps li { margin-bottom: .35rem; color: var(--hc-muted); }
+.hc-error-steps code { color: var(--hc-primary); }
+
+.hc-footnote {
+  font-size: .8rem;
+  color: var(--hc-muted);
+  border-top: 1px dashed var(--hc-border);
+  padding-top: .6rem;
+  margin-top: .7rem;
+}
+.hc-footnote code { color: var(--hc-primary); }
+
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="page-head">
+      <h1>SPARQL 交互查询台</h1>
+      <button class="theme-btn" id="hc-theme" type="button">切换深浅色</button>
+    </div>
+
+    <div class="note">
+      <strong>只读控制台</strong> — 只发送 SELECT / ASK 查询，INSERT / DELETE / CLEAR / DROP 等更新操作已被前端拦截。
+      修改本体请走命令行 curl 流程。
+    </div>
+
+<div id="hfsco-sparql-console" class="hfsco-console">
+
+<div class="hc-head">
+  <strong>🔍 HFSCO 查询控制台</strong>
+  <span class="hc-badge">READ ONLY</span>
+  <span class="hc-hint">Ctrl + Enter 执行 · 仅 SELECT / ASK</span>
+</div>
+
+<div class="hc-bar">
+  <div class="hc-field">
+    <label for="hc-endpoint">SPARQL 端点</label>
+    <input id="hc-endpoint" type="text" value="http://127.0.0.1:3030/hfsco/query" spellcheck="false" />
+  </div>
+  <div class="hc-field" style="flex: 0 1 230px;">
+    <label for="hc-template">查询模板</label>
+    <select id="hc-template"></select>
+  </div>
+  <button id="hc-run" class="hc-btn hc-btn--primary" type="button">执行查询 ▶</button>
+  <button id="hc-copy" class="hc-btn" type="button">复制 curl 命令</button>
+  <button id="hc-csv" class="hc-btn" type="button">导出 CSV</button>
+</div>
+
+<div class="hc-prefixes" id="hc-prefixes"><span>点击插入前缀：</span></div>
+
+<textarea id="hc-query" class="hc-query" spellcheck="false" aria-label="SPARQL 查询语句"></textarea>
+
+<div id="hc-status" class="hc-status">初始化中…</div>
+<div id="hc-results" class="hc-results"></div>
+
+<p class="hc-footnote">
+  端点优先级：<code>window.HFSCO_ENDPOINT</code>（部署方注入）→ 同源 <code>/sparql</code> → 本机 <code>http://127.0.0.1:3030/hfsco/query</code>。
+  公网部署请在页面头部注入 <code>&lt;script&gt;window.HFSCO_ENDPOINT='https://你的域名/sparql'&lt;/script&gt;</code>，或由 nginx 把 <code>/sparql</code> 反代到 Fuseki。
+  P0 加固后 Fuseki 只监听本地回环，请用 <code>127.0.0.1</code> 而非 <code>localhost</code>（后者可能被解析为 <code>::1</code>）。
+  若浏览器报 CORS，可用「复制 curl 命令」在终端验证 —— 这不是控制台的 bug，而是浏览器同源策略限制。
+</p>
+
+</div>
+
+    <h2>先决条件</h2>
+    <p>控制台是纯静态页面，数据需先启动 Fuseki 并灌入本体。<strong>当前已灌好（2,923 条三元组），可直接查询。</strong></p>
+<pre class="cmd"># 0. 生成可加载版 TTL（原文件含 584 处字面量做主语，Jena 会拒绝）
+python scripts/make_loadable_ttl.py
+
+# 1. 启动 Fuseki
+docker compose -f deployment/docker/docker-compose.yml up -d fuseki
+
+# 2. 灌入本体（P0 加固后写端点需 Basic Auth，口令见 fuseki-data/shiro.ini）
+curl -u "admin:&lt;你的强口令&gt;" -X POST -H "Content-Type: text/turtle"   --data-binary @data/processed/ontology_merged_loadable.ttl   http://127.0.0.1:3030/hfsco/data
+
+# 3. 验证（当前应为 2923）
+curl -G --data-urlencode "query=SELECT (COUNT(*) AS ?c) WHERE {?s ?p ?o}"   http://127.0.0.1:3030/hfsco/query</pre>
+    <div class="note">
+      当前本体是 <strong>0.1.0 的 TBox 骨架</strong>（127 类 / 0 实例）。查实例返回 0 行属正常；
+      模板 ①②③④⑤⑦ 针对类定义设计，能正常返回结果。
+    </div>
+
+    <h2>排错提示</h2>
+    <p>端点优先级：<code>window.HFSCO_ENDPOINT</code>（部署方注入）→ 同源 <code>/sparql</code> → 本机
+    <code>http://127.0.0.1:3030/hfsco/query</code>。公网部署请在页面头部注入
+    <code>&lt;script&gt;window.HFSCO_ENDPOINT='https://你的域名/sparql'&lt;/script&gt;</code>，或用 nginx 反代 <code>/sparql</code>。
+    P0 加固后 Fuseki 只监听本地回环，请用 <code>127.0.0.1</code> 而非 <code>localhost</code>（后者可能被解析成 <code>::1</code>）。
+    若浏览器报 CORS，点「复制 curl 命令」在终端执行即可绕过浏览器同源策略。</p>
+  </div>
+
+  <script>
+/*
+ * HFSCO SPARQL 交互查询控制台
+ * ------------------------------------------------------------------
+ * 加载方式：mkdocs.yml 的 extra_javascript（全站加载，仅在含控制台容器的页面激活）
+ * 设计约束：
+ *   1. 只读 —— 拦截 INSERT/DELETE/CLEAR/DROP 等更新关键字，不发送 SPARQL Update
+ *   2. 跨域 —— 使用 GET + Accept 头（CORS safelisted），避免触发 OPTIONS 预检
+ *   3. 降级 —— 服务未启动 / CORS 失败时给出可直接执行的排查命令
+ */
+(function () {
+  'use strict';
+
+  var ROOT_ID = 'hfsco-sparql-console';
+  // 端点策略（优先级由高到低）：
+  //   1) window.HFSCO_ENDPOINT —— 部署方在页面头部注入的公开/远程 SPARQL 端点；
+  //   2) 同源 /sparql —— 由 scripts/serve_console.py 或生产 nginx 反代到 Fuseki，规避跨域；
+  //   3) 直连 127.0.0.1:3030 —— 仅适用于 file:// 或本机静态预览。
+  var SAME_ORIGIN_EP = (location.protocol === 'http:' || location.protocol === 'https:')
+    ? location.origin + '/sparql'
+    : null;
+  var DIRECT_ENDPOINT = 'http://127.0.0.1:3030/hfsco/query';
+  var CONFIGURED_ENDPOINT = (typeof window !== 'undefined' && window.HFSCO_ENDPOINT)
+    ? String(window.HFSCO_ENDPOINT) : null;
+  var DEFAULT_ENDPOINT = CONFIGURED_ENDPOINT || SAME_ORIGIN_EP || DIRECT_ENDPOINT;
+
+  var PREFIXES = [
+    { key: 'hfsco',    iri: 'http://huyanzhao.org/ontology/hfsco#' },
+    { key: 'hfsco-yj', iri: 'http://huyanzhao.org/ontology/hfsco/yijing#' },
+    { key: 'hfsco-geo', iri: 'http://huyanzhao.org/ontology/hfsco/geography#' },
+    { key: 'hfsco-eco', iri: 'http://huyanzhao.org/ontology/hfsco/ecology#' },
+    { key: 'hfsco-act', iri: 'http://huyanzhao.org/ontology/hfsco/actuarial#' },
+    { key: 'hfsco-ext', iri: 'http://huyanzhao.org/ontology/hfsco/extension#' },
+    { key: 'owl',      iri: 'http://www.w3.org/2002/07/owl#' },
+    { key: 'rdf',      iri: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#' },
+    { key: 'rdfs',     iri: 'http://www.w3.org/2000/01/rdf-schema#' },
+    { key: 'sh',       iri: 'http://www.w3.org/ns/shacl#' },
+    { key: 'bfo',      iri: 'http://purl.obolibrary.org/obo/bfo/2.0#' },
+    { key: 'xsd',      iri: 'http://www.w3.org/2001/XMLSchema#' }
+  ];
+
+  // 模板按"当前 0 实例 TBox"设计，确保每个查询在只有类定义时也能跑出结果
+  var TEMPLATES = [
+    {
+      name: '① 类总数（健康检查）',
+      sparql: 'PREFIX owl: <http://www.w3.org/2002/07/owl#>\n' +
+              'SELECT (COUNT(DISTINCT ?class) AS ?classCount) WHERE {\n' +
+              '  ?class a owl:Class .\n' +
+              '}'
+    },
+    {
+      name: '② 核心类层级（前 50）',
+      sparql: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
+              'SELECT ?class ?parent WHERE {\n' +
+              '  ?class rdfs:subClassOf ?parent .\n' +
+              '}\nLIMIT 50'
+    },
+    {
+      name: '③ 各类命名空间分布',
+      sparql: 'PREFIX owl: <http://www.w3.org/2002/07/owl#>\n' +
+              'SELECT ?ns (COUNT(DISTINCT ?class) AS ?cnt) WHERE {\n' +
+              '  ?class a owl:Class .\n' +
+              '  BIND(REPLACE(STR(?class), "^(.*[#/])[^#/]*$", "$1") AS ?ns)\n' +
+              '}\nGROUP BY ?ns\nORDER BY DESC(?cnt)'
+    },
+    {
+      name: '④ 带中文标签的类',
+      sparql: 'PREFIX owl: <http://www.w3.org/2002/07/owl#>\n' +
+              'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
+              'SELECT ?class ?label WHERE {\n' +
+              '  ?class a owl:Class ; rdfs:label ?label .\n' +
+              '}\nLIMIT 50'
+    },
+    {
+      name: '⑤ 对象属性域/范围',
+      sparql: 'PREFIX owl: <http://www.w3.org/2002/07/owl#>\n' +
+              'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n' +
+              'SELECT ?property ?domain ?range WHERE {\n' +
+              '  ?property a owl:ObjectProperty .\n' +
+              '  OPTIONAL { ?property rdfs:domain ?domain }\n' +
+              '  OPTIONAL { ?property rdfs:range ?range }\n' +
+              '}\nLIMIT 50'
+    },
+    {
+      name: '⑥ SHACL Shape 计数（通常 0，shape 独立未并入本体）',
+      sparql: 'PREFIX sh: <http://www.w3.org/ns/shacl#>\n' +
+              'SELECT (COUNT(DISTINCT ?shape) AS ?shapeCount) WHERE {\n' +
+              '  ?shape a sh:NodeShape .\n' +
+              '}'
+    },
+    {
+      name: '⑦ 端点健康自检（多类型计数）',
+      sparql: 'SELECT ?type (COUNT(DISTINCT ?s) AS ?cnt) WHERE {\n' +
+              '  ?s a ?type .\n' +
+              '}\nGROUP BY ?type\nORDER BY DESC(?cnt)\nLIMIT 30'
+    },
+    {
+      name: '⑧ 自定义（清空重写）',
+      sparql: ''
+    }
+  ];
+
+  // 覆盖 INSERT DATA { / DELETE WHERE { / CLEAR GRAPH <...> / WITH <...> 等主要 Update 形式
+  var UPDATE_RE = /\b(INSERT|DELETE|CLEAR|DROP|CREATE|COPY|MOVE|ADD|LOAD)\b\s*(?:DATA|WHERE|GRAPH|SILENT)?\s*(?:\{|<)|\bWITH\s+<|\bUSING\s+<[^>]*>\s+(?:INSERT|DELETE)\b/i;
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+
+  function setStatus(kind, msg) {
+    var box = $('hc-status');
+    if (!box) return;
+    box.className = 'hc-status hc-status--' + kind;
+    box.textContent = msg;
+  }
+
+  function shortUri(uri) {
+    var s = String(uri);
+    var hash = s.lastIndexOf('#');
+    var slash = s.lastIndexOf('/');
+    var cut = Math.max(hash, slash);
+    return cut >= 0 && cut < s.length - 1 ? s.slice(cut + 1) : s;
+  }
+
+  // 全部用 textContent 渲染，杜绝结果值里的 HTML 注入
+  function valueNode(binding) {
+    var span = el('span', 'hc-val');
+    if (!binding) { span.textContent = '—'; return span; }
+
+    if (binding.type === 'uri' || binding.type === 'bnode') {
+      var a = el('span', 'hc-uri' + (binding.type === 'bnode' ? ' hc-bnode' : ''), shortUri(binding.value));
+      a.title = binding.value;
+      span.appendChild(a);
+    } else {
+      span.textContent = binding.value;
+      if (binding['xml:lang']) {
+        span.appendChild(el('span', 'hc-meta', ' @' + binding['xml:lang']));
+      } else if (binding.datatype && binding.datatype.indexOf('xsd:') === -1) {
+        span.appendChild(el('span', 'hc-meta', ' ^^' + shortUri(binding.datatype)));
+      }
+    }
+    return span;
+  }
+
+  function renderResult(data, elapsed) {
+    var host = $('hc-results');
+    host.textContent = '';
+
+    if (data && typeof data.boolean === 'boolean') {
+      host.appendChild(el('div', 'hc-ask', 'ASK 结果：' + (data.boolean ? 'true ✓' : 'false ✗')));
+      setStatus('ok', '查询成功 · ASK · 耗时 ' + elapsed + ' ms');
+      return;
+    }
+
+    var vars = (data && data.head && data.head.vars) || [];
+    var rows = (data && data.results && data.results.bindings) || [];
+
+    if (!vars.length) {
+      host.appendChild(el('div', 'hc-empty', '查询成功，但返回结果中没有变量。'));
+      setStatus('ok', '查询成功 · 0 变量 · 耗时 ' + elapsed + ' ms');
+      return;
+    }
+
+    var table = el('table', 'hc-table');
+    var thead = el('thead');
+    var htr = el('tr');
+    vars.forEach(function (v) { htr.appendChild(el('th', '', v)); });
+    htr.appendChild(el('th', 'hc-idx', '#'));
+    thead.appendChild(htr);
+    table.appendChild(thead);
+
+    var tbody = el('tbody');
+    rows.forEach(function (row, i) {
+      var tr = el('tr');
+      vars.forEach(function (v) {
+        var td = el('td');
+        td.appendChild(valueNode(row[v]));
+        tr.appendChild(td);
+      });
+      tr.appendChild(el('td', 'hc-idx', i + 1));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    host.appendChild(table);
+
+    if (!rows.length) {
+      host.appendChild(el('div', 'hc-empty',
+        '返回 0 行。若查询的是实例数据，请注意：当前本体仍是 0 实例 TBox 骨架（4,065 三元组全是类定义）。'));
+    }
+
+    setStatus(rows.length ? 'ok' : 'warn',
+      '查询成功 · ' + rows.length + ' 行 · ' + vars.length + ' 列 · 耗时 ' + elapsed + ' ms');
+  }
+
+  function renderFailure(err, statusCode, bodyText) {
+    var host = $('hc-results');
+    host.textContent = '';
+
+    var box = el('div', 'hc-error');
+    var title = statusCode
+      ? '端点返回 HTTP ' + statusCode
+      : '无法连接到 Fuseki 端点';
+    box.appendChild(el('div', 'hc-error-title', title));
+
+    if (bodyText) {
+      box.appendChild(el('pre', 'hc-error-body', bodyText.slice(0, 600)));
+    }
+
+    var why = statusCode === 401
+      ? '查询端点被鉴权规则拦截，请检查 fuseki-data/shiro.ini 的 authcBasic 配置。'
+      : '按以下顺序排查（最常见的第 1 条）：';
+    box.appendChild(el('p', '', why));
+
+    var ol = el('ol', 'hc-error-steps');
+    [
+      '服务是否启动？在项目根目录执行：docker compose -f deployment/docker/docker-compose.yml up -d fuseki',
+      'P0 加固后 Fuseki 只绑定 127.0.0.1，请用 127.0.0.1 而非 localhost（localhost 可能被解析成 ::1）。',
+      '若浏览器控制台提示 CORS，点下方「复制 curl 命令」在终端执行，可绕过浏览器跨域限制。',
+      '确认本体已灌入：curl -G --data-urlencode "query=SELECT (COUNT(*) AS ?c) WHERE {?s ?p ?o}" http://127.0.0.1:3030/hfsco/query'
+    ].forEach(function (t) { ol.appendChild(el('li', '', t)); });
+    box.appendChild(ol);
+
+    host.appendChild(box);
+    setStatus('err', '查询失败' + (statusCode ? '（HTTP ' + statusCode + '）' : '') + (err ? ' · ' + err : ''));
+  }
+
+  function insertPrefix(key) {
+    var ta = $('hc-query');
+    var found = null;
+    for (var i = 0; i < PREFIXES.length; i++) {
+      if (PREFIXES[i].key === key) { found = PREFIXES[i]; break; }
+    }
+    if (!found || !ta) return;
+    var line = 'PREFIX ' + found.key + ': <' + found.iri + '>\n';
+    var start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+    var end = ta.selectionEnd != null ? ta.selectionEnd : start;
+    ta.value = ta.value.slice(0, start) + line + ta.value.slice(end);
+    var pos = start + line.length;
+    ta.focus();
+    if (ta.setSelectionRange) ta.setSelectionRange(pos, pos);
+  }
+
+  function curlCommand() {
+    var ep = ($('hc-endpoint') || {}).value || DEFAULT_ENDPOINT;
+    var q = ($('hc-query') || {}).value || '';
+    return 'curl -G -H "Accept: application/sparql-results+json" \\\n' +
+           '  --data-urlencode "query=' + q.replace(/"/g, '\\"') + '" \\\n' +
+           '  "' + ep + '"';
+  }
+
+  function copyText(text, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+
+    function fallback() {
+      var ta = el('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function exportCsv() {
+    var table = $('hc-results').querySelector('table.hc-table');
+    if (!table) { setStatus('warn', '当前没有可导出的表格结果'); return; }
+    var lines = [];
+    table.querySelectorAll('tr').forEach(function (tr) {
+      var cells = [];
+      tr.querySelectorAll('th,td').forEach(function (cell) {
+        if (cell.classList.contains('hc-idx')) return;
+        var t = cell.querySelector('.hc-uri') ? cell.querySelector('.hc-uri').title : cell.textContent;
+        cells.push('"' + String(t).replace(/"/g, '""') + '"');
+      });
+      lines.push(cells.join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = el('a');
+    a.href = url;
+    a.download = 'hfsco-sparql-result.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function runQuery() {
+    var ep = ($('hc-endpoint').value || '').trim();
+    var q = $('hc-query').value.trim();
+
+    if (!ep) { setStatus('err', '请先填写 SPARQL 端点地址'); return; }
+    if (!q) { setStatus('err', '查询语句为空'); return; }
+    if (UPDATE_RE.test(q)) {
+      setStatus('err', '这是只读控制台：已拦截含更新操作的查询，请改用 SELECT / ASK');
+      return;
+    }
+    if (!/\b(SELECT|ASK)\b/i.test(q)) {
+      setStatus('warn', '仅支持 SELECT / ASK。CONSTRUCT / DESCRIBE 请改用命令行。');
+      return;
+    }
+
+    var url = ep + (ep.indexOf('?') >= 0 ? '&' : '?') +
+              'query=' + encodeURIComponent(q) + '&format=json';
+
+    var btn = $('hc-run');
+    btn.disabled = true;
+    btn.textContent = '查询中…';
+    setStatus('busy', '正在连接 ' + ep + ' …');
+    var t0 = performance.now();
+
+    fetch(url, { headers: { 'Accept': 'application/sparql-results+json' } })
+      .then(function (res) {
+        if (!res.ok) {
+          return res.text().then(function (txt) {
+            throw new Error('HTTP ' + res.status + ': ' + txt.slice(0, 200));
+          });
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        renderResult(data, Math.round(performance.now() - t0));
+      })
+      .catch(function (err) {
+        var msg = String(err && err.message || err);
+        var code = /HTTP (\d+)/.exec(msg);
+        renderFailure(msg, code ? parseInt(code[1], 10) : 0, null);
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = '执行查询 ▶';
+      });
+  }
+
+  function init() {
+    var root = $(ROOT_ID);
+    if (!root) return; // 非控制台页面安静退出
+
+    var ep = $('hc-endpoint');
+    // HTML 里写死的直连地址会被同源地址覆盖，避免预览环境下跨域失败
+    if (ep) ep.value = DEFAULT_ENDPOINT;
+
+    var sel = $('hc-template');
+    if (sel) {
+      TEMPLATES.forEach(function (t, i) {
+        var o = el('option', '', t.name);
+        o.value = String(i);
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        var t = TEMPLATES[parseInt(sel.value, 10)];
+        if (t) $('hc-query').value = t.sparql;
+      });
+      $('hc-query').value = TEMPLATES[0].sparql;
+    }
+
+    var prefixes = $('hc-prefixes');
+    if (prefixes) {
+      PREFIXES.forEach(function (p) {
+        var b = el('button', 'hc-chip', p.key);
+        b.type = 'button';
+        b.title = p.iri;
+        b.addEventListener('click', function () { insertPrefix(p.key); });
+        prefixes.appendChild(b);
+      });
+    }
+
+    $('hc-run').addEventListener('click', runQuery);
+    $('hc-copy').addEventListener('click', function () { copyText(curlCommand(), this); });
+    $('hc-csv').addEventListener('click', exportCsv);
+
+    $('hc-query').addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runQuery(); }
+    });
+
+    setStatus('idle', '就绪 · 端点 ' + (ep ? ep.value : DEFAULT_ENDPOINT) + ' · Ctrl+Enter 执行');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    try {
+      if (localStorage.getItem('hfsco-theme') === 'slate') root.setAttribute('data-md-color-scheme', 'slate');
+    } catch (e) {}
+    var btn = document.getElementById('hc-theme');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-md-color-scheme') === 'slate' ? 'default' : 'slate';
+        root.setAttribute('data-md-color-scheme', next);
+        try { localStorage.setItem('hfsco-theme', next); } catch (e) {}
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

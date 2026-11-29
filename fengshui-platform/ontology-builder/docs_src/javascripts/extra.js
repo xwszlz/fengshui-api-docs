@@ -11,13 +11,17 @@
   'use strict';
 
   var ROOT_ID = 'hfsco-sparql-console';
-  // 端点策略：http(s) 环境下优先走同源 /sparql（由 scripts/serve_console.py 或生产 nginx
-  // 反代到 Fuseki），从根上规避跨域；file:// 等无 origin 场景回退直连 3030。
+  // 端点策略（优先级由高到低）：
+  //   1) window.HFSCO_ENDPOINT —— 部署方在页面头部注入的公开/远程 SPARQL 端点；
+  //   2) 同源 /sparql —— 由 scripts/serve_console.py 或生产 nginx 反代到 Fuseki，规避跨域；
+  //   3) 直连 127.0.0.1:3030 —— 仅适用于 file:// 或本机静态预览。
   var SAME_ORIGIN_EP = (location.protocol === 'http:' || location.protocol === 'https:')
     ? location.origin + '/sparql'
     : null;
   var DIRECT_ENDPOINT = 'http://127.0.0.1:3030/hfsco/query';
-  var DEFAULT_ENDPOINT = SAME_ORIGIN_EP || DIRECT_ENDPOINT;
+  var CONFIGURED_ENDPOINT = (typeof window !== 'undefined' && window.HFSCO_ENDPOINT)
+    ? String(window.HFSCO_ENDPOINT) : null;
+  var DEFAULT_ENDPOINT = CONFIGURED_ENDPOINT || SAME_ORIGIN_EP || DIRECT_ENDPOINT;
 
   var PREFIXES = [
     { key: 'hfsco',    iri: 'http://huyanzhao.org/ontology/hfsco#' },

@@ -36,7 +36,9 @@
 <div id="hc-results" class="hc-results"></div>
 
 <p class="hc-footnote">
-  端点默认 <code>http://127.0.0.1:3030/hfsco/query</code>。P0 加固后 Fuseki 只监听本地回环，请用 <code>127.0.0.1</code> 而非 <code>localhost</code>（后者可能被解析为 <code>::1</code>）。
+  端点优先级：<code>window.HFSCO_ENDPOINT</code>（部署方注入）→ 同源 <code>/sparql</code> → 本机 <code>http://127.0.0.1:3030/hfsco/query</code>。
+  公网部署请在页面头部注入 <code>&lt;script&gt;window.HFSCO_ENDPOINT='https://你的域名/sparql'&lt;/script&gt;</code>，或由 nginx 把 <code>/sparql</code> 反代到 Fuseki。
+  P0 加固后 Fuseki 只监听本地回环，请用 <code>127.0.0.1</code> 而非 <code>localhost</code>（后者可能被解析为 <code>::1</code>）。
   若浏览器报 CORS，可用「复制 curl 命令」在终端验证 —— 这不是控制台的 bug，而是浏览器同源策略限制。
 </p>
 
