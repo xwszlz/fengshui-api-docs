@@ -582,6 +582,7 @@ hfsco-yj:faces a owl:ObjectProperty ;
 
 hfsco-yj:hasShuiKou a owl:ObjectProperty ;
     rdfs:label "具有水口"@zh, "has water mouth"@en ;
+    rdfs:comment "连接穴场与其对应水口位置的对象属性。"@zh ;
     rdfs:domain hfsco-yj:XueChang ;
     rdfs:range hfsco-yj:ShuiKou .
 
@@ -621,7 +622,27 @@ hfsco-yj:shan-gen-xiang-kun a hfsco-yj:ErShiSiShan ;
 hfsco-yj:xue-chang-case-001 a hfsco-yj:XueChang ;
     rdfs:label "龙川村穴场"@zh, "Longchuan Village Acupoint"@en ;
     rdfs:comment "绩溪龙川村主穴，坐艮向坤，明堂开阔，水口锁钥，朝案层层"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasAuspiciousnessLevel "大吉" ;
+    hfsco:hasElevation "120.5"^^xsd:decimal ;
     hfsco-yj:faces hfsco-yj:shan-gen-xiang-kun ;
     hfsco-yj:hasMingTang hfsco-yj:ming-tang-001 ;
     hfsco-yj:hasShuiKou hfsco-yj:shui-kou-001 ;
     hfsco-yj:hasChaoAn hfsco-yj:chao-an-001 .
+
+hfsco-yj:shui-kou-001 a hfsco-yj:ShuiKou, hfsco-geo:WaterMouth ;
+    rdfs:label "龙川水口"@zh, "Longchuan Water Mouth"@en ;
+    rdfs:comment "龙川古村落锁钥水口，位于村落外围水系收束处。"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" .
+
+hfsco-yj:ming-tang-001 a hfsco-yj:MingTang ;
+    rdfs:label "龙川明堂"@zh, "Longchuan Ming Tang"@en ;
+    rdfs:comment "龙川古村落前方开阔明堂。"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasElevation "120.5"^^xsd:decimal .
+
+hfsco-yj:chao-an-001 a hfsco-yj:ChaoAn ;
+    rdfs:label "龙川朝案"@zh, "Longchuan Chao An"@en ;
+    rdfs:comment "龙川古村落面向的层叠朝案山势。"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasElevation "120.5"^^xsd:decimal .

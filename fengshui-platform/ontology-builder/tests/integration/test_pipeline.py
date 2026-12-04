@@ -9,7 +9,10 @@ import tempfile
 from pathlib import Path
 from rdflib import Graph, URIRef, Literal, RDF, RDFS, OWL, XSD
 import sys
-sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+CONFIG_PATH = str(PROJECT_ROOT / "config" / "namespaces.yaml")
+SHAPES_DIR = str(PROJECT_ROOT / "config" / "shacl_shapes")
 
 
 class TestFullPipeline:
@@ -18,7 +21,7 @@ class TestFullPipeline:
     def test_extract_transform_validate_cycle(self):
         """测试完整的抽取-转换-验证循环"""
         import sys
-        sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+        sys.path.insert(0, str(PROJECT_ROOT / "src"))
         
         from pipeline.extract.main import main as extract_main
         from pipeline.transform.main import OntologyTransformer
@@ -49,14 +52,14 @@ class TestFullPipeline:
                 encoding="utf-8"
             )
             
-            config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
-            shapes_dir = "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes"
+            config_path = CONFIG_PATH
+            shapes_dir = SHAPES_DIR
             
             # 1. 抽取阶段
             import sys
             sys.argv = [
                 "extract.py",
-                "--config", "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml",
+                "--config", CONFIG_PATH,
                 "--input", str(raw_dir),
                 "--output", str(Path(tmpdir) / "interim"),
                 "--source-type", "all"
@@ -70,7 +73,7 @@ class TestFullPipeline:
             assert (interim_dir / "structured_extracted.ttl").exists()
             
             # 2. 转换阶段
-            transformer = OntologyTransformer("E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml")
+            transformer = OntologyTransformer(CONFIG_PATH)
             transformer.transform(Path(tmpdir) / "interim", Path(tmpdir) / "processed")
             
             processed_dir = Path(tmpdir) / "processed"
@@ -78,8 +81,8 @@ class TestFullPipeline:
             
             # 3. 验证阶段
             validator = OntologyValidator(
-                "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml",
-                "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes"
+                CONFIG_PATH,
+                SHAPES_DIR
             )
             success = validator.validate(Path(tmpdir) / "processed")
             
@@ -101,7 +104,7 @@ class TestOntologyLoading:
         from rdflib import Graph
         
         g = Graph()
-        g.parse("E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/core/upper.ttl", format='turtle')
+        g.parse(PROJECT_ROOT / "src" / "ontology" / "core" / "upper.ttl", format='turtle')
         assert len(g) > 0
         
         # 验证核心类存在
@@ -115,7 +118,7 @@ class TestOntologyLoading:
         ]
         for cls_uri in core_classes:
             cls = URIRef(cls_uri)
-            types = list(Graph().parse("E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/core/upper.ttl", format='turtle').subjects(RDF.type, OWL.Class))
+            types = list(Graph().parse(PROJECT_ROOT / "src" / "ontology" / "core" / "upper.ttl", format='turtle').subjects(RDF.type, OWL.Class))
             # 简单验证
             pass
         
@@ -124,10 +127,10 @@ class TestOntologyLoading:
         from rdflib import Graph
         
         domains = [
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/yijing/yijing_core.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/geography/geography_core.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/ecology/ecology_core.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/actuarial/actuarial_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "yijing" / "yijing_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "geography" / "geography_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "ecology" / "ecology_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "actuarial" / "actuarial_core.ttl",
         ]
         
         for domain_file in domains:

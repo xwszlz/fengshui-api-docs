@@ -5,6 +5,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
 
 # ============================================================
 # 易学时空领域实例
@@ -17,6 +18,7 @@ hfsco-yj:yuan-yun-1 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "First Yuan Yun"@en, "一元运"@zh ;
     rdfs:comment "上元一运 (1864-1883)，坎卦当令，北方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1864-02-04/1884-02-03" .
 
 hfsco-yj:yuan-yun-2 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -25,6 +27,7 @@ hfsco-yj:yuan-yun-2 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Second Yuan Yun"@en, "二元运"@zh ;
     rdfs:comment "上元二运 (1884-1903)，坤卦当令，西南方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1884-02-04/1904-02-03" .
 
 hfsco-yj:yuan-yun-3 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -33,6 +36,7 @@ hfsco-yj:yuan-yun-3 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Third Yuan Yun"@en, "三元运"@zh ;
     rdfs:comment "上元三运 (1904-1923)，震卦当令，东方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1904-02-04/1924-02-03" .
 
 hfsco-yj:yuan-yun-4 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -41,6 +45,7 @@ hfsco-yj:yuan-yun-4 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Fourth Yuan Yun"@en, "四元运"@zh ;
     rdfs:comment "中元四运 (1924-1943)，巽卦当令，东南方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1924-02-04/1944-02-03" .
 
 hfsco-yj:yuan-yun-5 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -49,6 +54,7 @@ hfsco-yj:yuan-yun-5 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Fifth Yuan Yun"@en, "五元运"@zh ;
     rdfs:comment "中元五运 (1944-1963)，中宫旺，中央旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1944-02-04/1964-02-03" .
 
 hfsco-yj:yuan-yun-6 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -57,6 +63,7 @@ hfsco-yj:yuan-yun-6 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Sixth Yuan Yun"@en, "六元运"@zh ;
     rdfs:comment "中元六运 (1964-1983)，乾卦当令，西北方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1964-02-04/1984-02-03" .
 
 hfsco-yj:yuan-yun-7 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -65,6 +72,7 @@ hfsco-yj:yuan-yun-7 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Seventh Yuan Yun"@en, "七元运"@zh ;
     rdfs:comment "下元七运 (1984-2003)，兑卦当令，西方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "1984-02-04/2004-02-03" .
 
 hfsco-yj:yuan-yun-8 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -73,6 +81,7 @@ hfsco-yj:yuan-yun-8 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Eighth Yuan Yun"@en, "八元运"@zh ;
     rdfs:comment "下元八运 (2004-2023)，艮卦当令，东北方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "2004-02-04/2024-02-03" .
 
 hfsco-yj:yuan-yun-9 a hfsco-yj:YuanYun, owl:NamedIndividual ;
@@ -81,6 +90,7 @@ hfsco-yj:yuan-yun-9 a hfsco-yj:YuanYun, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Process ;
     rdfs:label "Ninth Yuan Yun"@en, "九元运"@zh ;
     rdfs:comment "下元九运 (2024-2043)，离卦当令，南方旺"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco:hasTimeRange "2024-02-04/2044-02-03" .
 
 # 卦气实例
@@ -90,6 +100,7 @@ hfsco-yj:gua-qi-kan a hfsco-yj:GuaQi, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Quality ;
     rdfs:label "Kan Gua Qi"@en, "坎卦气"@zh ;
     rdfs:comment "坎卦对应的时空气场，主水、主北、主冬、主肾"@zh ;
+    rdfs:subClassOf hfsco:FengShuiQuality ;
     hfsco-yj:associatedYuanYun hfsco-yj:yuan-yun-1 ;
     hfsco-yj:associatedDirection "北" ;
     hfsco-yj:associatedSeason "冬" .
@@ -110,6 +121,7 @@ hfsco-yj:gua-qi-li a hfsco-yj:GuaQi, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Quality ;
     rdfs:label "Li Gua Qi"@en, "离卦气"@zh ;
     rdfs:comment "离卦对应的时空气场，主火、主南、主夏、主心眼"@zh ;
+    rdfs:subClassOf hfsco:FengShuiQuality ;
     hfsco-yj:associatedYuanYun hfsco-yj:yuan-yun-9 ;
     hfsco-yj:associatedDirection "南" ;
     hfsco-yj:associatedSeason "夏" .
@@ -357,8 +369,11 @@ hfsco-yj:xue-chang-longchuan a hfsco-yj:XueChang, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Longchuan Ancient Village Acupoint"@en, "龙川古村落穴场"@zh ;
     rdfs:comment "安徽绩溪龙川村，来龙自黄山，去脉朝安徽南，明堂开阔，水口收紧"@zh ;
-    hfsco-yj:hasAuspiciousnessLevel "大吉" ;
+    hfsco:hasAuspiciousnessLevel "大吉" ;
     hfsco-yj:faces hfsco-yj:gen-shan-kun-xiang ;
+    hfsco-yj:hasMingTang hfsco-yj:ming-tang-001 ;
+    hfsco-yj:hasShuiKou hfsco-yj:shui-kou-001 ;
+    hfsco-yj:hasChaoAn hfsco-yj:chao-an-001 ;
     hfsco:hasCoordinate "118.12,29.85" ;
     hfsco:hasElevation "120.5" .
 
@@ -368,7 +383,27 @@ hfsco-yj:xue-chang-xiong-an a hfsco-yj:XueChang, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Xiong'an Startup Area Acupoint"@en, "雄安新区起步区穴场"@zh ;
     rdfs:comment "河北雄安，来龙自太行，去脉朝渤海，九龙入首，九条微丘廊道汇聚"@zh ;
-    hfsco-yj:hasAuspiciousnessLevel "大吉" ;
+    hfsco:hasAuspiciousnessLevel "大吉" ;
     hfsco-yj:faces hfsco-yj:kun-shan-gen-xiang ;
+    hfsco-yj:hasMingTang hfsco-yj:ming-tang-xiong-an ;
+    hfsco-yj:hasShuiKou hfsco-yj:shui-kou-xiong-an ;
+    hfsco-yj:hasChaoAn hfsco-yj:chao-an-xiong-an ;
+    hfsco:hasCoordinate "115.98,39.12" ;
+    hfsco:hasElevation "15.3" .
+
+hfsco-yj:ming-tang-xiong-an a hfsco-yj:MingTang, owl:NamedIndividual ;
+    rdfs:label "Xiong'an Ming Tang"@en, "雄安明堂"@zh ;
+    rdfs:comment "雄安新区起步区生态廊道汇聚形成的开阔明堂。"@zh ;
+    hfsco:hasCoordinate "115.98,39.12" ;
+    hfsco:hasElevation "15.3" .
+
+hfsco-yj:shui-kou-xiong-an a hfsco-yj:ShuiKou, owl:NamedIndividual ;
+    rdfs:label "Xiong'an Water Mouth"@en, "雄安水口"@zh ;
+    rdfs:comment "雄安新区生态廊道与白洋淀水系的收束水口。"@zh ;
+    hfsco:hasCoordinate "115.98,39.12" .
+
+hfsco-yj:chao-an-xiong-an a hfsco-yj:ChaoAn, owl:NamedIndividual ;
+    rdfs:label "Xiong'an Chao An"@en, "雄安朝案"@zh ;
+    rdfs:comment "雄安新区起步区九条微丘廊道形成的朝案格局。"@zh ;
     hfsco:hasCoordinate "115.98,39.12" ;
     hfsco:hasElevation "15.3" .

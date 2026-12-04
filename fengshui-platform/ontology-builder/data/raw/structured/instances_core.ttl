@@ -45,7 +45,7 @@ hfsco-ext:case-longchuan a hfsco-ext:CaseStudy, owl:NamedIndividual ;
     hfsco-ext:dataIndicator "游客量提升30%/收入倍增/获国家级奖项" ;
     hfsco-ext:outcome "✅ 落地" .
 
-hfsco-ext:case-xiong an a hfsco-ext:CaseStudy, owl:NamedIndividual ;
+hfsco-ext:case-xiong a hfsco-ext:CaseStudy, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:subClassOf bfo:Entity ;

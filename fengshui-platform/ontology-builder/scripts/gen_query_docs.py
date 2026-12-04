@@ -13,10 +13,12 @@ from loguru import logger
 logger.remove()
 logger.add(lambda msg: print(msg, end=""), level="INFO", format="<green>{time:HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>")
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 def load_catalog():
     """加载查询目录"""
-    catalog_path = Path("E:/胡焱照/fengshui-platform/ontology-builder/sparql/query_catalog.json")
+    catalog_path = PROJECT_ROOT / "sparql" / "query_catalog.json"
     with open(catalog_path, 'r', encoding='utf-8') as f:
         return json.load(f)
 
@@ -70,7 +72,7 @@ def generate_domain_query_page(domain_key, domain_info, queries):
         "cross_domain": "cross_domain",
     }
     
-    output_dir = Path(f"E:/胡焱照/fengshui-platform/ontology-builder/docs_src/sparql")
+    output_dir = PROJECT_ROOT / "docs_src" / "sparql"
     output_dir.mkdir(parents=True, exist_ok=True)
     
     output_file = output_dir / f"{domain_dir_map.get(domain_key, domain_key)}.md"
@@ -145,7 +147,7 @@ def main():
     logger.info("解析 SPARQL 文件...")
     all_queries = {}
     for domain_key, domain_info in catalog.get("domains", {}).items():
-        file_path = Path(f"E:/胡焱照/fengshui-platform/ontology-builder/sparql/{domain_info['file']}")
+        file_path = PROJECT_ROOT / "sparql" / domain_info["file"]
         if file_path.exists():
             queries = parse_sparql_file(file_path)
             all_queries.update(queries)

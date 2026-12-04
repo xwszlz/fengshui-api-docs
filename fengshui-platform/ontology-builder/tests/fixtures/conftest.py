@@ -99,13 +99,13 @@ hfsco-geo:flowsInto a owl:ObjectProperty ;
 @pytest.fixture
 def config_path():
     """配置文件路径"""
-    return "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+    return str(Path(__file__).resolve().parents[2] / "config" / "namespaces.yaml")
 
 
 @pytest.fixture
 def shapes_dir():
     """SHACL形状目录"""
-    return "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes"
+    return str(Path(__file__).resolve().parents[2] / "config" / "shacl_shapes")
 
 
 @pytest.fixture

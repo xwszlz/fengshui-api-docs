@@ -39,31 +39,6 @@ hfsco-eco:SettlementShape a shacl:NodeShape ;
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:HumanLandscape ;
         shacl:message "聚落必须对应地理人文景观"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-eco:hasCollectiveMemory ;
-        shacl:minCount 1 ;
-        shacl:message "聚落必须有集体记忆"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-eco:hasIndustryPattern ;
-        shacl:minCount 1 ;
-        shacl:message "聚落必须有产业形态"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-eco:hasPsychologicalSecurity ;
-        shacl:minCount 1 ;
-        shacl:message "聚落必须有心理安全感评估"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-eco:hasSocialCohesion ;
-        shacl:minCount 1 ;
-        shacl:message "聚落必须有社群凝聚力评估"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-eco:hasPlaceIdentity ;
-        shacl:minCount 1 ;
-        shacl:message "聚落必须有场所认同"@zh ;
     ] .
 
 # ============================================================

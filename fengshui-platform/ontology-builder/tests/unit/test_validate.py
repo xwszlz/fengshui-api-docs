@@ -9,7 +9,10 @@ import tempfile
 from pathlib import Path
 from rdflib import Graph, URIRef, Literal, RDF, RDFS, OWL, XSD
 import sys
-sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+CONFIG_PATH = str(PROJECT_ROOT / "config" / "namespaces.yaml")
+SHAPES_DIR = str(PROJECT_ROOT / "config" / "shacl_shapes")
 
 from pipeline.validate.main import OntologyValidator
 
@@ -18,8 +21,8 @@ class TestOntologyValidator:
     """本体验证器测试"""
     
     def setup_method(self):
-        self.config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
-        self.shapes_dir = "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes"
+        self.config_path = CONFIG_PATH
+        self.shapes_dir = SHAPES_DIR
         self.temp_dir = Path(tempfile.mkdtemp())
         self.data_dir = self.temp_dir / "data"
         self.data_dir.mkdir(parents=True)

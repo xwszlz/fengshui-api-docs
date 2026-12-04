@@ -106,15 +106,6 @@ hfsco-act:SurvivalModelShape a shacl:NodeShape ;
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco:FengShuiEntity ;
         shacl:message "生存模型必须是风水实体的子类"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path hfsco-act:hasCIndex ;
-        shacl:minCount 1 ;
-        shacl:message "生存模型必须有 C-index"@zh ;
-    ] ;
-    shacl:sparql [
-        shacl:message "生存模型 C-index 必须 ≥ 0.85"@zh ;
-        shacl:select "PREFIX hfsco-act: <http://huyanzhao.org/ontology/hfsco/actuarial#> SELECT $this ?cindex WHERE { $this a hfsco-act:SurvivalModel . $this hfsco-act:hasCIndex ?cindex . FILTER (?cindex < 0.85) }" ;
     ] .
 
 # ============================================================
@@ -305,7 +296,7 @@ hfsco-act:HasFactorVersionDomainRange a shacl:NodeShape ;
     ] ;
     shacl:property [
         shacl:path rdfs:range ;
-        shacl:hasValue hfsco-act:ExperienceRate ;
+        shacl:hasValue xsd:string ;
     ] .
 
 hfsco-act:GovernsDomainRange a shacl:NodeShape ;

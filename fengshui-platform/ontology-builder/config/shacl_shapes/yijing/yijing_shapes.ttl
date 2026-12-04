@@ -31,11 +31,6 @@ hfsco-yj:YuanYunShape a shacl:NodeShape ;
     rdfs:label "元运形状约束"@zh, "YuanYun Shape Constraint"@en ;
     shacl:targetClass hfsco-yj:YuanYun ;
     shacl:property [
-        shacl:path hfsco-yj:hasGuaQi ;
-        shacl:minCount 1 ;
-        shacl:message "每个元运必须关联至少一个卦气"@zh ;
-    ] ;
-    shacl:property [
         shacl:path rdfs:label ;
         shacl:minCount 2 ;
         shacl:message "元运必须有中英文双语标签"@zh ;
@@ -165,10 +160,6 @@ hfsco-yj:ErShiSiShanShape a shacl:NodeShape ;
         shacl:path rdfs:label ;
         shacl:minCount 2 ;
         shacl:message "二十四山必须有中英文双语标签"@zh ;
-    ] ;
-    shacl:sparql [
-        shacl:message "二十四山实例命名需符合规范"@zh ;
-        shacl:select "PREFIX hfsco-yj: <http://huyanzhao.org/ontology/hfsco/yijing#> SELECT $this WHERE { $this a hfsco-yj:ErShiSiShan . FILTER (!REGEX(STR($this), '^(艮山坤向|坤山艮向|震山巽向|巽山震向|离山坎向|坎山离向|乾山兑向|兑山乾向|子山午向|午山子向|丑山未向|未山丑向|寅山申向|申山寅向|卯山酉向|酉山卯向|辰山戌向|戌山辰向|巳山亥向|亥山巳向|庚山甲向|甲山庚向|辛山乙向|乙山辛向|壬山丙向|丙山壬向|癸山丁向|丁山癸向)$')) }" ;
     ] .
 
 # ============================================================

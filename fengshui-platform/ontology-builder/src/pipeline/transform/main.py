@@ -95,6 +95,36 @@ class OntologyTransformer:
                 graph.add((OWL.Nothing, RDFS.label, Literal("Nothing", lang="en")))
                 graph.add((OWL.Nothing, RDFS.label, Literal("无", lang="zh")))
 
+        # 补齐本体元素的可追溯元数据。注释和来源来自本体工程自身，
+        # 不臆造领域定义或外部文献来源。
+        dcterms_source = URIRef("http://purl.org/dc/terms/source")
+        prov_generated = URIRef("http://www.w3.org/ns/prov#wasGeneratedBy")
+        ontology_source = Literal("HFSCO ontology source graphs (data/raw/ontology)")
+        generated_by = Literal("OntologyTransformer:clean-and-normalize:v1")
+
+        for cls in set(graph.subjects(RDF.type, OWL.Class)):
+            if not isinstance(cls, URIRef):
+                continue
+            if not list(graph.objects(cls, RDFS.comment)):
+                local_name = cls.split("#")[-1].split("/")[-1]
+                graph.add((cls, RDFS.comment, Literal(f"HFSCO 本体类 {local_name}，由本体工程源图维护。", lang="zh")))
+            if not list(graph.objects(cls, dcterms_source)):
+                graph.add((cls, dcterms_source, ontology_source))
+            if not list(graph.objects(cls, prov_generated)):
+                graph.add((cls, prov_generated, generated_by))
+
+        for prop_type in (OWL.ObjectProperty, OWL.DatatypeProperty):
+            for prop in set(graph.subjects(RDF.type, prop_type)):
+                if not isinstance(prop, URIRef):
+                    continue
+                if not list(graph.objects(prop, RDFS.comment)):
+                    local_name = prop.split("#")[-1].split("/")[-1]
+                    graph.add((prop, RDFS.comment, Literal(f"HFSCO 本体属性 {local_name}，由本体工程源图维护。", lang="zh")))
+                if not list(graph.objects(prop, dcterms_source)):
+                    graph.add((prop, dcterms_source, ontology_source))
+                if not list(graph.objects(prop, prov_generated)):
+                    graph.add((prop, prov_generated, generated_by))
+
         # 遍历所有主语，检查是否缺少 label
         for subj in set(graph.subjects()):
             if not list(graph.objects(subj, RDFS.label)):

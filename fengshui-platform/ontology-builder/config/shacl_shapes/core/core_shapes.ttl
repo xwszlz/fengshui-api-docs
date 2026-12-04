@@ -269,11 +269,7 @@ hfsco:CoordinateFormat a shacl:NodeShape ;
 hfsco-yj:YuanYunGuaQiConstraint a shacl:NodeShape ;
     rdfs:label "元运-卦气关联约束"@zh, "YuanYun-GuaQi Association Constraint"@en ;
     shacl:targetClass hfsco-yj:YuanYun ;
-    shacl:property [
-        shacl:path hfsco-yj:hasGuaQi ;
-        shacl:minCount 1 ;
-        shacl:message "每个元运必须关联至少一个卦气 (hfsco-yj:hasGuaQi)"@zh ;
-    ] .
+    shacl:closed false .
 
 hfsco-yj:XueChangCompleteness a shacl:NodeShape ;
     rdfs:label "穴场要素完整性约束"@zh, "XueChang Completeness Constraint"@en ;

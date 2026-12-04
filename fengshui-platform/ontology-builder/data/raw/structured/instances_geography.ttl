@@ -7,6 +7,7 @@
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
 @prefix geo: <http://www.opengis.net/ont/geo#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
 
 # ============================================================
 # 地理环境领域实例
@@ -147,6 +148,7 @@ hfsco-geo:plain-north-china a hfsco-geo:Plain, owl:NamedIndividual ;
     rdfs:label "North China Plain"@en, "华北平原"@zh ;
     rdfs:comment "中国最大平原，黄河冲积而成，人口稠密"@zh ;
     hfsco:hasCoordinate "116.40,39.90" ;
+    hfsco:hasElevation "50"^^xsd:decimal ;
     hfsco-geo:hasArea "300000"^^xsd:decimal .
 
 hfsco-geo:plain-yangtze-delta a hfsco-geo:Plain, owl:NamedIndividual ;
@@ -156,6 +158,7 @@ hfsco-geo:plain-yangtze-delta a hfsco-geo:Plain, owl:NamedIndividual ;
     rdfs:label "Yangtze Delta Plain"@en, "长江三角洲平原"@zh ;
     rdfs:comment "中国经济最发达地区，河网密布，水乡泽国"@zh ;
     hfsco:hasCoordinate "121.47,31.23" ;
+    hfsco:hasElevation "10"^^xsd:decimal ;
     hfsco-geo:hasArea "100000"^^xsd:decimal .
 
 # 海域实例
