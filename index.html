@@ -273,6 +273,15 @@
   .legal{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.9}
   .legal b{color:var(--ink-2);font-weight:600}
 
+  .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .resource-link{
+    display:block;padding:22px;border:1px solid var(--line);border-radius:12px;
+    background:var(--paper-2);box-shadow:var(--shadow);transition:.18s;
+  }
+  .resource-link:hover{transform:translateY(-2px);border-color:rgba(168,130,60,.35)}
+  .resource-link b{display:block;font-family:var(--serif);font-size:15px;margin-bottom:6px}
+  .resource-link span{font-size:12.5px;color:var(--muted)}
+
   /* 内容恒定可见：不做滚动淡入，确保任何环境（含截图/内嵌预览）都不出现半透明 */
 
 
@@ -297,6 +306,7 @@
     .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
     .card table{min-width:620px}
     .pm-row{padding:13px 14px}
+    .resource-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -320,6 +330,7 @@
       <a href="#roadmap">执行路线</a>
       <a href="#business">商业矩阵</a>
       <a href="#delivery">交付清单</a>
+      <a href="#resources">本地资源</a>
     </nav>
     <a href="#contact" class="top-cta">预约战略沟通</a>
   </div>
@@ -833,6 +844,30 @@
 </section>
 
 <!-- ============ Footer ============ -->
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">08 / 本地资源与查询入口</div>
+      <h2 class="sec">从平台预览进入可运行资产</h2>
+      <p class="sec-sub">以下入口全部指向当前仓库；不依赖生产域名、账号或外部 API 状态。</p>
+    </div>
+    <div class="resource-grid reveal">
+      <a class="resource-link" href="fengshui-platform/ontology-builder/site/index.html">
+        <b>本体技术文档站</b>
+        <span>MkDocs 生成的本体、实例、度量与部署文档</span>
+      </a>
+      <a class="resource-link" href="fengshui-platform/ontology-builder/site/sparql/console/index.html">
+        <b>SPARQL 查询台</b>
+        <span>本地/内网三元组查询界面与查询模板</span>
+      </a>
+      <a class="resource-link" href="preview.html">
+        <b>API 文档预览</b>
+        <span>Swagger 静态预览；生产接口需人工提供 OpenAPI 地址</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <footer id="contact">
   <div class="wrap">
     <div class="foot-grid">

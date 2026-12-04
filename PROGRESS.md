@@ -45,16 +45,18 @@
 - [ ] 校验 SPARQL 查询入口
 
 ### 前端页面
-- [ ] 梳理 index.html 功能入口
-- [ ] 补齐本地 API 配置
-- [ ] 完成主要页面与路由
+- [x] 梳理 index.html 功能入口
+- [x] 增加本地资源与 SPARQL 文档入口
+- [ ] 补齐生产 API 配置（需 OpenAPI 规范）
+- [ ] 完成主要页面与路由收尾
 
 ### 样式
 - [ ] 响响应式布局
 - [ ] 可访问性检查
 
 ### 构建测试
-- [ ] pytest 全量
-- [ ] SHACL/SPARQL pipeline
-- [ ] MkDocs build
-- [ ] 静态站本地预览
+- [x] pytest 全量（33 passed）
+- [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
+- [x] MkDocs build（非严格模式成功）
+- [x] 静态站本地预览（HTTP 200）
+- [ ] 严格链接检查（存在相对链接警告）

@@ -4,6 +4,7 @@
 
 ### 1. 主流水线 (.github/workflows/ci.yml)
 
+{% raw %}
 ```yaml
 name: CI/CD Pipeline
 
@@ -298,6 +299,7 @@ jobs:
         run: |
           echo "✅ 所有任务完成"
 ```
+{% endraw %}
 
 ---
 
