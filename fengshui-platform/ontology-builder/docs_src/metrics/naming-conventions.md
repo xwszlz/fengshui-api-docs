@@ -206,3 +206,5 @@ passed = v._validate_naming_conventions(g)
 print('命名规范:', '通过' if passed else '失败')
 "
 ```
+
+验证器会检查项目命名空间中声明的对象/数据属性，以及在实例上使用的项目属性谓词是否符合 camelCase。
