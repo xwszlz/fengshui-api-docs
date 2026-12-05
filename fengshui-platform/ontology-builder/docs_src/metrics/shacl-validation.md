@@ -7,14 +7,14 @@
 | 项目 | 结果 |
 |------|------|
 | 验证数据 | `data/processed/ontology_merged.ttl` |
-| 合并图规模 | 4,517 triples |
-| SHACL 违规 | 250 条，涉及 91 个 focus node、43 种消息 |
+| 合并图规模 | 4,511 triples |
+| SHACL 违规 | 10 条，集中于 5 个地理关系的 domain/range 声明 |
 | 完整管线 | 退出码 1，未通过 |
 | 其它检查 | SPARQL 一致性、推理、命名及度量检查通过 |
 
-违规主要涉及类层级对齐、GeoSPARQL 要素层级，以及实例约束。根因分析显示，部分形状以 `sh:targetClass` 选择实例，却在形状中检查 `rdfs:subClassOf` 类层级；地理形状还混合了类级和实例级约束。启用 RDFS inference 后，影响范围会扩大。
+修复前的 250 条违规源于 SHACL 将实例目标用于类层级检查。当前 `rdfs:subClassOf` 约束已改为类节点/类层级目标，并与实例属性形状分开；回归测试确认实例无需声明 `rdfs:subClassOf`，而类级层级约束仍然生效。
 
-在本体维护者确认这些形状应针对类还是实例、以及期望的层级路径前，不应通过新增臆造的层级关系、删除约束或放宽门禁来消除违规。详细消息分布和根因记录在仓库根目录的 `BLOCKED.md`。
+剩余违规为 `flowsInto`、`surrounds`、`facesTowards`、`protects`、`regulatesMicroclimate` 的 domain/range 断言缺失。SHACL 文件写有预期值，但源 ontology TTL 没有这些声明；由于关系语义尚未确认，不应臆造公理或降低门禁。验证器也已改为在 PySHACL 缺失、形状解析失败或执行异常时失败关闭。详细记录见仓库根目录的 `BLOCKED.md`。
 
 ## 本地验证
 
@@ -24,7 +24,7 @@
 python run_full_pipeline.py
 ```
 
-完整管线目前会因上述 SHACL 违规以非零状态结束；其它检查通过不代表 SHACL 门禁通过。也可以直接验证本轮合并图：
+完整管线目前会因上述 10 条 SHACL 违规以非零状态结束；其它检查通过不代表 SHACL 门禁通过。也可以直接验证本轮合并图：
 
 ```bash
 python -m src.pipeline.validate.main \
@@ -35,4 +35,4 @@ python -m src.pipeline.validate.main \
 
 ## 历史记录
 
-旧报告曾记录 2025-11-27 的 7 条违规。该数字是历史结果，已被后续完整管线结果取代，不应作为当前质量状态或通过率使用。
+修复前报告曾记录 250 条违规；旧报告还记录过 2025-11-27 的 7 条违规。这些都是历史结果，不应作为当前质量状态或通过率使用。

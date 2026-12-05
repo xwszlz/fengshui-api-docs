@@ -27,11 +27,6 @@ hfsco-geo:LandformShape a shacl:NodeShape ;
     rdfs:label "地形单元形状约束"@zh, "Landform Shape Constraint"@en ;
     shacl:targetClass hfsco-geo:Landform ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue geosparql:Feature ;
-        shacl:message "地形单元必须是 GeoSPARQL Feature 的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco:hasCoordinate ;
         shacl:minCount 1 ;
         shacl:message "每个地形单元必须有坐标"@zh ;
@@ -52,11 +47,6 @@ hfsco-geo:MountainShape a shacl:NodeShape ;
     rdfs:label "山体形状约束"@zh, "Mountain Shape Constraint"@en ;
     shacl:targetClass hfsco-geo:Mountain ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco-geo:Landform ;
-        shacl:message "山体必须是地形单元的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco:hasElevation ;
         shacl:minCount 1 ;
         shacl:minInclusive 200 ;
@@ -68,11 +58,6 @@ hfsco-geo:HillShape a shacl:NodeShape ;
     rdfs:label "丘陵形状约束"@zh, "Hill Shape Constraint"@en ;
     shacl:targetClass hfsco-geo:Hill ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco-geo:Landform ;
-        shacl:message "丘陵必须是地形单元的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco:hasElevation ;
         shacl:minInclusive 50 ;
         shacl:maxInclusive 200 ;
@@ -82,7 +67,7 @@ hfsco-geo:HillShape a shacl:NodeShape ;
 # 4. 山谷约束
 hfsco-geo:ValleyShape a shacl:NodeShape ;
     rdfs:label "山谷形状约束"@zh, "Valley Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Valley ;
+    shacl:targetNode hfsco-geo:Valley ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:Landform ;
@@ -92,7 +77,7 @@ hfsco-geo:ValleyShape a shacl:NodeShape ;
 # 5. 峡谷约束
 hfsco-geo:GorgeShape a shacl:NodeShape ;
     rdfs:label "峡谷形状约束"@zh, "Gorge Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Gorge ;
+    shacl:targetNode hfsco-geo:Gorge ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:Valley ;
@@ -102,7 +87,7 @@ hfsco-geo:GorgeShape a shacl:NodeShape ;
 # 6. 山口/垭口约束
 hfsco-geo:PassShape a shacl:NodeShape ;
     rdfs:label "山口形状约束"@zh, "Pass Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Pass ;
+    shacl:targetNode hfsco-geo:Pass ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:Landform ;
@@ -114,11 +99,6 @@ hfsco-geo:HydrologyFeatureShape a shacl:NodeShape ;
     rdfs:label "水文要素形状约束"@zh, "HydrologyFeature Shape Constraint"@en ;
     shacl:targetClass hfsco-geo:HydrologyFeature ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue geosparql:Feature ;
-        shacl:message "水文要素必须是 GeoSPARQL Feature 的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco:hasCoordinate ;
         shacl:minCount 1 ;
         shacl:message "水文要素必须有坐标"@zh ;
@@ -127,7 +107,7 @@ hfsco-geo:HydrologyFeatureShape a shacl:NodeShape ;
 # 8. 河流约束
 hfsco-geo:RiverShape a shacl:NodeShape ;
     rdfs:label "河流形状约束"@zh, "River Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:River ;
+    shacl:targetNode hfsco-geo:River ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:HydrologyFeature ;
@@ -137,7 +117,7 @@ hfsco-geo:RiverShape a shacl:NodeShape ;
 # 9. 湖泊约束
 hfsco-geo:LakeShape a shacl:NodeShape ;
     rdfs:label "湖泊形状约束"@zh, "Lake Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Lake ;
+    shacl:targetNode hfsco-geo:Lake ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:HydrologyFeature ;
@@ -147,7 +127,7 @@ hfsco-geo:LakeShape a shacl:NodeShape ;
 # 10. 泉眼约束
 hfsco-geo:SpringShape a shacl:NodeShape ;
     rdfs:label "泉眼形状约束"@zh, "Spring Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Spring ;
+    shacl:targetNode hfsco-geo:Spring ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:HydrologyFeature ;
@@ -157,7 +137,7 @@ hfsco-geo:SpringShape a shacl:NodeShape ;
 # 11. 水口约束
 hfsco-geo:WaterMouthShape a shacl:NodeShape ;
     rdfs:label "水口形状约束"@zh, "WaterMouth Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:WaterMouth ;
+    shacl:targetNode hfsco-geo:WaterMouth ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:HydrologyFeature ;
@@ -172,7 +152,7 @@ hfsco-geo:WaterMouthShape a shacl:NodeShape ;
 # 12. 气场约束
 hfsco-geo:QiFieldShape a shacl:NodeShape ;
     rdfs:label "气场形状约束"@zh, "QiField Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:QiField ;
+    shacl:targetNode hfsco-geo:QiField ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco:FengShuiQuality ;
@@ -182,7 +162,7 @@ hfsco-geo:QiFieldShape a shacl:NodeShape ;
 # 13. 微气候约束
 hfsco-geo:MicroclimateShape a shacl:NodeShape ;
     rdfs:label "微气候形状约束"@zh, "Microclimate Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Microclimate ;
+    shacl:targetNode hfsco-geo:Microclimate ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:QiField ;
@@ -192,7 +172,7 @@ hfsco-geo:MicroclimateShape a shacl:NodeShape ;
 # 14. 植被约束
 hfsco-geo:VegetationShape a shacl:NodeShape ;
     rdfs:label "植被形状约束"@zh, "Vegetation Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Vegetation ;
+    shacl:targetNode hfsco-geo:Vegetation ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco:FengShuiEntity ;
@@ -203,11 +183,6 @@ hfsco-geo:VegetationShape a shacl:NodeShape ;
 hfsco-geo:FengShuiForestShape a shacl:NodeShape ;
     rdfs:label "风水林形状约束"@zh, "FengShuiForest Shape Constraint"@en ;
     shacl:targetClass hfsco-geo:FengShuiForest ;
-    shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco-geo:Vegetation ;
-        shacl:message "风水林必须是植被的子类"@zh ;
-    ] ;
     shacl:property [
         shacl:path hfsco-geo:protects ;
         shacl:minCount 1 ;
@@ -222,7 +197,7 @@ hfsco-geo:FengShuiForestShape a shacl:NodeShape ;
 # 16. 土壤约束
 hfsco-geo:SoilShape a shacl:NodeShape ;
     rdfs:label "土壤形状约束"@zh, "Soil Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Soil ;
+    shacl:targetNode hfsco-geo:Soil ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco:FengShuiEntity ;
@@ -232,7 +207,7 @@ hfsco-geo:SoilShape a shacl:NodeShape ;
 # 17. 人文景观约束
 hfsco-geo:HumanLandscapeShape a shacl:NodeShape ;
     rdfs:label "人文景观形状约束"@zh, "HumanLandscape Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:HumanLandscape ;
+    shacl:targetNode hfsco-geo:HumanLandscape ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue geosparql:Feature ;
@@ -249,16 +224,6 @@ hfsco-geo:VillageShape a shacl:NodeShape ;
     rdfs:label "传统聚落形状约束"@zh, "Village Shape Constraint"@en ;
     shacl:targetClass hfsco-geo:Village ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco-geo:HumanLandscape ;
-        shacl:message "传统聚落必须是人文景观的子类"@zh ;
-    ] ;
-    shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco-eco:Settlement ;
-        shacl:message "传统聚落必须对应人文生态聚落概念"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco:hasCoordinate ;
         shacl:minCount 1 ;
         shacl:message "传统聚落必须有坐标"@zh ;
@@ -272,7 +237,7 @@ hfsco-geo:VillageShape a shacl:NodeShape ;
 # 19. 建筑约束
 hfsco-geo:BuildingShape a shacl:NodeShape ;
     rdfs:label "建筑形状约束"@zh, "Building Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Building ;
+    shacl:targetNode hfsco-geo:Building ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:HumanLandscape ;
@@ -282,7 +247,7 @@ hfsco-geo:BuildingShape a shacl:NodeShape ;
 # 20. 塔楼约束
 hfsco-geo:TowerShape a shacl:NodeShape ;
     rdfs:label "塔楼形状约束"@zh, "Tower Shape Constraint"@en ;
-    shacl:targetClass hfsco-geo:Tower ;
+    shacl:targetNode hfsco-geo:Tower ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-geo:Building ;
@@ -292,7 +257,7 @@ hfsco-geo:TowerShape a shacl:NodeShape ;
 # 21. 关系域范围约束
 hfsco-geo:FlowsIntoDomainRange a shacl:NodeShape ;
     rdfs:label "flowsInto 域范围约束"@zh, "flowsInto Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-geo:flowsInto ;
+    shacl:targetNode hfsco-geo:flowsInto ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-geo:HydrologyFeature ;
@@ -304,7 +269,7 @@ hfsco-geo:FlowsIntoDomainRange a shacl:NodeShape ;
 
 hfsco-geo:SurroundsDomainRange a shacl:NodeShape ;
     rdfs:label "surrounds 域范围约束"@zh, "surrounds Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-geo:surrounds ;
+    shacl:targetNode hfsco-geo:surrounds ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-geo:Landform ;
@@ -316,7 +281,7 @@ hfsco-geo:SurroundsDomainRange a shacl:NodeShape ;
 
 hfsco-geo:FacesTowardsDomainRange a shacl:NodeShape ;
     rdfs:label "facesTowards 域范围约束"@zh, "facesTowards Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-geo:facesTowards ;
+    shacl:targetNode hfsco-geo:facesTowards ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-geo:Landform ;
@@ -328,7 +293,7 @@ hfsco-geo:FacesTowardsDomainRange a shacl:NodeShape ;
 
 hfsco-geo:ProtectsDomainRange a shacl:NodeShape ;
     rdfs:label "protects 域范围约束"@zh, "protects Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-geo:protects ;
+    shacl:targetNode hfsco-geo:protects ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-geo:FengShuiForest ;
@@ -340,7 +305,7 @@ hfsco-geo:ProtectsDomainRange a shacl:NodeShape ;
 
 hfsco-geo:RegulatesMicroclimateDomainRange a shacl:NodeShape ;
     rdfs:label "regulatesMicroclimate 域范围约束"@zh, "regulatesMicroclimate Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-geo:regulatesMicroclimate ;
+    shacl:targetNode hfsco-geo:regulatesMicroclimate ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-geo:FengShuiForest ;
@@ -348,4 +313,65 @@ hfsco-geo:RegulatesMicroclimateDomainRange a shacl:NodeShape ;
     shacl:property [
         shacl:path rdfs:range ;
         shacl:hasValue hfsco-geo:Microclimate ;
+    ] .
+
+# Class-level hierarchy constraints target OWL classes, not their instances.
+
+hfsco-geo:VillageShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：VillageShapeClassHierarchy"@zh, "Class hierarchy constraint: VillageShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-geo:Village ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:HumanLandscape ;
+        shacl:message "传统聚落必须是人文景观的子类"@zh ;
+    ] ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-eco:Settlement ;
+        shacl:message "传统聚落必须对应人文生态聚落概念"@zh ;
+    ] .
+
+hfsco-geo:FengShuiForestShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：FengShuiForestShapeClassHierarchy"@zh, "Class hierarchy constraint: FengShuiForestShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-geo:FengShuiForest ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Vegetation ;
+        shacl:message "风水林必须是植被的子类"@zh ;
+    ] .
+
+hfsco-geo:HydrologyFeatureShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：HydrologyFeatureShapeClassHierarchy"@zh, "Class hierarchy constraint: HydrologyFeatureShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-geo:HydrologyFeature ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue geosparql:Feature ;
+        shacl:message "水文要素必须是 GeoSPARQL Feature 的子类"@zh ;
+    ] .
+
+hfsco-geo:HillShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：HillShapeClassHierarchy"@zh, "Class hierarchy constraint: HillShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-geo:Hill ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Landform ;
+        shacl:message "丘陵必须是地形单元的子类"@zh ;
+    ] .
+
+hfsco-geo:MountainShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：MountainShapeClassHierarchy"@zh, "Class hierarchy constraint: MountainShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-geo:Mountain ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-geo:Landform ;
+        shacl:message "山体必须是地形单元的子类"@zh ;
+    ] .
+
+hfsco-geo:LandformShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：LandformShapeClassHierarchy"@zh, "Class hierarchy constraint: LandformShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-geo:Landform ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue geosparql:Feature ;
+        shacl:message "地形单元必须是 GeoSPARQL Feature 的子类"@zh ;
     ] .

@@ -7,7 +7,9 @@
 import pytest
 import tempfile
 from pathlib import Path
-from rdflib import Graph, URIRef, Literal, RDF, RDFS, OWL, XSD
+from rdflib import BNode, Graph, Literal, Namespace, RDF, RDFS, OWL, URIRef, XSD
+from rdflib.namespace import SH
+from pyshacl import validate as validate_shacl
 import sys
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
@@ -15,6 +17,7 @@ CONFIG_PATH = str(PROJECT_ROOT / "config" / "namespaces.yaml")
 SHAPES_DIR = str(PROJECT_ROOT / "config" / "shacl_shapes")
 
 from pipeline.validate.main import OntologyValidator
+import pipeline.validate.main as validate_module
 
 
 class TestOntologyValidator:
@@ -32,6 +35,74 @@ class TestOntologyValidator:
         validator = OntologyValidator(self.config_path, self.shapes_dir)
         assert validator.config is not None
         assert validator.shapes_dir.exists()
+
+    def test_validate_shacl_fails_closed_when_engine_is_missing(self, monkeypatch):
+        validator = OntologyValidator(self.config_path, self.shapes_dir)
+        monkeypatch.setattr(validate_module, "PYSHACL_AVAILABLE", False)
+
+        assert validator._validate_shacl(Graph()) is False
+
+    def test_validate_shacl_fails_closed_without_shapes(self):
+        empty_shapes_dir = self.temp_dir / "empty_shapes"
+        empty_shapes_dir.mkdir()
+        validator = OntologyValidator(self.config_path, str(empty_shapes_dir))
+
+        assert validator._validate_shacl(Graph()) is False
+
+    def test_validate_shacl_fails_closed_when_engine_raises(self, monkeypatch):
+        validator = OntologyValidator(self.config_path, self.shapes_dir)
+
+        def raise_validation_error(**_kwargs):
+            raise RuntimeError("SHACL engine failed")
+
+        monkeypatch.setattr(validate_module, "PYSHACL_AVAILABLE", True)
+        monkeypatch.setattr(validate_module, "validate", raise_validation_error)
+
+        assert validator._validate_shacl(Graph()) is False
+
+    def test_hierarchy_shapes_target_classes_not_instances(self):
+        """Subclass constraints apply to ontology classes, not their instances."""
+        geo = Namespace("http://huyanzhao.org/ontology/hfsco/geography#")
+        hfsco = Namespace("http://huyanzhao.org/ontology/hfsco#")
+        geosparql = Namespace("http://www.opengis.net/ont/geosparql#")
+        test_shapes = Graph().parse(
+            Path(self.shapes_dir) / "geography" / "geo_shapes.ttl",
+            format="turtle",
+        )
+        shapes = Graph()
+        for shape in (geo.LandformShape, geo.LandformShapeClassHierarchy):
+            for triple in test_shapes.triples((shape, None, None)):
+                shapes.add(triple)
+                if isinstance(triple[2], BNode):
+                    shapes += test_shapes.triples((triple[2], None, None))
+
+        data = Graph()
+        landform_instance = URIRef("http://example.org/landform-instance")
+        data.add((geo.Landform, RDF.type, OWL.Class))
+        data.add((geo.Landform, RDFS.subClassOf, geosparql.Feature))
+        data.add((landform_instance, RDF.type, geo.Landform))
+        data.add((landform_instance, hfsco.hasCoordinate, Literal("120.1,30.2")))
+        data.add((landform_instance, hfsco.hasElevation, Literal(100, datatype=XSD.decimal)))
+        data.add((landform_instance, RDFS.label, Literal("地形", lang="zh")))
+        data.add((landform_instance, RDFS.label, Literal("Landform", lang="en")))
+
+        conforms, _, _ = validate_shacl(
+            data_graph=data,
+            shacl_graph=shapes,
+            inference="rdfs",
+            advanced=True,
+        )
+        assert conforms
+
+        data.remove((geo.Landform, RDFS.subClassOf, geosparql.Feature))
+        conforms, report_graph, _ = validate_shacl(
+            data_graph=data,
+            shacl_graph=shapes,
+            inference="rdfs",
+            advanced=True,
+        )
+        assert not conforms
+        assert (None, SH.focusNode, geo.Landform) in report_graph
 
     def test_validate_prefers_merged_output_over_stale_ttl(self, monkeypatch):
         """目录中有旧 Turtle 时，验证固定读取本轮合并产物。"""

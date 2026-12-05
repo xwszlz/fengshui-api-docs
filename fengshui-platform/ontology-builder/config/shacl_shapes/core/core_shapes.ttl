@@ -150,7 +150,18 @@ hfsco:RequiredAnnotations a shacl:NodeShape ;
 
 hfsco:EntityHierarchyAlignment a shacl:NodeShape ;
     rdfs:label "实体层级对齐 BFO 约束"@zh, "Entity Hierarchy BFO Alignment Constraint"@en ;
-    shacl:targetClass hfsco:FengShuiEntity ;
+    shacl:target [
+        a shacl:SPARQLTarget ;
+        shacl:select """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a owl:Class ;
+                      rdfs:subClassOf* hfsco:FengShuiEntity .
+            }
+        """
+    ] ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue bfo:Entity ;
@@ -159,7 +170,18 @@ hfsco:EntityHierarchyAlignment a shacl:NodeShape ;
 
 hfsco:ProcessHierarchyAlignment a shacl:NodeShape ;
     rdfs:label "过程层级对齐 BFO 约束"@zh, "Process Hierarchy BFO Alignment Constraint"@en ;
-    shacl:targetClass hfsco:FengShuiProcess ;
+    shacl:target [
+        a shacl:SPARQLTarget ;
+        shacl:select """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a owl:Class ;
+                      rdfs:subClassOf* hfsco:FengShuiProcess .
+            }
+        """
+    ] ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue bfo:Process ;
@@ -168,7 +190,18 @@ hfsco:ProcessHierarchyAlignment a shacl:NodeShape ;
 
 hfsco:QualityHierarchyAlignment a shacl:NodeShape ;
     rdfs:label "质量层级对齐 BFO 约束"@zh, "Quality Hierarchy BFO Alignment Constraint"@en ;
-    shacl:targetClass hfsco:FengShuiQuality ;
+    shacl:target [
+        a shacl:SPARQLTarget ;
+        shacl:select """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a owl:Class ;
+                      rdfs:subClassOf* hfsco:FengShuiQuality .
+            }
+        """
+    ] ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue bfo:Quality ;
@@ -177,7 +210,18 @@ hfsco:QualityHierarchyAlignment a shacl:NodeShape ;
 
 hfsco:RoleHierarchyAlignment a shacl:NodeShape ;
     rdfs:label "角色层级对齐 BFO 约束"@zh, "Role Hierarchy BFO Alignment Constraint"@en ;
-    shacl:targetClass hfsco:FengShuiRole ;
+    shacl:target [
+        a shacl:SPARQLTarget ;
+        shacl:select """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a owl:Class ;
+                      rdfs:subClassOf* hfsco:FengShuiRole .
+            }
+        """
+    ] ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue bfo:Role ;
@@ -186,7 +230,18 @@ hfsco:RoleHierarchyAlignment a shacl:NodeShape ;
 
 hfsco:SiteHierarchyAlignment a shacl:NodeShape ;
     rdfs:label "场所层级对齐 BFO/GeoSPARQL 约束"@zh, "Site Hierarchy BFO GeoSPARQL Alignment Constraint"@en ;
-    shacl:targetClass hfsco:FengShuiSite ;
+    shacl:target [
+        a shacl:SPARQLTarget ;
+        shacl:select """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a owl:Class ;
+                      rdfs:subClassOf* hfsco:FengShuiSite .
+            }
+        """
+    ] ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue bfo:Site ;
@@ -204,7 +259,7 @@ hfsco:SiteHierarchyAlignment a shacl:NodeShape ;
 
 hfsco:HasPartDomainRange a shacl:NodeShape ;
     rdfs:label "hasPart 域范围约束"@zh, "hasPart Domain Range Constraint"@en ;
-    shacl:targetClass hfsco:hasPart ;
+    shacl:targetNode hfsco:hasPart ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco:FengShuiEntity ;
@@ -216,7 +271,7 @@ hfsco:HasPartDomainRange a shacl:NodeShape ;
 
 hfsco:HasQualityDomainRange a shacl:NodeShape ;
     rdfs:label "hasQuality 域范围约束"@zh, "hasQuality Domain Range Constraint"@en ;
-    shacl:targetClass hfsco:hasQuality ;
+    shacl:targetNode hfsco:hasQuality ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco:FengShuiEntity ;
@@ -228,7 +283,7 @@ hfsco:HasQualityDomainRange a shacl:NodeShape ;
 
 hfsco:LocatedInDomainRange a shacl:NodeShape ;
     rdfs:label "locatedIn 域范围约束"@zh, "locatedIn Domain Range Constraint"@en ;
-    shacl:targetClass hfsco:locatedIn ;
+    shacl:targetNode hfsco:locatedIn ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco:FengShuiEntity ;
@@ -244,11 +299,15 @@ hfsco:LocatedInDomainRange a shacl:NodeShape ;
 
 hfsco:ConfidenceScoreRange a shacl:NodeShape ;
     rdfs:label "置信度分数范围约束 [0,1]"@zh, "Confidence Score Range Constraint"@en ;
-    shacl:targetClass hfsco:hasConfidenceScore ;
+    shacl:targetNode hfsco:hasConfidenceScore ;
     shacl:property [
         shacl:path rdfs:range ;
         shacl:hasValue xsd:decimal ;
-    ] ;
+    ] .
+
+hfsco:ConfidenceScoreValue a shacl:NodeShape ;
+    rdfs:label "置信度实例值范围约束 [0,1]"@zh, "Confidence Score Instance Value Constraint"@en ;
+    shacl:targetSubjectsOf hfsco:hasConfidenceScore ;
     shacl:sparql [
         shacl:message "置信度分数必须在 [0,1] 范围内"@zh ;
         shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?value WHERE { $this hfsco:hasConfidenceScore ?value . FILTER (?value < 0 || ?value > 1) }" ;
@@ -256,7 +315,7 @@ hfsco:ConfidenceScoreRange a shacl:NodeShape ;
 
 hfsco:CoordinateFormat a shacl:NodeShape ;
     rdfs:label "坐标格式约束"@zh, "Coordinate Format Constraint"@en ;
-    shacl:targetClass hfsco:hasCoordinate ;
+    shacl:targetSubjectsOf hfsco:hasCoordinate ;
     shacl:sparql [
         shacl:message "坐标必须符合 'lon,lat' 或 WKT Point 格式"@zh ;
         shacl:select "PREFIX hfsco: <http://huyanzhao.org/ontology/hfsco#> SELECT $this ?coord WHERE { $this hfsco:hasCoordinate ?coord . FILTER (!REGEX(?coord, '^-?\\\\d+(\\\\.\\\\d+)?,-?\\\\d+(\\\\.\\\\d+)?$') && !REGEX(?coord, '^POINT\\\\s*\\\\(-?\\\\d+(\\\\.\\\\d+)?\\\\s+-?\\\\d+(\\\\.\\\\d+)?\\\\)$')) }" ;
@@ -322,7 +381,7 @@ hfsco-act:CIndexThreshold a shacl:NodeShape ;
 
 hfsco-geo:SpatialFeatureConstraint a shacl:NodeShape ;
     rdfs:label "空间要素 GeoSPARQL 合规约束"@zh, "Spatial Feature GeoSPARQL Compliance Constraint"@en ;
-    shacl:targetClass hfsco-geo:Landform ;
+    shacl:targetNode hfsco-geo:Landform ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue geosparql:Feature ;

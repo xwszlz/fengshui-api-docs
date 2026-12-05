@@ -13,7 +13,7 @@
 ## 当前状态
 
 - 工作区分支：xwszlz-continue-hu-yanzhao（切换至 work/overnight-20261205 未生效）
-- 当前基线：ontology-builder 全量 pytest 52 项通过（1 条依赖警告）
+- 当前基线：ontology-builder 全量 pytest 55 项通过（1 条依赖警告）
 - 已完成：
   - 管线硬编码路径移除
   - ontology-builder 全量 pytest 52 项通过（1 条依赖警告）
@@ -29,14 +29,16 @@
   - 校正 SHACL 报告中的实际违规数量与根因说明；修复本地开发指南的仓库/Compose 路径，并注明管线门禁和未实现存储适配器
   - 核对 3 个穴场实例的明堂/朝案/水口关系及目标类型均齐备；3 个结构化储备因子均有版本值（详见数据源范围说明）
   - 为 `partOf`、`hasChaoAn`、`hasMingTang` 补充源 TTL 注释；地理本体中 5 个 `*DomainRange` 声明仍待确认语义
+- SHACL 修复：将层级约束改为类节点/类层级目标，并从实例属性约束中拆分；验证器在 PySHACL 缺失、形状解析失败或执行异常时失败关闭
+- 最新完整管线：250 条历史 SHACL 误报降至 10 条真实地理域/范围约束违规；其它验证通过，具体 5 个关系属性的缺失断言待确认，未降低门禁
 - 当前阻塞：
-  - 完整管线 SHACL 仍有 250 条违规，根因与 class/instance SHACL target 和层级路径语义有关，详情见 BLOCKED.md
-  - 管线源/输出隔离及精确产物选择已修复；其余 SHACL 问题不通过放宽/跳过门禁处理
+  - SHACL 尚有 10 条关于 `flowsInto`、`surrounds`、`facesTowards`、`protects`、`regulatesMicroclimate` 的域/范围违规；目标语义已修正，待维护者确认这些关系的正式语义后补齐源 TTL
+  - 生产 API 仍没有后端实现或 OpenAPI 契约；不能从静态预览臆造生产接口，详情见 BLOCKED.md
 
 ## 任务清单
 
 ### 本体层
-- [ ] 清除剩余 SHACL 违规
+- [ ] 清除剩余 SHACL 违规（类/实例错靶已修正；10 条地理域/范围违规待确认）
 - [x] 修复循环子类误判
 - [ ] 补齐对象属性注释（已补 3 项；5 个地理 `*DomainRange` 声明待确认，见 BLOCKED.md）
 - [ ] 统一实例属性命名
@@ -48,7 +50,7 @@
 
 ### 后端/API
 - [x] 隔离完整管线源输入与 processed 输出，验证器固定选取本轮合并产物
-- [ ] 修复 SHACL 违规并使完整管线退出码为 0（等待 SHACL 目标语义确认）
+- [ ] 使完整管线通过 SHACL（当前只剩 10 条关系域/范围约束违规，等待语义依据）
 - [x] 移除实体加载的假成功行为；远端存储适配器仍未实现（见 BLOCKED.md）
 - [x] 校验 SPARQL 查询入口（查询加载/参数/CSV/TSV/健康检查离线覆盖）
 
@@ -64,7 +66,7 @@
 - [x] 首页可访问性修复：主内容 landmark、跳过导航链接、可见焦点、移动端导航、提示词切换状态、减少动态效果、正文/金色文字对比度
 
 ### 构建测试
-- [x] pytest 全量（ontology-builder 52 passed；1 条依赖警告）
+- [x] pytest 全量（ontology-builder 55 passed；1 条依赖警告）
 - [x] 本体管线针对性回归（16 passed）
 - [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
 - [x] MkDocs build（非严格模式成功）
@@ -83,7 +85,8 @@
 - 已提交：`e98d518` SPARQL 查询入口与模板修复；`4a5c7a1` SHACL/本地启动文档校正。
 - 首页导航与可访问性问题已修复；Impeccable 检测器剩余两项为文案破折号频次及预览页字号比例提示，已核验为不改事实文案/现有层级的 advisory。
 - SPARQL 查询运行器已修复查询块解析与前缀保留，地理 Q11 使用可替换经纬度边界，CLI/导出支持 CSV 和 TSV；65 个目录查询均可加载并通过语法解析，新增 9 项离线测试；全量 pytest 52 passed。未向默认 Fuseki 或其他端点发起请求。
-- 文档修正：SHACL 页面现报告最新实测 250 条违规及 class/instance 目标混用根因；本地开发指南与当前仓库路径、Compose 位置、已知验证状态及未实现 loader 行为一致；MkDocs strict build 通过。
+- SHACL 层级形状现按 OWL 类目标验证，并将层级约束与实例属性约束分开；验证器对缺失 PySHACL、形状加载错误和执行异常均失败关闭。最新完整管线 4,511 triples，SHACL 10 条未通过，所有其它验证通过。
+- 更新 SHACL 报告及阻塞记录，区分已修复的 class/instance 错靶与尚未核实的 5 个地理关系域/范围声明；本地开发指南与当前仓库路径、Compose 位置、未实现 loader 行为一致。
 - 数据源审计：3 个穴场在本体/结构化源文件中均有明堂、朝案、水口关系及匹配类型，3 个结构化储备因子均有 `hasFactorVersion`；这些结构化实例不属于 `run_full_pipeline.py` 的 5 个核心 ontology 输入。精算 C-index 来源仍未核实，详情见 `BLOCKED.md`。
 - 本体注释：已给 `partOf`、`hasChaoAn`、`hasMingTang` 增加可由逆属性/现有定义支持的注释；地理本体 5 个名为 `*DomainRange` 的 `owl:ObjectProperty` 声明看起来是约束辅助项，未臆造关系定义，留待维护者确认。
 - 加载阶段只修复了输入与错误报告行为；未连接或写入任何存储服务。

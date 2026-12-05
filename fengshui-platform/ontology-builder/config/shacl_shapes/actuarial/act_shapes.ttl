@@ -32,11 +32,6 @@ hfsco-act:EpigeneticClockShape a shacl:NodeShape ;
     rdfs:label "表观遗传时钟形状约束"@zh, "EpigeneticClock Shape Constraint"@en ;
     shacl:targetClass hfsco-act:EpigeneticClock ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco:FengShuiEntity ;
-        shacl:message "表观遗传时钟必须是风水实体的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path rdfs:label ;
         shacl:minCount 2 ;
         shacl:message "表观遗传时钟必须有中英文双语标签"@zh ;
@@ -55,11 +50,6 @@ hfsco-act:ChineseGrimAgeShape a shacl:NodeShape ;
     rdfs:label "Chinese-GrimAge 形状约束"@zh, "ChineseGrimAge Shape Constraint"@en ;
     shacl:targetClass hfsco-act:ChineseGrimAge ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco-act:EpigeneticClock ;
-        shacl:message "Chinese-GrimAge 必须是表观遗传时钟的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco-act:hasCIndex ;
         shacl:minCount 1 ;
         shacl:message "必须有 C-index 指标"@zh ;
@@ -75,7 +65,7 @@ hfsco-act:ChineseGrimAgeShape a shacl:NodeShape ;
 
 hfsco-act:PhenoAgeShape a shacl:NodeShape ;
     rdfs:label "PhenoAge 形状约束"@zh, "PhenoAge Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:PhenoAge ;
+    shacl:targetNode hfsco-act:PhenoAge ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-act:EpigeneticClock ;
@@ -88,7 +78,7 @@ hfsco-act:PhenoAgeShape a shacl:NodeShape ;
 
 hfsco-act:DunedinPACEShape a shacl:NodeShape ;
     rdfs:label "DunedinPACE 形状约束"@zh, "DunedinPACE Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:DunedinPACE ;
+    shacl:targetNode hfsco-act:DunedinPACE ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-act:EpigeneticClock ;
@@ -101,7 +91,7 @@ hfsco-act:DunedinPACEShape a shacl:NodeShape ;
 
 hfsco-act:SurvivalModelShape a shacl:NodeShape ;
     rdfs:label "生存模型形状约束"@zh, "SurvivalModel Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:SurvivalModel ;
+    shacl:targetNode hfsco-act:SurvivalModel ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco:FengShuiEntity ;
@@ -116,11 +106,6 @@ hfsco-act:ChineseLifeTableShape a shacl:NodeShape ;
     rdfs:label "中国人寿表形状约束"@zh, "ChineseLifeTable Shape Constraint"@en ;
     shacl:targetClass hfsco-act:ChineseLifeTable ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco:FengShuiEntity ;
-        shacl:message "中国人寿表必须是风水实体的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path dcterms:source ;
         shacl:minCount 1 ;
         shacl:message "必须标注版次来源 (第4-7次)"@zh ;
@@ -134,11 +119,6 @@ hfsco-act:ExperienceRateShape a shacl:NodeShape ;
     rdfs:label "经验率形状约束"@zh, "ExperienceRate Shape Constraint"@en ;
     shacl:targetClass hfsco-act:ExperienceRate ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco:FengShuiEntity ;
-        shacl:message "经验率必须是风水实体的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco-act:hasFactorVersion ;
         shacl:minCount 1 ;
         shacl:message "精算因子必须有版本管理"@zh ;
@@ -151,11 +131,6 @@ hfsco-act:ExperienceRateShape a shacl:NodeShape ;
 hfsco-act:Level1AAssumptionShape a shacl:NodeShape ;
     rdfs:label "Level 1A 假设形状约束"@zh, "Level1AAssumption Shape Constraint"@en ;
     shacl:targetClass hfsco-act:Level1AAssumption ;
-    shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco:FengShuiProcess ;
-        shacl:message "Level 1A 假设必须是风水过程的子类"@zh ;
-    ] ;
     shacl:property [
         shacl:path hfsco-act:validatesAgainst ;
         shacl:minCount 1 ;
@@ -179,11 +154,6 @@ hfsco-act:ActuarialMemorandumShape a shacl:NodeShape ;
     rdfs:label "精算备忘录形状约束"@zh, "ActuarialMemorandum Shape Constraint"@en ;
     shacl:targetClass hfsco-act:ActuarialMemorandum ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco:FengShuiEntity ;
-        shacl:message "精算备忘录必须是风水实体的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path rdfs:comment ;
         shacl:minCount 1 ;
         shacl:message "备忘录必须记录：数据/模型/假设/验证/敏感性/压力测试/独立验证/治理/合规/建议"@zh ;
@@ -195,7 +165,7 @@ hfsco-act:ActuarialMemorandumShape a shacl:NodeShape ;
 
 hfsco-act:SolvencyFactorShape a shacl:NodeShape ;
     rdfs:label "偿付能力因子形状约束"@zh, "SolvencyFactor Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:SolvencyFactor ;
+    shacl:targetNode hfsco-act:SolvencyFactor ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-act:ExperienceRate ;
@@ -208,7 +178,7 @@ hfsco-act:SolvencyFactorShape a shacl:NodeShape ;
 
 hfsco-act:ReserveFactorShape a shacl:NodeShape ;
     rdfs:label "储备金因子形状约束"@zh, "ReserveFactor Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:ReserveFactor ;
+    shacl:targetNode hfsco-act:ReserveFactor ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-act:ExperienceRate ;
@@ -221,7 +191,7 @@ hfsco-act:ReserveFactorShape a shacl:NodeShape ;
 
 hfsco-act:CompetingRiskModelShape a shacl:NodeShape ;
     rdfs:label "竞争风险模型形状约束"@zh, "CompetingRiskModel Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:CompetingRiskModel ;
+    shacl:targetNode hfsco-act:CompetingRiskModel ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-act:SurvivalModel ;
@@ -234,7 +204,7 @@ hfsco-act:CompetingRiskModelShape a shacl:NodeShape ;
 
 hfsco-act:MultiStateModelShape a shacl:NodeShape ;
     rdfs:label "多状态模型形状约束"@zh, "MultiStateModel Shape Constraint"@en ;
-    shacl:targetClass hfsco-act:MultiStateModel ;
+    shacl:targetNode hfsco-act:MultiStateModel ;
     shacl:property [
         shacl:path rdfs:subClassOf ;
         shacl:hasValue hfsco-act:CompetingRiskModel ;
@@ -249,11 +219,6 @@ hfsco-act:FactorGovernanceShape a shacl:NodeShape ;
     rdfs:label "因子治理形状约束"@zh, "FactorGovernance Shape Constraint"@en ;
     shacl:targetClass hfsco-act:FactorGovernance ;
     shacl:property [
-        shacl:path rdfs:subClassOf ;
-        shacl:hasValue hfsco:FengShuiProcess ;
-        shacl:message "因子治理必须是风水过程的子类"@zh ;
-    ] ;
-    shacl:property [
         shacl:path hfsco-act:governs ;
         shacl:minCount 1 ;
         shacl:message "因子治理必须管辖至少一个精算因子"@zh ;
@@ -265,7 +230,7 @@ hfsco-act:FactorGovernanceShape a shacl:NodeShape ;
 
 hfsco-act:PredictsDomainRange a shacl:NodeShape ;
     rdfs:label "predicts 域范围约束"@zh, "predicts Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-act:predicts ;
+    shacl:targetNode hfsco-act:predicts ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-act:SurvivalModel ;
@@ -277,7 +242,7 @@ hfsco-act:PredictsDomainRange a shacl:NodeShape ;
 
 hfsco-act:ValidatesAgainstDomainRange a shacl:NodeShape ;
     rdfs:label "validatesAgainst 域范围约束"@zh, "validatesAgainst Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-act:validatesAgainst ;
+    shacl:targetNode hfsco-act:validatesAgainst ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-act:Level1AAssumption ;
@@ -289,7 +254,7 @@ hfsco-act:ValidatesAgainstDomainRange a shacl:NodeShape ;
 
 hfsco-act:HasFactorVersionDomainRange a shacl:NodeShape ;
     rdfs:label "hasFactorVersion 域范围约束"@zh, "hasFactorVersion Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-act:hasFactorVersion ;
+    shacl:targetNode hfsco-act:hasFactorVersion ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-act:ExperienceRate ;
@@ -301,7 +266,7 @@ hfsco-act:HasFactorVersionDomainRange a shacl:NodeShape ;
 
 hfsco-act:GovernsDomainRange a shacl:NodeShape ;
     rdfs:label "governs 域范围约束"@zh, "governs Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-act:governs ;
+    shacl:targetNode hfsco-act:governs ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-act:FactorGovernance ;
@@ -313,7 +278,7 @@ hfsco-act:GovernsDomainRange a shacl:NodeShape ;
 
 hfsco-act:CalibratedOnDomainRange a shacl:NodeShape ;
     rdfs:label "calibratedOn 域范围约束"@zh, "calibratedOn Domain Range Constraint"@en ;
-    shacl:targetClass hfsco-act:calibratedOn ;
+    shacl:targetNode hfsco-act:calibratedOn ;
     shacl:property [
         shacl:path rdfs:domain ;
         shacl:hasValue hfsco-act:EpigeneticClock ;
@@ -321,4 +286,69 @@ hfsco-act:CalibratedOnDomainRange a shacl:NodeShape ;
     shacl:property [
         shacl:path rdfs:range ;
         shacl:hasValue hfsco-act:EpigeneticClock ;
+    ] .
+
+# Class-level hierarchy constraints target OWL classes, not their instances.
+
+hfsco-act:FactorGovernanceShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：FactorGovernanceShapeClassHierarchy"@zh, "Class hierarchy constraint: FactorGovernanceShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:FactorGovernance ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiProcess ;
+        shacl:message "因子治理必须是风水过程的子类"@zh ;
+    ] .
+
+hfsco-act:ActuarialMemorandumShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：ActuarialMemorandumShapeClassHierarchy"@zh, "Class hierarchy constraint: ActuarialMemorandumShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:ActuarialMemorandum ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "精算备忘录必须是风水实体的子类"@zh ;
+    ] .
+
+hfsco-act:Level1AAssumptionShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：Level1AAssumptionShapeClassHierarchy"@zh, "Class hierarchy constraint: Level1AAssumptionShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:Level1AAssumption ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiProcess ;
+        shacl:message "Level 1A 假设必须是风水过程的子类"@zh ;
+    ] .
+
+hfsco-act:ExperienceRateShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：ExperienceRateShapeClassHierarchy"@zh, "Class hierarchy constraint: ExperienceRateShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:ExperienceRate ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "经验率必须是风水实体的子类"@zh ;
+    ] .
+
+hfsco-act:ChineseLifeTableShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：ChineseLifeTableShapeClassHierarchy"@zh, "Class hierarchy constraint: ChineseLifeTableShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:ChineseLifeTable ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "中国人寿表必须是风水实体的子类"@zh ;
+    ] .
+
+hfsco-act:ChineseGrimAgeShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：ChineseGrimAgeShapeClassHierarchy"@zh, "Class hierarchy constraint: ChineseGrimAgeShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:ChineseGrimAge ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco-act:EpigeneticClock ;
+        shacl:message "Chinese-GrimAge 必须是表观遗传时钟的子类"@zh ;
+    ] .
+
+hfsco-act:EpigeneticClockShapeClassHierarchy a shacl:NodeShape ;
+    rdfs:label "类层级约束：EpigeneticClockShapeClassHierarchy"@zh, "Class hierarchy constraint: EpigeneticClockShapeClassHierarchy"@en ;
+    shacl:targetNode hfsco-act:EpigeneticClock ;
+    shacl:property [
+        shacl:path rdfs:subClassOf ;
+        shacl:hasValue hfsco:FengShuiEntity ;
+        shacl:message "表观遗传时钟必须是风水实体的子类"@zh ;
     ] .

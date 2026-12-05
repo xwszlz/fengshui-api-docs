@@ -4,7 +4,16 @@
 
 ## 本体管线残余 SHACL
 
-- 状态：本轮已修正输入/输出目录混用，并跑过一次完整管线；SHACL 仍未通过，按规则转到下一工作项，不继续盲目放宽约束。
+- 状态：class/instance 错靶已修正；最新完整管线仍有 10 条 SHACL 违规，属于 5 个地理关系的域/范围声明缺失。未通过降低严重级别、跳过约束或吞掉异常让门禁假通过。
+- 本轮修正与复验（2026-12-05）：
+  - 将 `rdfs:subClassOf` 检查移至 OWL 类节点或基于类层级的目标；混合形状拆成类层级形状与实例属性形状，实例不再被要求声明 `rdfs:subClassOf`。
+  - 修正对象属性域/范围形状的目标为属性节点；坐标和置信度值约束改为以实际使用这些数据属性的主体为目标。
+  - PySHACL 缺失、任一形状文件解析失败、形状集为空或验证执行异常现在均返回失败。
+  - `python run_full_pipeline.py`：输入 5 个核心本体共 1,214 triples，处理产物 4,511 triples；SHACL 剩余 10 条违规，SPARQL 一致性、推理、命名及度量检查通过，管线退出码 1。
+  - ontology-builder 全量测试：55 passed，1 条依赖警告。
+  - 剩余报告全部来自这些关系属性的缺失域/范围：`flowsInto` 缺 `HydrologyFeature` 域和范围；`surrounds` 缺 `Landform` 域和范围；`facesTowards` 缺 `Landform` 域和范围；`protects` 缺 `FengShuiForest` 域及 `HumanLandscape` 范围；`regulatesMicroclimate` 缺 `FengShuiForest` 域及 `Microclimate` 范围。
+  - 形状文件当前明确编码了这些期望，但 ontology TTL 未声明对应公理；结合下文的 `*DomainRange` 属性语义未决事项，不能无来源地补入或放宽这些关系约束。
+- 修复前历史基线：本轮已修正输入/输出目录混用并跑过完整管线；SHACL 曾报告 250 条违规，覆盖 91 个 focus node、43 种消息。
 - 已尝试：
   - 使用显式未推理源图运行 SHACL
   - 修正循环子类查询，避免 OWL RL 自反三元组误判
@@ -13,7 +22,7 @@
   - 修正 Turtle 前缀与分号语法
 - 将完整管线的源图快照写入独立临时输入目录，避免递归读入 `data/processed` 的旧推理结果
   - 验证器固定优先读取 `ontology_merged.ttl`，并支持直接传入该文件
-- 最新完整运行（2026-12-05）：
+- 修复前完整运行记录（2026-12-05）：
   - 转换阶段仅加载 1 个源文件 `ontology_merged.ttl`，最终产物 4,517 triples；输入/输出隔离问题已排除。
   - SHACL 报告 250 条违规，覆盖 91 个不同 focus node、43 种消息；SPARQL 一致性、推理、命名及度量检查均通过，管线最终以退出码 1 结束。
   - 违规消息分布（数量 × 消息）：
@@ -60,15 +69,15 @@
     - 1 × Level 1A 假设必须是风水过程的子类
     - 1 × 所有风水质量必须直接或间接是 `bfo:Quality` 的子类
     - 1 × PhenoAge 必须是表观遗传时钟的子类
-- 根因证据：多个形状用 `sh:targetClass` 选中某类的实例，却在同一形状里对 focus node 检查 `rdfs:subClassOf`；地理形状还把类层级约束与实例坐标/属性约束混在一起。验证启用 RDFS inference 后影响面扩大。需要明确区分类级目标与实例级目标，并为层级约束定义正确的传递路径；直接补造实例子类关系或删减约束会掩盖模型错误，故不擅自处理。
+- 根因证据：修复前多个形状以 `sh:targetClass` 选择实例，却在同一形状检查类级 `rdfs:subClassOf`；地理形状还混合类级与实例属性约束。当前 target 已分离；剩余错误是已启用的域/范围形状指向源 TTL 中缺失的断言。
 - 详细原始日志：本机临时输出 `C:\Users\guofu\AppData\Local\Temp\1796432247800-copilot-tool-output-21928-c4b8d193-c0ab-4afd-be3a-3e5608b7dd4c.txt`。以上保留完整 SHACL 消息与计数；流水线其它检查结果见本节。
 - 下一人工确认：
-  - 由本体维护者确认类层级对齐的 SHACL 语义及适用目标；无需确认接口/生产配置即可继续其它本地工作
+  - 确认上列 5 个地理关系的正式 domain/range 是否与当前 SHACL 期望一致，以及本体中 5 个 `*DomainRange` 对象属性的正式含义；确认后才能补写 TTL 公理或按批准语义调整形状。
 
 ## 网站 API 接口
 
 - 状态：本地可预览，生产接口未接入。
-- 原因：仓库没有后端 main.py 或 OpenAPI/Swagger 规范，只有静态 API 文档预览。
+- 原因：仓库没有生产后端实现或 OpenAPI/Swagger 契约，只有明确标注为模拟数据的静态 API 文档预览；自行生成规范会臆造生产路由和请求/响应结构。
 - 未进行：
   - 不连接真实域名
   - 不部署生产 API

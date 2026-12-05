@@ -164,27 +164,28 @@ class OntologyValidator:
         logger.info("  🔍 SHACL 约束验证...")
 
         if not PYSHACL_AVAILABLE:
-            logger.warning("    pyshacl 不可用，跳过 SHACL 验证")
-            return True
+            logger.error("    pyshacl 不可用，无法执行 SHACL 验证")
+            return False
 
         # 加载所有 SHACL 形状文件
         shapes_graph = Graph()
         shape_files = list(self.shapes_dir.rglob("*.ttl"))
         if not shape_files:
-            logger.warning(f"    未找到 SHACL 形状文件: {self.shapes_dir}")
-            return True
+            logger.error(f"    未找到 SHACL 形状文件: {self.shapes_dir}")
+            return False
 
+        parse_failed = False
         for shape_file in shape_files:
             logger.info(f"    加载形状: {shape_file.name}")
             try:
                 shapes_graph.parse(shape_file, format='turtle')
             except Exception as e:
-                logger.warning(f"    ⚠️ 形状文件解析失败 ({shape_file.name}): {e}")
-                # 继续尝试其他文件
+                logger.error(f"    ❌ 形状文件解析失败 ({shape_file.name}): {e}")
+                parse_failed = True
 
-        if len(shapes_graph) == 0:
-            logger.warning("    无有效形状文件，跳过 SHACL 验证")
-            return True
+        if parse_failed or len(shapes_graph) == 0:
+            logger.error("    无法加载完整 SHACL 形状集，验证失败")
+            return False
 
         try:
             conforms, results_graph, results_text = validate(
@@ -204,9 +205,8 @@ class OntologyValidator:
                 logger.info(f"  ✅ SHACL 验证通过 (形状文件: {len(shape_files)})")
                 return True
         except Exception as e:
-            logger.warning(f"  ⚠️ SHACL 验证异常 (跳过): {e}")
-            # 不阻断管线，继续其他验证
-            return True
+            logger.error(f"  ❌ SHACL 验证异常: {e}")
+            return False
 
     def _validate_sparql_consistency(self, graph: Graph) -> bool:
         logger.info("  🔍 SPARQL 一致性检查...")
