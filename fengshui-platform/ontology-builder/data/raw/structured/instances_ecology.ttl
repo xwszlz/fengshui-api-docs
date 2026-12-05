@@ -5,6 +5,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
 
 # ============================================================
 # 人文生态领域实例
@@ -21,7 +22,12 @@ hfsco-eco:settlement-longchuan a hfsco-eco:Settlement, owl:NamedIndividual ;
     hfsco-eco:hasPopulation "3000"^^xsd:integer ;
     hfsco-eco:hasSurname "胡" ;
     hfsco-eco:hasClanHall "胡氏宗祠" ;
-    hfsco-eco:hasFengShuiForest "龙川风水林" .
+    hfsco-eco:hasFengShuiForest "龙川风水林" ;
+    hfsco-eco:hasIndustryPattern hfsco-eco:industry-tourism-culture ;
+    hfsco-eco:hasPlaceIdentity hfsco-eco:identity-longchuan ;
+    hfsco-eco:hasPsychologicalSecurity hfsco-eco:security-longchuan ;
+    hfsco-eco:hasSocialCohesion hfsco-eco:cohesion-longchuan ;
+    hfsco-eco:hasCollectiveMemory hfsco-eco:memory-longchuan .
 
 hfsco-eco:settlement-xidi a hfsco-eco:Settlement, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
@@ -65,6 +71,7 @@ hfsco-eco:clan-hu-longchuan a hfsco-eco:Clan, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Longchuan Hu Clan"@en, "龙川胡氏宗族"@zh ;
     rdfs:comment "宋代迁入龙川，明清鼎盛，进士众多，族规严整"@zh ;
+    hfsco-eco:inheritsCulturalHeritage hfsco-eco:heritage-hu-clan ;
     hfsco-eco:hasSurname "胡" ;
     hfsco-eco:hasFounder "胡旺" ;
     hfsco-eco:hasGenealogy "龙川胡氏宗谱" ;
@@ -76,6 +83,7 @@ hfsco-eco:clan-hu-xidi a hfsco-eco:Clan, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Xidi Hu Clan"@en, "西递胡氏宗族"@zh ;
     rdfs:comment "唐末迁入西递，明清商贾发达，建筑艺术极高"@zh ;
+    hfsco-eco:inheritsCulturalHeritage hfsco-eco:heritage-hu-xidi ;
     hfsco-eco:hasSurname "胡" ;
     hfsco-eco:hasFounder "胡氏始祖" ;
     hfsco-eco:hasGenealogy "西递胡氏宗谱" .
@@ -212,6 +220,7 @@ hfsco-eco:service-fengshui-forest a hfsco-eco:EcosystemService, owl:NamedIndivid
     rdfs:subClassOf bfo:Entity ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:subClassOf bfo:Entity ;
+    rdfs:subClassOf hfsco:FengShuiQuality ;
     rdfs:label "Feng Shui Forest Ecosystem Services"@en, "风水林生态系统服务"@zh ;
     rdfs:comment "微气候调节/水源涵养/生物多样性/景观美学/文化传承/防风固沙"@zh ;
     hfsco-eco:hasValue "年均生态价值 200万+ 元" ;

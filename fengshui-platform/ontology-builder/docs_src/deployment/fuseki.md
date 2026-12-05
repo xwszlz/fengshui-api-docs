@@ -222,7 +222,7 @@ curl -X PUT -H "Content-Type: text/turtle" \
 curl http://localhost:3030/$/ping
 
 # 数据集状态
-curl http://localhost:3030/hfsco/sparql?query=ASK{%20?s%20?p%20?o%20}
+curl "http://localhost:3030/hfsco/sparql?query=ASK%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D"
 
 # 统计信息
 curl "http://localhost:3030/hfsco/sparql?query=SELECT%20(COUNT(*)%20AS%20%3Fc)%20WHERE%20%7B%20%3Fs%20%3Fp%20%3Fo%20%7D"

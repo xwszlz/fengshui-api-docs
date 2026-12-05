@@ -160,12 +160,14 @@ hfsco-yj:KunGua a owl:Class ;
 
 hfsco-yj:ZhenGua a owl:Class ;
     rdfs:label "震卦"@zh, "Zhen Trigram"@en ;
+    rdfs:comment "震卦为八经卦之一，象雷，方位东方，五行属木。"@zh ;
     rdfs:subClassOf hfsco-yj:BaGua ;
     rdfs:subClassOf bfo:Entity ;
     dcterms:source "《周易》" .
 
 hfsco-yj:XunGua a owl:Class ;
     rdfs:label "巽卦"@zh, "Xun Trigram"@en ;
+    rdfs:comment "巽卦为八经卦之一，象风，方位东南，五行属木。"@zh ;
     rdfs:subClassOf hfsco-yj:BaGua ;
     rdfs:subClassOf bfo:Entity ;
     dcterms:source "《周易》" .
@@ -387,6 +389,7 @@ hfsco-yj:XiaYuan a owl:Class ;
 
 hfsco-yj:YiBaiTanLang a owl:Class ;
     rdfs:label "一白贪狼"@zh, "Yi Bai Tan Lang"@en ;
+    rdfs:comment "玄空飞星九星之一，对应贪狼星与一白水星等传统时空概念。"@zh ;
     rdfs:subClassOf hfsco-yj:JiuXing ;
     rdfs:subClassOf bfo:Entity ;
     dcterms:source "《紫白诀》" .
@@ -503,6 +506,7 @@ hfsco-yj:BaiHu a owl:Class ;
 
 hfsco-yj:ZhuQue a owl:Class ;
     rdfs:label "朱雀砂"@zh, "Zhu Que (Red Phoenix)"@en ;
+    rdfs:comment "朱雀砂为传统风水环境中的朝向砂山类型，对应南方视野与案山格局。"@zh ;
     rdfs:subClassOf hfsco-yj:Sha ;
     rdfs:subClassOf bfo:Entity ;
     dcterms:source "《青囊经》" .
@@ -582,16 +586,19 @@ hfsco-yj:faces a owl:ObjectProperty ;
 
 hfsco-yj:hasShuiKou a owl:ObjectProperty ;
     rdfs:label "具有水口"@zh, "has water mouth"@en ;
+    rdfs:comment "连接穴场与其对应水口位置的对象属性。"@zh ;
     rdfs:domain hfsco-yj:XueChang ;
     rdfs:range hfsco-yj:ShuiKou .
 
 hfsco-yj:hasChaoAn a owl:ObjectProperty ;
     rdfs:label "具有朝案"@zh, "has facing mountain"@en ;
+    rdfs:comment "连接穴场与其对应朝案山体，表示穴场前方的朝应关系。"@zh ;
     rdfs:domain hfsco-yj:XueChang ;
     rdfs:range hfsco-yj:ChaoAn .
 
 hfsco-yj:hasMingTang a owl:ObjectProperty ;
     rdfs:label "具有明堂"@zh, "has bright hall"@en ;
+    rdfs:comment "连接穴场与其对应明堂区域，表示穴场前方开阔聚气的空间。"@zh ;
     rdfs:domain hfsco-yj:XueChang ;
     rdfs:range hfsco-yj:MingTang .
 
@@ -608,6 +615,7 @@ hfsco-yj:originatesFrom a owl:ObjectProperty ;
 hfsco-yj:yuan-yun-8 a hfsco-yj:YuanYun ;
     rdfs:label "下元八运"@zh, "Period 8 (Lower Cycle)"@en ;
     rdfs:comment "2004-2023，艮卦当令，东北方旺，五黄中宫"@zh ;
+    dcterms:source "《青囊经》《地理千金赋》三元九运体系" ;
     hfsco-yj:hasGuaQi hfsco-yj:gen-gua-qi .
 
 hfsco-yj:gen-gua-qi a hfsco-yj:GuaQi ;
@@ -621,7 +629,27 @@ hfsco-yj:shan-gen-xiang-kun a hfsco-yj:ErShiSiShan ;
 hfsco-yj:xue-chang-case-001 a hfsco-yj:XueChang ;
     rdfs:label "龙川村穴场"@zh, "Longchuan Village Acupoint"@en ;
     rdfs:comment "绩溪龙川村主穴，坐艮向坤，明堂开阔，水口锁钥，朝案层层"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasAuspiciousnessLevel "大吉" ;
+    hfsco:hasElevation "120.5"^^xsd:decimal ;
     hfsco-yj:faces hfsco-yj:shan-gen-xiang-kun ;
     hfsco-yj:hasMingTang hfsco-yj:ming-tang-001 ;
     hfsco-yj:hasShuiKou hfsco-yj:shui-kou-001 ;
     hfsco-yj:hasChaoAn hfsco-yj:chao-an-001 .
+
+hfsco-yj:shui-kou-001 a hfsco-yj:ShuiKou, hfsco-geo:WaterMouth ;
+    rdfs:label "龙川水口"@zh, "Longchuan Water Mouth"@en ;
+    rdfs:comment "龙川古村落锁钥水口，位于村落外围水系收束处。"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" .
+
+hfsco-yj:ming-tang-001 a hfsco-yj:MingTang ;
+    rdfs:label "龙川明堂"@zh, "Longchuan Ming Tang"@en ;
+    rdfs:comment "龙川古村落前方开阔明堂。"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasElevation "120.5"^^xsd:decimal .
+
+hfsco-yj:chao-an-001 a hfsco-yj:ChaoAn ;
+    rdfs:label "龙川朝案"@zh, "Longchuan Chao An"@en ;
+    rdfs:comment "龙川古村落面向的层叠朝案山势。"@zh ;
+    hfsco:hasCoordinate "118.12,29.85" ;
+    hfsco:hasElevation "120.5"^^xsd:decimal .

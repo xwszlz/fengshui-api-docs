@@ -9,7 +9,9 @@ import tempfile
 from pathlib import Path
 from rdflib import Graph, URIRef, Literal, RDF, RDFS, OWL, XSD
 import sys
-sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+CONFIG_PATH = str(PROJECT_ROOT / "config" / "namespaces.yaml")
 
 from pipeline.extract.main import (
     TextCorpusExtractor,
@@ -23,7 +25,7 @@ class TestOntologyExtractorBase:
     """基类测试"""
     
     def setup_method(self):
-        self.config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+        self.config_path = CONFIG_PATH
         self.temp_dir = Path(tempfile.mkdtemp())
         
     def test_namespace_loading(self):
@@ -47,7 +49,7 @@ class TestTextCorpusExtractor:
     """文本语料抽取器测试"""
     
     def setup_method(self):
-        self.config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+        self.config_path = CONFIG_PATH
         self.temp_dir = Path(tempfile.mkdtemp())
         self.input_dir = self.temp_dir / "text"
         self.input_dir.mkdir(parents=True)
@@ -101,7 +103,7 @@ class TestStructuredDataExtractor:
     """结构化数据抽取器测试"""
     
     def setup_method(self):
-        self.config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+        self.config_path = CONFIG_PATH
         self.temp_dir = Path(tempfile.mkdtemp())
         self.input_dir = self.temp_dir / "structured"
         self.input_dir.mkdir(parents=True)
@@ -159,7 +161,7 @@ class TestStandardsExtractor:
     """标准规范抽取器测试"""
     
     def setup_method(self):
-        self.config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+        self.config_path = CONFIG_PATH
         self.temp_dir = Path(tempfile.mkdtemp())
         self.input_dir = self.temp_dir / "standards"
         self.input_dir.mkdir(parents=True)
@@ -206,7 +208,7 @@ class TestPipelineIntegration:
             # 运行管线
             sys.argv = [
                 "extract.py",
-                "--config", "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml",
+                "--config", CONFIG_PATH,
                 "--input", str(input_dir),
                 "--output", str(output_dir),
                 "--source-type", "all"

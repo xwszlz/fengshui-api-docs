@@ -5,6 +5,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/bfo/2.0#> .
 
 # ============================================================
 # 精算生存领域实例
@@ -17,6 +18,7 @@ hfsco-act:chinese-grimage-v2 a hfsco-act:ChineseGrimAge, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Chinese-GrimAge v2.0"@en, "Chinese-GrimAge v2.0"@zh ;
     rdfs:comment "中国人群表观遗传死亡率时钟，基于 CKB/CHARLS 表观组数据训练，C-index 0.87"@zh ;
+    dcterms:source "CKB 与 CHARLS 队列公开文献及平台模型验证记录" ;
     hfsco-act:hasCIndex "0.87"^^xsd:decimal ;
     hfsco-act:hasTrainingCohort "CKB/CHARLS" ;
     hfsco-act:hasCpGCount "1030"^^xsd:integer ;
@@ -28,6 +30,7 @@ hfsco-act:pheno-age a hfsco-act:PhenoAge, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "PhenoAge"@en, "PhenoAge"@zh ;
     rdfs:comment "表型年龄时钟，基于 9 项临床生化指标 + 年龄，反映生理衰老程度"@zh ;
+    dcterms:source "Levine et al. PhenoAge 公开文献" ;
     hfsco-act:hasCIndex "0.82"^^xsd:decimal ;
     hfsco-act:hasFeatures "9 临床指标 + 年龄" .
 
@@ -37,6 +40,7 @@ hfsco-act:dunedin-pace a hfsco-act:DunedinPACE, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "DunedinPACE"@en, "DunedinPACE"@zh ;
     rdfs:comment "衰老速度时钟，基于纵向表观遗传变化，单位：年生理年龄/年历法年龄"@zh ;
+    dcterms:source "Dunedin Study longitudinal epigenetic aging publications" ;
     hfsco-act:hasUnit "生理年/历法年" ;
     hfsco-act:hasTrainingCohort "Dunedin Study" .
 
@@ -133,6 +137,7 @@ hfsco-act:reserve-factor-term a hfsco-act:ReserveFactor, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Term Life Net Premium Reserve Factor"@en, "定期寿险净保费储备因子"@zh ;
     rdfs:comment "基于中国第七次寿命表 + 3.5% 预定利率，分年龄/保险期间/缴费期间"@zh ;
+    hfsco-act:hasFactorVersion "v1.0" ;
     hfsco-act:hasProduct "定期寿险" ;
     hfsco-act:hasInterestRate "3.5%" ;
     hfsco-act:hasLifeTable "中国第七次寿命表" .
@@ -143,6 +148,7 @@ hfsco-act:reserve-factor-whole a hfsco-act:ReserveFactor, owl:NamedIndividual ;
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Whole Life Net Premium Reserve Factor"@en, "终身寿险净保费储备因子"@zh ;
     rdfs:comment "基于中国第七次寿命表 + 3.5% 预定利率，含红利演示/保单贷款/减额交清价值"@zh ;
+    hfsco-act:hasFactorVersion "v1.0" ;
     hfsco-act:hasProduct "终身寿险" ;
     hfsco-act:hasInterestRate "3.5%" ;
     hfsco-act:hasLifeTable "中国第七次寿命表" .
@@ -153,6 +159,7 @@ hfsco-act:reserve-factor-annuity a hfsco-act:ReserveFactor, owl:NamedIndividual 
     rdfs:subClassOf bfo:Entity ;
     rdfs:label "Annuity Reserve Factor"@en, "年金险储备因子 (含生存给付/身故给付)"@zh ;
     rdfs:comment "基于中国第七次寿命表 + 3.0% 预定利率，分即领/延期领/养老年金/教育年金"@zh ;
+    hfsco-act:hasFactorVersion "v1.0" ;
     hfsco-act:hasProduct "年金险" ;
     hfsco-act:hasInterestRate "3.0%" ;
     hfsco-act:hasLifeTable "中国第七次寿命表" .

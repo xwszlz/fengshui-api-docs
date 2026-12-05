@@ -13,11 +13,13 @@ from loguru import logger
 logger.remove()
 logger.add(lambda msg: print(msg, end=""), level="INFO", format="<green>{time:HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>")
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 def load_ontology():
     """加载合并后的本体"""
     g = Graph()
-    g.parse("E:/胡焱照/fengshui-platform/ontology-builder/data/processed/ontology_merged.ttl", format='turtle')
+    g.parse(PROJECT_ROOT / "data" / "processed" / "ontology_merged.ttl", format='turtle')
     return g
 
 
@@ -99,7 +101,7 @@ def generate_class_page(cls):
     }
     
     domain_dir = ns_dir_map.get(cls["namespace"], "core")
-    output_dir = Path(f"E:/胡焱照/fengshui-platform/ontology-builder/docs_src/domains/{domain_dir}/classes")
+    output_dir = PROJECT_ROOT / "docs_src" / "domains" / domain_dir / "classes"
     output_dir.mkdir(parents=True, exist_ok=True)
     
     output_file = output_dir / f"{cls['local_name'].lower()}.md"

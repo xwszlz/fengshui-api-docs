@@ -133,4 +133,4 @@ ontology-builder/
 - 阅读 [本体设计原则](ontology/design-principles.md)
 - 探索 [领域本体规范](domains/yijing/overview.md)
 - 尝试 [SPARQL 查询库](sparql/overview.md)
-- 查看 [度量报告](../data/processed/metrics_report.md)
+- 查看 [质量度量说明](metrics/quality-metrics.md)

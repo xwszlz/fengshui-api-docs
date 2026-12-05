@@ -193,8 +193,8 @@ classDiagram
 
 ## SPARQL 查询入口
 
-- [聚落人口姓氏风水林](../sparql/ecology.md#q1-聚落人口姓氏风水林)
-- [宗族谱系](../sparql/ecology.md#q2-宗族谱系)
-- [风水林生态服务](../sparql/ecology.md#q6-风水林生态服务)
-- [非遗项目保护](../sparql/ecology.md#q8-非遗项目保护)
-- [古村落保护综合视图](../sparql/cross_domain.md#q3-古村落保护综合视图)
+- [聚落人口姓氏风水林](../../sparql/ecology.md#q1)
+- [宗族谱系](../../sparql/ecology.md#q2)
+- [风水林生态服务](../../sparql/ecology.md#q6)
+- [非遗项目保护](../../sparql/ecology.md#q8)
+- [古村落保护综合视图](../../sparql/cross_domain.md#q3)

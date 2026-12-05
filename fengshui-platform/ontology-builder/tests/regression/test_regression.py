@@ -9,7 +9,9 @@ import tempfile
 from pathlib import Path
 from rdflib import Graph, URIRef, Literal, RDF, RDFS, OWL, XSD
 import sys
-sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+CONFIG_PATH = str(PROJECT_ROOT / "config" / "namespaces.yaml")
 
 
 class TestOntologyVersioning:
@@ -18,12 +20,12 @@ class TestOntologyVersioning:
     def test_ontology_version_consistency(self):
         """测试本体版本一致性"""
         g = Graph()
-        g.parse("E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/core/upper.ttl", format='turtle')
+        g.parse(PROJECT_ROOT / "src" / "ontology" / "core" / "upper.ttl", format='turtle')
         
         # 检查版本信息
         from rdflib import OWL, RDFS
         ontology_uri = URIRef("http://huyanzhao.org/ontology/hfsco#")
-        version_info = list(Graph().parse("E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/core/upper.ttl", format='turtle').objects(URIRef("http://huyanzhao.org/ontology/hfsco#"), OWL.versionInfo))
+        version_info = list(Graph().parse(PROJECT_ROOT / "src" / "ontology" / "core" / "upper.ttl", format='turtle').objects(URIRef("http://huyanzhao.org/ontology/hfsco#"), OWL.versionInfo))
         assert len(version_info) > 0
         
     def test_namespace_stability(self):
@@ -39,7 +41,7 @@ class TestOntologyVersioning:
         
         # 验证配置文件中的前缀
         import yaml
-        with open("E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml", 'r', encoding='utf-8') as f:
+        with open(CONFIG_PATH, 'r', encoding='utf-8') as f:
             config = yaml.safe_load(f)
             
         for prefix, uri in expected_prefixes.items():
@@ -67,11 +69,11 @@ class TestOntologyVersioning:
         from rdflib import Graph, RDF, OWL
         g = Graph()
         files = [
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/core/upper.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/yijing/yijing_core.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/geography/geography_core.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/ecology/ecology_core.ttl",
-            "E:/胡焱照/fengshui-platform/ontology-builder/src/ontology/actuarial/actuarial_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "core" / "upper.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "yijing" / "yijing_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "geography" / "geography_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "ecology" / "ecology_core.ttl",
+            PROJECT_ROOT / "src" / "ontology" / "actuarial" / "actuarial_core.ttl",
         ]
         
         g = Graph()
@@ -91,17 +93,17 @@ class TestSHACLShapesRegression:
         """测试核心SHACL形状解析"""
         from rdflib import Graph
         g = Graph()
-        g.parse("E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes/core/core_shapes.ttl", format='turtle')
+        g.parse(PROJECT_ROOT / "config" / "shacl_shapes" / "core" / "core_shapes.ttl", format='turtle')
         assert len(g) > 0
         
     def test_domain_shapes_parse(self):
         """测试领域SHACL形状解析"""
         from rdflib import Graph
         domain_dirs = [
-            "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes/yijing",
-            "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes/geography",
-            "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes/ecology",
-            "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes/actuarial",
+            PROJECT_ROOT / "config" / "shacl_shapes" / "yijing",
+            PROJECT_ROOT / "config" / "shacl_shapes" / "geography",
+            PROJECT_ROOT / "config" / "shacl_shapes" / "ecology",
+            PROJECT_ROOT / "config" / "shacl_shapes" / "actuarial",
         ]
         
         for d in domain_dirs:
@@ -119,7 +121,7 @@ class TestPipelineIdempotency:
     def test_transform_idempotency(self):
         """测试转换管线语义稳定性：连续运行两次核心实体应保持一致"""
         import sys
-        sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+        sys.path.insert(0, str(PROJECT_ROOT / "src"))
         
         from pipeline.transform.main import OntologyTransformer
         import tempfile
@@ -145,14 +147,14 @@ hfsco:TestClass a owl:Class ;
     rdfs:label "Test"@zh .
 """, encoding="utf-8")
             
-            config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+            config_path = CONFIG_PATH
             
             # 第一次转换
-            transformer = OntologyTransformer("E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml")
+            transformer = OntologyTransformer(CONFIG_PATH)
             transformer.transform(Path(tmpdir) / "input", output_dir1)
             
             # 第二次转换（以第一次输出为输入）
-            transformer2 = OntologyTransformer("E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml")
+            transformer2 = OntologyTransformer(CONFIG_PATH)
             transformer2.transform(output_dir1, output_dir2)
             
             # 比较两次输出（核心实体应保持，但推理三元组会累积）

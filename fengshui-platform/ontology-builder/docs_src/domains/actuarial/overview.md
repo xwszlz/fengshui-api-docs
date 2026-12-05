@@ -7,6 +7,8 @@
 
 ---
 
+> **指标核验状态**：仓库记录的 Chinese-GrimAge C-index（0.87/0.871）及 Level 1A 10/10 尚无可复现的验证报告、计算脚本或精确来源引用。请将这些数值视为未独立核验的项目记录，不作为已验证结果。
+
 ## 领域模型
 
 ```mermaid
@@ -249,8 +251,8 @@ classDiagram
 
 ## SPARQL 查询入口
 
-- [表观遗传时钟对比](../sparql/actuarial.md#q1-表观遗传时钟对比)
-- [寿命表版本管理](../sparql/actuarial.md#q2-寿命表版本管理)
-- [生存模型 C-index 排名](../sparql/actuarial.md#q9-生存模型-c-index-排名)
-- [Level 1A 10项假设](../sparql/actuarial.md#q12-level-1a-10项假设)
-- [精算模型在风水规划中的应用](../sparql/cross_domain.md#q4-精算模型在风水规划中的应用)
+- [表观遗传时钟对比](../../sparql/actuarial.md#q1)
+- [寿命表版本管理](../../sparql/actuarial.md#q2)
+- [生存模型 C-index 排名](../../sparql/actuarial.md#q9-c-index)
+- [Level 1A 10项假设](../../sparql/actuarial.md#q12-level-1a-10)
+- [精算模型在风水规划中的应用](../../sparql/cross_domain.md#q4)

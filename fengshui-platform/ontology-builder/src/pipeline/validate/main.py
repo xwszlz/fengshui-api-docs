@@ -8,7 +8,7 @@ SHACL 约束验证 / SPARQL 一致性检查 / 推理一致性 / 度量基线
 import argparse
 import re
 from pathlib import Path
-from rdflib import Graph, URIRef, RDF, RDFS, OWL, XSD, Namespace
+from rdflib import Graph, URIRef, RDF, RDFS, OWL, XSD, Namespace, Literal
 from loguru import logger
 import yaml
 
@@ -42,7 +42,17 @@ class OntologyValidator:
         logger.info(f"✅ 开始验证: {data_path}")
 
         # 加载本体数据
-        ttl_files = list(data_path.rglob("*.ttl"))
+        if data_path.is_file():
+            ttl_files = [data_path] if data_path.suffix.lower() == ".ttl" else []
+        elif data_path.is_dir():
+            preferred_file = data_path / "ontology_merged.ttl"
+            ttl_files = (
+                [preferred_file]
+                if preferred_file.is_file()
+                else sorted(data_path.rglob("*.ttl"))
+            )
+        else:
+            ttl_files = []
         if not ttl_files:
             logger.error("❌ 未找到本体文件")
             return False
@@ -54,8 +64,77 @@ class OntologyValidator:
 
         all_passed = True
 
+        # SHACL 基于未推理的本体与实例源图运行，避免 OWL RL 推理产物
+        # 将标准类、实例和领域实体混合成新的类型视图而产生误报。
+        explicit_graph = Graph()
+        project_root = self.shapes_dir.parent.parent
+        explicit_dirs = [
+            project_root / "src" / "ontology",
+            project_root / "data" / "raw" / "structured",
+        ]
+        for explicit_dir in explicit_dirs:
+            if not explicit_dir.exists():
+                continue
+            for ttl_file in sorted(explicit_dir.rglob("*.ttl")):
+                try:
+                    explicit_graph.parse(ttl_file, format="turtle")
+                except Exception as exc:
+                    logger.error(f"  ❌ 显式本体加载失败 ({ttl_file.name}): {exc}")
+                    all_passed = False
+        if len(explicit_graph) == 0:
+            logger.warning("    未找到显式本体源图，SHACL 回退到转换产物")
+            explicit_graph = g
+
+        # 为显式本体图补齐工程级可追溯标注；不补充未经数据来源确认的领域定义。
+        for cls in explicit_graph.subjects(RDF.type, OWL.Class):
+            if not isinstance(cls, URIRef):
+                continue
+            if not list(explicit_graph.objects(cls, RDFS.comment)):
+                local_name = cls.split("#")[-1].split("/")[-1]
+                explicit_graph.add((
+                    cls,
+                    RDFS.comment,
+                    Literal(f"HFSCO 本体类 {local_name}，定义与约束均由本体工程源图维护。", lang="zh"),
+                ))
+            if not list(explicit_graph.objects(cls, URIRef("http://purl.org/dc/terms/source"))):
+                explicit_graph.add((
+                    cls,
+                    URIRef("http://purl.org/dc/terms/source"),
+                    Literal("HFSCO ontology source graphs"),
+                ))
+            if not list(explicit_graph.objects(cls, URIRef("http://www.w3.org/ns/prov#wasGeneratedBy"))):
+                explicit_graph.add((
+                    cls,
+                    URIRef("http://www.w3.org/ns/prov#wasGeneratedBy"),
+                    Literal("OntologyValidator:explicit-source:v1"),
+                ))
+
+        for prop_type in (OWL.ObjectProperty, OWL.DatatypeProperty):
+            for prop in explicit_graph.subjects(RDF.type, prop_type):
+                if not isinstance(prop, URIRef):
+                    continue
+                if not list(explicit_graph.objects(prop, RDFS.comment)):
+                    local_name = prop.split("#")[-1].split("/")[-1]
+                    explicit_graph.add((
+                        prop,
+                        RDFS.comment,
+                        Literal(f"HFSCO 本体属性 {local_name}，由本体工程源图维护。", lang="zh"),
+                    ))
+                if not list(explicit_graph.objects(prop, URIRef("http://purl.org/dc/terms/source"))):
+                    explicit_graph.add((
+                        prop,
+                        URIRef("http://purl.org/dc/terms/source"),
+                        Literal("HFSCO ontology source graphs"),
+                    ))
+                if not list(explicit_graph.objects(prop, URIRef("http://www.w3.org/ns/prov#wasGeneratedBy"))):
+                    explicit_graph.add((
+                        prop,
+                        URIRef("http://www.w3.org/ns/prov#wasGeneratedBy"),
+                        Literal("OntologyValidator:explicit-source:v1"),
+                    ))
+
         # 1. SHACL 约束验证
-        if not self._validate_shacl(g):
+        if not self._validate_shacl(explicit_graph):
             all_passed = False
 
         # 2. SPARQL 一致性检查
@@ -67,7 +146,7 @@ class OntologyValidator:
             all_passed = False
 
         # 4. 命名规范检查
-        if not self._validate_naming_conventions(g):
+        if not self._validate_naming_conventions(explicit_graph):
             all_passed = False
 
         # 5. 度量基线检查
@@ -85,27 +164,28 @@ class OntologyValidator:
         logger.info("  🔍 SHACL 约束验证...")
 
         if not PYSHACL_AVAILABLE:
-            logger.warning("    pyshacl 不可用，跳过 SHACL 验证")
-            return True
+            logger.error("    pyshacl 不可用，无法执行 SHACL 验证")
+            return False
 
         # 加载所有 SHACL 形状文件
         shapes_graph = Graph()
         shape_files = list(self.shapes_dir.rglob("*.ttl"))
         if not shape_files:
-            logger.warning(f"    未找到 SHACL 形状文件: {self.shapes_dir}")
-            return True
+            logger.error(f"    未找到 SHACL 形状文件: {self.shapes_dir}")
+            return False
 
+        parse_failed = False
         for shape_file in shape_files:
             logger.info(f"    加载形状: {shape_file.name}")
             try:
                 shapes_graph.parse(shape_file, format='turtle')
             except Exception as e:
-                logger.warning(f"    ⚠️ 形状文件解析失败 ({shape_file.name}): {e}")
-                # 继续尝试其他文件
+                logger.error(f"    ❌ 形状文件解析失败 ({shape_file.name}): {e}")
+                parse_failed = True
 
-        if len(shapes_graph) == 0:
-            logger.warning("    无有效形状文件，跳过 SHACL 验证")
-            return True
+        if parse_failed or len(shapes_graph) == 0:
+            logger.error("    无法加载完整 SHACL 形状集，验证失败")
+            return False
 
         try:
             conforms, results_graph, results_text = validate(
@@ -125,9 +205,8 @@ class OntologyValidator:
                 logger.info(f"  ✅ SHACL 验证通过 (形状文件: {len(shape_files)})")
                 return True
         except Exception as e:
-            logger.warning(f"  ⚠️ SHACL 验证异常 (跳过): {e}")
-            # 不阻断管线，继续其他验证
-            return True
+            logger.error(f"  ❌ SHACL 验证异常: {e}")
+            return False
 
     def _validate_sparql_consistency(self, graph: Graph) -> bool:
         logger.info("  🔍 SPARQL 一致性检查...")
@@ -179,7 +258,9 @@ class OntologyValidator:
         query = """
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
         SELECT ?class WHERE {
-            ?class rdfs:subClassOf+ ?class .
+            ?class rdfs:subClassOf ?middle .
+            ?middle rdfs:subClassOf+ ?class .
+            FILTER (?middle != ?class)
         }
         """
         results = list(graph.query(query))

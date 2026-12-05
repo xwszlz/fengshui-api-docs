@@ -203,6 +203,6 @@ python sparql/run_query.py --query cross_domain:Q1 \
 
 ## 查询目录元数据
 
-完整元数据见: [sparql/query_catalog.json](../sparql/query_catalog.json)
+完整元数据源文件：`sparql/query_catalog.json`。
 
 包含：查询 ID、名称、描述、参数定义、文件路径、所属领域。

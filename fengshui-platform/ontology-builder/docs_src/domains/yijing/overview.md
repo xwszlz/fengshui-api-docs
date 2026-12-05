@@ -294,7 +294,7 @@ ORDER BY ?naJia
 
 ## 实例数据
 
-查看完整实例: [instances/xue-chang-cases.md](instances/xue-chang-cases.md)
+查看完整实例: [穴场案例](../../instances/xue-chang-cases.md)
 
 | 实例 | 标签 | 吉凶 | 坐山 | 朝向 | 元运 | 位置 |
 |------|------|------|------|------|------|------|

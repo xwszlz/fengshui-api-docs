@@ -206,8 +206,16 @@ WHERE {
     ?feature a hfsco-geo:Landform .
     ?feature rdfs:label ?label .
     ?feature hfsco:hasCoordinate ?coordinate .
-    # 示例: 安徽绩溪地区 (经度 117.5-119.0, 纬度 29.0-30.5)
-    FILTER (REGEX(?coordinate, "^11[789]\\.") && REGEX(?coordinate, ",2[90]\\."))
+    VALUES ?minLon { 117.5 }
+    VALUES ?maxLon { 119.0 }
+    VALUES ?minLat { 29.0 }
+    VALUES ?maxLat { 30.5 }
+    BIND (xsd:decimal(STRBEFORE(STR(?coordinate), ",")) AS ?longitude)
+    BIND (xsd:decimal(STRAFTER(STR(?coordinate), ",")) AS ?latitude)
+    FILTER (
+        ?longitude >= ?minLon && ?longitude <= ?maxLon &&
+        ?latitude >= ?minLat && ?latitude <= ?maxLat
+    )
 }
 LIMIT 50
 

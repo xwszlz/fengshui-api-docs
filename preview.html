@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>接口工作台预览 · 胡焱照人文风水</title>
+  <style>
+    :root{
+      color-scheme:light;
+      --ink:#191613;
+      --ink-soft:#403a35;
+      --muted:#716960;
+      --paper:#f6f3ed;
+      --surface:#fffdf9;
+      --line:#e4ded4;
+      --line-dark:#d5cbbd;
+      --red:#9c2b25;
+      --red-soft:#f6e9e6;
+      --jade:#2f6b5e;
+      --jade-soft:#e9f1ed;
+      --gold:#92702f;
+      --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+      --sans:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+      --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}
+    a{color:inherit;text-decoration:none}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b88d45;outline-offset:3px}
+    .topbar{height:68px;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .topbar-inner{width:min(1440px,100%);padding:0 36px;margin:auto;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:240px}
+    .seal{width:37px;height:37px;display:grid;place-content:center;background:var(--red);color:#fff;font:700 10px/1.15 var(--serif);text-align:center;border-radius:7px;letter-spacing:.04em}
+    .brand-copy{display:grid;line-height:1.35}
+    .brand-copy strong{font:700 16px var(--serif);letter-spacing:.035em}
+    .brand-copy span{color:var(--muted);font:10px var(--mono);letter-spacing:.08em}
+    .top-nav{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:16px}
+    .top-nav a:hover{color:var(--red)}
+    .connection{margin-left:auto;display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:6px;color:var(--ink-soft);font-size:13px;white-space:nowrap}
+    .connection i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    .layout{width:min(1440px,100%);margin:0 auto;padding:30px 36px 56px;display:grid;grid-template-columns:278px minmax(0,1fr);gap:26px}
+    .sidebar{align-self:start;position:sticky;top:20px}
+    .side-heading{font:700 13px var(--mono);letter-spacing:.09em;color:var(--muted);text-transform:uppercase;padding:3px 10px 12px}
+    .search-wrap{position:relative;margin:0 0 17px}
+    .search-wrap svg{position:absolute;left:12px;top:12px;color:#81776d}
+    .search{width:100%;height:40px;padding:0 12px 0 37px;border:1px solid var(--line-dark);border-radius:7px;background:var(--surface);color:var(--ink);font-size:16px}
+    .search::placeholder{color:#777067}
+    .endpoint-list{display:grid;gap:4px}
+    .endpoint{width:100%;border:0;border-radius:7px;background:transparent;text-align:left;padding:10px;cursor:pointer;color:var(--ink)}
+    .endpoint:hover{background:#eee9e0}
+    .endpoint[aria-current="true"]{background:var(--red-soft);box-shadow:inset 2px 0 var(--red)}
+    .endpoint-top{display:flex;align-items:center;gap:9px}
+    .method{min-width:43px;padding:2px 5px;border-radius:4px;text-align:center;font:700 10px var(--mono);letter-spacing:.02em}
+    .method.get{color:#225a4e;background:var(--jade-soft)}
+    .method.post{color:#805f1f;background:#f5efdf}
+    .endpoint-name{font-size:16px;font-weight:650}
+    .endpoint-path{display:block;color:var(--muted);font:10px/1.6 var(--mono);margin:4px 0 0 52px;overflow-wrap:anywhere}
+    .sidebar-note{margin-top:19px;padding:14px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    .sidebar-note strong{display:block;color:var(--ink-soft);font-size:13px;margin-bottom:4px}
+    .content{min-width:0}
+    .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;padding:5px 0 24px;border-bottom:1px solid var(--line-dark)}
+    h1{font:700 clamp(25px,3vw,34px)/1.3 var(--serif);letter-spacing:.01em;margin:0}
+    .intro{color:var(--muted);max-width:680px;margin:9px 0 0;font-size:16px}
+    .draft-badge{flex:none;padding:6px 9px;border:1px solid #dcc99d;border-radius:5px;background:#f7f1e4;color:#735a25;font-size:13px;white-space:nowrap}
+    .notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:19px 0 22px;background:#f1ece3;border:1px solid var(--line);border-radius:7px;color:var(--ink-soft);font-size:16px}
+    .notice b{color:var(--red);white-space:nowrap}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);gap:18px;align-items:start}
+    .detail{min-width:0}
+    .endpoint-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    h2{margin:0;font:700 22px/1.4 var(--serif)}
+    .summary{margin:6px 0 19px;color:var(--muted);font-size:16px}
+    .path-box{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 13px;background:#211e1a;color:#f8f3ea;border-radius:7px}
+    .path-box code{min-width:0;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
+    .path-label{flex:none;color:#c5b99f;font:10px var(--mono);letter-spacing:.08em}
+    .section-label{display:flex;justify-content:space-between;align-items:center;margin:23px 0 9px;font-size:16px;font-weight:700;color:var(--ink-soft)}
+    .section-label small{font-weight:400;color:var(--muted)}
+    .code-panel{overflow:hidden;border:1px solid var(--line-dark);border-radius:7px;background:var(--surface)}
+    .code-toolbar{min-height:39px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);color:var(--muted);font:10px var(--mono);letter-spacing:.04em}
+    .copy-btn{border:0;background:transparent;padding:6px;color:var(--ink-soft);font:13px var(--sans);cursor:pointer}
+    .copy-btn:hover{color:var(--red)}
+    pre{margin:0;padding:15px;overflow:auto;color:#29241f;font:11.5px/1.75 var(--mono);tab-size:2;white-space:pre}
+    .run-row{display:flex;align-items:center;gap:12px;margin-top:15px}
+    .run-btn{border:0;border-radius:6px;background:var(--red);color:#fff;padding:9px 14px;font-weight:650;font-size:13px;cursor:pointer}
+    .run-btn:hover{background:#81231e}
+    .run-btn:active{transform:translateY(1px)}
+    .run-hint{color:var(--muted);font-size:13px}
+    .response{border:1px solid var(--line-dark);border-radius:8px;background:var(--surface);overflow:hidden}
+    .response-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+    .response-head strong{font-size:16px}
+    .response-state{font:10px var(--mono);color:var(--jade);background:var(--jade-soft);padding:4px 7px;border-radius:4px}
+    .response-meta{display:flex;gap:16px;padding:9px 14px;background:#faf8f3;border-bottom:1px solid var(--line);font:10px var(--mono);color:var(--muted)}
+    .response pre{max-height:420px;min-height:235px}
+    .empty{display:none;padding:13px;color:var(--muted);font-size:13px}
+    .resource-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:25px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+    .resource-row a{color:var(--red);text-decoration:underline;text-decoration-color:#d6aaa4;text-underline-offset:3px}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);padding:9px 14px;border-radius:6px;background:#211e1a;color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:980px){
+      .layout{grid-template-columns:238px minmax(0,1fr);gap:20px;padding:24px}
+      .topbar-inner{padding:0 24px}
+      .workspace{grid-template-columns:1fr}
+      .response pre{min-height:180px;max-height:340px}
+    }
+    @media(max-width:680px){
+      .topbar{height:auto;min-height:62px}
+      .topbar-inner{padding:10px 16px;gap:10px;flex-wrap:wrap}
+      .brand{min-width:0;flex:1}
+      .brand-copy span{font-size:10px}
+      .top-nav{order:3;width:100%;gap:18px;padding:5px 0 1px;font-size:13px}
+      .connection{margin:0;padding:6px 8px;font-size:10px}
+      .layout{display:block;padding:21px 16px 38px}
+      .sidebar{position:static;margin-bottom:25px}
+      .side-heading{padding-left:0}
+      .endpoint-list{display:flex;overflow:auto;padding-bottom:5px}
+      .endpoint{flex:0 0 220px;border:1px solid var(--line);background:var(--surface)}
+      .endpoint[aria-current="true"]{border-color:#d9aaa5;box-shadow:inset 2px 0 var(--red)}
+      .sidebar-note{margin-top:9px;padding:10px 0}
+      .page-head{padding-bottom:18px}
+      .draft-badge{font-size:10px}
+      .notice{display:block}
+      .notice b{display:block;margin-bottom:3px}
+      .workspace{gap:22px}
+      .path-box{align-items:flex-start}
+      .path-label{padding-top:2px}
+      pre{font-size:13px;padding:12px}
+      .run-row{align-items:flex-start;flex-direction:column;gap:7px}
+      .resource-row{gap:12px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回平台首页">
+        <span class="seal" aria-hidden="true">易<br>地<br>人</span>
+        <span class="brand-copy"><strong>胡焱照人文风水</strong><span>KNOWLEDGE GRAPH · PREVIEW</span></span>
+      </a>
+      <nav class="top-nav" aria-label="主要导航">
+        <a href="index.html">平台首页</a>
+        <a href="fengshui-platform/ontology-builder/site/index.html">本体文档</a>
+        <a href="fengshui-platform/ontology-builder/site/sparql/console/index.html">SPARQL 查询台</a>
+      </nav>
+      <div class="connection"><i aria-hidden="true"></i>仅静态预览，未连接服务</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="示例端点">
+      <div class="side-heading">接口示例</div>
+      <label class="search-wrap">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="endpoint-search" class="search" type="search" placeholder="筛选示例端点" aria-label="筛选示例端点">
+      </label>
+      <div id="endpoint-list" class="endpoint-list"></div>
+      <div id="empty-state" class="empty">没有匹配的示例端点。</div>
+      <div class="sidebar-note">
+        <strong>接口契约尚未接入</strong>
+        当前仓库没有后端服务或 OpenAPI 文件。此页内容只展示交互样式，不代表已实现的 API。
+      </div>
+    </aside>
+
+    <section class="content" aria-labelledby="page-title">
+      <div class="page-head">
+        <div>
+          <h1 id="page-title">接口工作台</h1>
+          <p class="intro">浏览风水知识图谱的接口交互样式。选择左侧示例查看请求与响应，所有内容均在浏览器本地模拟。</p>
+        </div>
+        <span class="draft-badge">交互原型 · 示例数据</span>
+      </div>
+
+      <div class="notice" role="note">
+        <b>本地模拟</b>
+        <span>“运行示例”只切换到内置静态响应，不会发出网络请求，也不会访问生产域名。</span>
+      </div>
+
+      <div class="workspace">
+        <article class="detail">
+          <div class="endpoint-title">
+            <span id="detail-method" class="method get">GET</span>
+            <h2 id="detail-title">本体类目录</h2>
+          </div>
+          <p id="detail-summary" class="summary"></p>
+          <div class="path-box"><span class="path-label">PATH</span><code id="detail-path"></code></div>
+
+          <div id="request-section">
+            <div class="section-label"><span>请求示例</span><small id="request-type">cURL</small></div>
+            <div class="code-panel">
+              <div class="code-toolbar"><span>终端</span><button class="copy-btn" id="copy-curl" type="button">复制示例</button></div>
+              <pre><code id="curl-code"></code></pre>
+            </div>
+          </div>
+
+          <div class="run-row">
+            <button id="run-example" class="run-btn" type="button">运行本地示例</button>
+            <span class="run-hint">返回内置演示数据，不调用 API</span>
+          </div>
+        </article>
+
+        <section class="response" aria-label="示例响应">
+          <div class="response-head">
+            <strong>响应预览</strong>
+            <span id="response-state" class="response-state" aria-live="polite">静态示例</span>
+          </div>
+          <div class="response-meta"><span id="response-status">200 · MOCK</span><span>application/json</span></div>
+          <pre><code id="response-code"></code></pre>
+        </section>
+      </div>
+
+      <nav class="resource-row" aria-label="相关本地资源">
+        <a href="fengshui-platform/ontology-builder/site/index.html">查看本体技术文档</a>
+        <a href="fengshui-platform/ontology-builder/site/sparql/console/index.html">打开 SPARQL 查询台</a>
+        <a href="index.html">返回平台首页</a>
+      </nav>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      var examples = [
+        {
+          id:"classes", method:"GET", title:"本体类目录", path:"/demo/ontology/classes",
+          summary:"展示本体中的核心概念类。路径与字段仅为界面示意，尚无服务端契约。",
+          curl:"curl -X GET 'http://localhost:8080/demo/ontology/classes' -H 'Accept: application/json'",
+          response:{demo:true,items:[{id:"FengShuiProcess",label:"风水过程"},{id:"FengShuiQuality",label:"风水质量"}],note:"静态界面示例，不代表线上 API 响应"}
+        },
+        {
+          id:"entities", method:"GET", title:"实例检索", path:"/demo/ontology/entities",
+          summary:"展示实例检索结果的呈现方式。筛选条件、分页结构均为原型数据。",
+          curl:"curl -X GET 'http://localhost:8080/demo/ontology/entities?limit=2' -H 'Accept: application/json'",
+          response:{demo:true,query:{limit:2},items:[{id:"sample-place-01",label:"示例穴场",type:"Place"},{id:"sample-gua-01",label:"示例卦象",type:"YijingConcept"}],note:"名称与结果为演示占位，不代表已核验的业务数据"}
+        },
+        {
+          id:"query", method:"POST", title:"图谱查询预览", path:"/demo/sparql/query",
+          summary:"展示查询请求与 JSON 响应的版式；查询不会发送至 Fuseki 或其他端点。",
+          curl:"curl -X POST 'http://localhost:8080/demo/sparql/query' -H 'Content-Type: application/json' --data '{\"query\":\"SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 5\"}'",
+          response:{demo:true,results:{bindings:[]},note:"本地模拟响应；没有执行 SPARQL 查询"}
+        }
+      ];
+      var list=document.getElementById("endpoint-list");
+      var search=document.getElementById("endpoint-search");
+      var empty=document.getElementById("empty-state");
+      var current=examples[0];
+      var toastTimer;
+
+      function showToast(message){
+        var toast=document.getElementById("toast");
+        toast.textContent=message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer=window.setTimeout(function(){toast.classList.remove("show");},2100);
+      }
+      function renderList(filter){
+        var query=(filter||"").trim().toLowerCase();
+        list.textContent="";
+        var matches=examples.filter(function(item){
+          return (item.method+" "+item.title+" "+item.path).toLowerCase().indexOf(query)!==-1;
+        });
+        matches.forEach(function(item){
+          var button=document.createElement("button");
+          button.type="button";
+          button.className="endpoint";
+          button.setAttribute("aria-current",item.id===current.id?"true":"false");
+          var top=document.createElement("span");
+          top.className="endpoint-top";
+          var method=document.createElement("span");
+          method.className="method "+item.method.toLowerCase();
+          method.textContent=item.method;
+          var title=document.createElement("span");
+          title.className="endpoint-name";
+          title.textContent=item.title;
+          var path=document.createElement("span");
+          path.className="endpoint-path";
+          path.textContent=item.path;
+          top.appendChild(method);
+          top.appendChild(title);
+          button.appendChild(top);
+          button.appendChild(path);
+          button.addEventListener("click",function(){current=item;renderList(search.value);renderDetail(false);});
+          list.appendChild(button);
+        });
+        empty.style.display=matches.length?"none":"block";
+      }
+      function renderDetail(ran){
+        var method=document.getElementById("detail-method");
+        method.className="method "+current.method.toLowerCase();
+        method.textContent=current.method;
+        document.getElementById("detail-title").textContent=current.title;
+        document.getElementById("detail-summary").textContent=current.summary;
+        document.getElementById("detail-path").textContent=current.path;
+        document.getElementById("curl-code").textContent=current.curl;
+        document.getElementById("response-code").textContent=JSON.stringify(current.response,null,2);
+        document.getElementById("response-state").textContent=ran?"模拟完成":"静态示例";
+        document.getElementById("response-status").textContent="200 · MOCK";
+        document.getElementById("run-example").textContent=ran?"再次运行示例":"运行本地示例";
+      }
+      search.addEventListener("input",function(){renderList(search.value);});
+      document.getElementById("run-example").addEventListener("click",function(){
+        renderDetail(true);
+        showToast("已显示内置静态示例响应");
+      });
+      document.getElementById("copy-curl").addEventListener("click",function(){
+        if(!navigator.clipboard||!navigator.clipboard.writeText){
+          showToast("当前浏览器不支持剪贴板，请手动复制");
+          return;
+        }
+        navigator.clipboard.writeText(current.curl).then(function(){
+          showToast("示例命令已复制");
+        }).catch(function(){
+          showToast("复制失败，请手动选择命令");
+        });
+      });
+      renderList("");
+      renderDetail(false);
+    }());
+  </script>
+</body>
+</html>

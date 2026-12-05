@@ -157,8 +157,8 @@ for row in g.query(q):
 - **SPARQL 端点**: `http://localhost:3030/hfsco/query`
 - **GitHub 仓库**: <https://github.com/xwszlz/fengshui-platform>
 - **问题反馈**: <https://github.com/xwszlz/fengshui-platform/issues>
-- **度量报告**: [data/processed/metrics_report.md](data/processed/metrics_report.md)
-- **测试报告**: [data/processed/test_report.md](data/processed/test_report.md)
+- **度量指标**: [质量度量说明](metrics/quality-metrics.md)
+- **自动化测试**: [贡献与测试指南](development/contributing.md)
 
 ---
 

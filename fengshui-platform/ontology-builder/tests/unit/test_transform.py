@@ -9,7 +9,9 @@ import tempfile
 from pathlib import Path
 from rdflib import Graph, URIRef, Literal, RDF, RDFS, OWL, XSD
 import sys
-sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+CONFIG_PATH = str(PROJECT_ROOT / "config" / "namespaces.yaml")
 
 from pipeline.transform.main import OntologyTransformer
 
@@ -18,7 +20,7 @@ class TestOntologyTransformer:
     """本体转换器测试"""
     
     def setup_method(self):
-        self.config_path = "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml"
+        self.config_path = CONFIG_PATH
         self.temp_dir = Path(tempfile.mkdtemp())
         self.input_dir = self.temp_dir / "input"
         self.input_dir.mkdir(parents=True)

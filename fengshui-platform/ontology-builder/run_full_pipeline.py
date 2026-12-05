@@ -4,10 +4,13 @@
 直接加载 HFSCO 核心本体文件并运行完整管线
 """
 
-import sys
-sys.path.insert(0, "E:/胡焱照/fengshui-platform/ontology-builder/src")
-
 from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
 from rdflib import Graph
 from loguru import logger
 from pipeline.transform.main import OntologyTransformer
@@ -18,7 +21,7 @@ logger.add(lambda msg: print(msg, end=""), level="INFO", format="<green>{time:HH
 
 def load_ontology_files():
     """加载 5 个核心本体文件"""
-    ontology_dir = Path("E:/胡焱照/fengshui-platform/ontology-builder/data/raw/ontology")
+    ontology_dir = PROJECT_ROOT / "data" / "raw" / "ontology"
     files = [
         "upper.ttl",
         "yijing_core.ttl", 
@@ -52,22 +55,24 @@ def main():
     logger.info("📥 加载核心本体文件...")
     merged = load_ontology_files()
     
-    # 2. 保存合并本体到 processed
-    processed_dir = Path("E:/胡焱照/fengshui-platform/ontology-builder/data/processed")
-    save_merged(merged, processed_dir / "ontology_merged.ttl")
+    # 2. 转换独立的源快照，避免读取 processed 中的旧推理结果
+    processed_dir = PROJECT_ROOT / "data" / "processed"
     
     # 3. 运行转换管线 (清洗/对齐/推理)
     logger.info("🔄 运行转换管线...")
-    transformer = OntologyTransformer("E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml")
-    transformer.transform(processed_dir, processed_dir)
+    transformer = OntologyTransformer(str(PROJECT_ROOT / "config" / "namespaces.yaml"))
+    with TemporaryDirectory(prefix="hfsco-pipeline-input-") as temp_dir:
+        source_dir = Path(temp_dir)
+        save_merged(merged, source_dir / "ontology_merged.ttl")
+        transformer.transform(source_dir, processed_dir)
     
     # 4. 运行验证管线
     logger.info("✅ 运行验证管线...")
     validator = OntologyValidator(
-        "E:/胡焱照/fengshui-platform/ontology-builder/config/namespaces.yaml",
-        "E:/胡焱照/fengshui-platform/ontology-builder/config/shacl_shapes"
+        str(PROJECT_ROOT / "config" / "namespaces.yaml"),
+        str(PROJECT_ROOT / "config" / "shacl_shapes")
     )
-    success = validator.validate(processed_dir)
+    success = validator.validate(processed_dir / "ontology_merged.ttl")
     
     if success:
         logger.info("🎉 完整管线执行成功!")

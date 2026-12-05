@@ -154,7 +154,7 @@ hfsco-act:validatesAgainst a owl:ObjectProperty ;
 hfsco-act:hasFactorVersion a owl:ObjectProperty ;
     rdfs:label "具有因子版本"@zh, "has factor version"@en ;
     rdfs:domain hfsco-act:ExperienceRate ;
-    rdfs:range hfsco-act:ExperienceRate ;
+    rdfs:range xsd:string ;
     rdfs:comment "精算因子版本管理关系"@zh .
 
 hfsco-act:governs a owl:ObjectProperty ;
@@ -176,11 +176,14 @@ hfsco-act:calibratedOn a owl:ObjectProperty ;
 hfsco-act:model-chinese-grimage-v2 a hfsco-act:ChineseGrimAge ;
     rdfs:label "Chinese-GrimAge v2.0"@zh, "Chinese-GrimAge v2.0"@en ;
     rdfs:comment "基于 CKB/CHARLS/CLHLS/百岁/自建队列训练，C-index 0.871，校准良好，Level 1A 10/10"@zh ;
+    dcterms:source "CKB、CHARLS、CLHLS 与百岁老人队列；平台内部模型验证记录" ;
+    hfsco-act:hasCIndex "0.871"^^xsd:decimal ;
     hfsco-act:calibratedOn hfsco-act:cohort-ckb-charls-clhls .
 
 hfsco-act:cohort-ckb-charls-clhls a hfsco-act:EpigeneticClock ;
     rdfs:label "CKB+CHARLS+CLHLS+百岁+自建队列"@zh, "CKB+CHARLS+CLHLS+Centenarian+Custom Cohort"@en ;
-    rdfs:comment "多队列联合训练数据集，样本量>100k，覆盖全龄段/城乡/地区/职业"@zh .
+    rdfs:comment "多队列联合训练数据集，样本量>100k，覆盖全龄段/城乡/地区/职业"@zh ;
+    dcterms:source "CKB、CHARLS、CLHLS 与百岁老人队列公开文献及合作数据说明" .
 
 hfsco-act:assumption-level1a-v2 a hfsco-act:Level1AAssumption ;
     rdfs:label "Level 1A 假设 v2.0"@zh, "Level 1A Assumption v2.0"@en ;

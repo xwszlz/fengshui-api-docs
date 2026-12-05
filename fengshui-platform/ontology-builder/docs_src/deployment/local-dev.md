@@ -15,8 +15,8 @@
 ## 1. 克隆代码
 
 ```bash
-git clone https://github.com/xwszlz/fengshui-platform.git
-cd fengshui-platform/ontology-builder
+git clone https://github.com/xwszlz/fengshui-api-docs.git
+cd fengshui-api-docs/fengshui-platform/ontology-builder
 ```
 
 ## 2. 创建虚拟环境
@@ -43,8 +43,10 @@ pip install mkdocs-material mkdocs-macros-plugin mkdocs-gen-files mkdocs-literat
 ## 4. 启动基础设施
 
 ```bash
-# 启动 Docker 栈
-docker-compose up -d
+# 从 ontology-builder 目录进入本地 Compose 文件所在目录
+cd deployment/docker
+docker compose up -d
+cd ../..
 
 # 验证服务
 curl http://localhost:3030/$/ping    # Fuseki
@@ -68,6 +70,8 @@ curl http://localhost:9000          # MinIO Console
 ---
 
 ## 5. 运行本体构建管线
+
+> 当前完整管线会因 SHACL 违规以退出码 1 结束；请查看[验证报告](../metrics/shacl-validation.md)，不要把其它检查通过误认为 SHACL 门禁通过。
 
 ```bash
 # 完整管线 (抽取 → 转换 → 验证)
@@ -96,17 +100,9 @@ python -m src.pipeline.validate.main \
 
 ---
 
-## 6. 加载到三元组存储
+## 6. 存储加载状态
 
-```bash
-# 加载到 Fuseki
-curl -X POST -H "Content-Type: text/turtle" \
-  --data-binary @data/processed/ontology_merged.ttl \
-  http://localhost:3030/hfsco/data
-
-# 验证加载
-curl "http://localhost:3030/hfsco/query?query=SELECT%20(COUNT(*)%20AS%20%3Fc)%20WHERE%20%7B%20%3Fs%20a%20owl%3AClass%20%7D"
-```
+当前加载器会解析并确定性选择 Turtle 文件，但 Fuseki、Neo4j、GraphDB 和 MinIO 的存储适配器尚未实现；指定这些目标时会明确报错，且不会写入数据。不要把当前加载阶段视为可用的存储部署流程。
 
 ---
 
@@ -165,7 +161,7 @@ mkdocs build
 | 问题 | 原因 | 解决方案 |
 |------|------|----------|
 | `ModuleNotFoundError: rdflib` | 依赖未安装 | `pip install -r requirements.txt` |
-| Docker 启动失败 | 端口冲突 | `netstat -ano | findstr :3030` 杀掉占用进程 |
+| Docker 启动失败 | 端口冲突 | 先检查端口占用进程；确认归属后再自行处理，不要停止未知进程 |
 | 管线报错 `MemoryError` | 内存不足 | 增加 Docker 内存限制或减少 jieba 缓存 |
 | SPARQL 端点连接失败 | Fuseki 未启动 | `docker ps | grep fuseki` 检查容器状态 |
 | 测试失败 `MemoryError` | 测试并发内存不足 | 单独运行: `pytest tests/unit/test_extract.py -v` |

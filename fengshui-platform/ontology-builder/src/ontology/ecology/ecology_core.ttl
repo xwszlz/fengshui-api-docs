@@ -194,12 +194,15 @@ hfsco-eco:industry-tourism-culture a hfsco-eco:IndustryPattern ;
 
 hfsco-eco:security-longchuan a hfsco-eco:PsychologicalSecurity ;
     rdfs:label "龙川心理安全感"@zh, "Longchuan Psychological Security"@en ;
-    rdfs:comment "村民对居住环境高度认同，归属感强，场所依恋深，生活满意度高，焦虑水平低"@zh .
+    rdfs:comment "村民对居住环境高度认同，归属感强，场所依恋深，生活满意度高，焦虑水平低"@zh ;
+    rdfs:subClassOf hfsco:FengShuiQuality .
 
 hfsco-eco:cohesion-longchuan a hfsco-eco:SocialCohesion ;
     rdfs:label "龙川社群凝聚力"@zh, "Longchuan Social Cohesion"@en ;
-    rdfs:comment "村民互信互助，族规约束，公共事务参与度高，冲突解决机制有效，集体行动能力强"@zh .
+    rdfs:comment "村民互信互助，族规约束，公共事务参与度高，冲突解决机制有效，集体行动能力强"@zh ;
+    rdfs:subClassOf hfsco:FengShuiQuality .
 
 hfsco-eco:identity-longchuan a hfsco-eco:PlaceIdentity ;
     rdfs:label "龙川场所认同"@zh, "Longchuan Place Identity"@en ;
-    rdfs:comment "村民以'龙川人'为荣，文化认同深厚，族群边界清晰，精神家园稳固"@zh .
+    rdfs:comment "村民以'龙川人'为荣，文化认同深厚，族群边界清晰，精神家园稳固"@zh ;
+    rdfs:subClassOf hfsco:FengShuiQuality .
