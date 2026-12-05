@@ -135,6 +135,9 @@ nav:
       - 核心查询: sparql/core.md
       - 易学查询: sparql/yijing.md
       - 地理查询: sparql/geography.md
+      - 人文生态查询: sparql/ecology.md
+      - 精算生存查询: sparql/actuarial.md
+      - 跨领域查询: sparql/cross_domain.md
   - 度量与验证:
       - 质量度量: metrics/quality-metrics.md
       - SHACL 验证: metrics/shacl-validation.md

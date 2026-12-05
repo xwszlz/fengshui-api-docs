@@ -13,13 +13,16 @@
 ## 当前状态
 
 - 工作区分支：xwszlz-continue-hu-yanzhao（切换至 work/overnight-20261205 未生效）
-- 当前基线：33 项 pytest 已通过
+- 当前基线：仓库根目录 pytest 自动发现 35 项，全部通过（2 条第三方/依赖警告）
 - 已完成：
   - 管线硬编码路径移除
-  - 33 项 pytest 全部通过
+  - 35 项 pytest 全部通过
   - SHACL 图改为显式源图+结构化实例
   - 修复循环子类误判
   - 修复易学、精算、生态实例与部分形状约束
+  - 隔离完整管线源输入与 processed 输出，验证器固定选取本轮合并产物
+  - 修正文档站相对链接与标题锚点，补充生态/精算/跨领域 SPARQL 文档及导航；MkDocs 严格构建通过
+  - 增加本地静态 API 工作台预览，提供示例端点、响应面板、筛选与本地模拟
 - 当前阻塞：
   - 完整管线 SHACL 仍有 250 条违规，根因与 class/instance SHACL target 和层级路径语义有关，详情见 BLOCKED.md
   - 管线源/输出隔离及精确产物选择已修复；其余 SHACL 问题不通过放宽/跳过门禁处理
@@ -59,6 +62,15 @@
 - [x] 本体管线针对性回归（16 passed）
 - [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
 - [x] MkDocs build（非严格模式成功）
+- [x] MkDocs strict build（通过；仅保留 LICENSE 相对路径信息提示）
 - [x] 静态站本地预览（HTTP 200）
 - [x] API 预览页 HTTP 200、脚本语法和示例交互检查
-- [ ] 严格链接检查（存在相对链接警告）
+- [x] 根目录 pytest 自动发现（35 passed；2 条警告）
+- [ ] Ruff lint（阻塞：项目配置含无效 selector `FUR`；隔离检查发现存量告警，详见 BLOCKED.md）
+
+## 最近续接
+
+- 已提交：`79aaf61` API 静态工作台预览；`91e6d33` 管线源/输出隔离与验证器产物选择。
+- 文档严格构建修复已完成并通过构建，待提交。
+- 当前分支仍为 `xwszlz-continue-hu-yanzhao`，不是用户期望的 `work/overnight-20261205`；分支切换未成功，未触碰 main。
+- `.impeccable/hook.cache.json` 为本地未跟踪缓存，保留且不纳入提交。

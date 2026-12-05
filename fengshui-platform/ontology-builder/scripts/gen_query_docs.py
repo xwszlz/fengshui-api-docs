@@ -8,10 +8,19 @@
 import json
 import re
 from pathlib import Path
+
 from loguru import logger
 
 logger.remove()
-logger.add(lambda msg: print(msg, end=""), level="INFO", format="<green>{time:HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>")
+logger.add(
+    lambda msg: print(msg, end=""),
+    level="INFO",
+    format=(
+        "<green>{time:HH:mm:ss}</green> | <level>{level: <8}</level> | "
+        "<cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - "
+        "<level>{message}</level>"
+    ),
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -82,8 +91,8 @@ def generate_domain_query_page(domain_key, domain_info, queries):
     
     content = f"""# {domain_name} 查询模板
 
-> 文件: `{domain_info['file']}`  
-> 说明: {domain_info['description']}  
+> 文件: `{domain_info['file']}`<br>
+> 说明: {domain_info['description']}<br>
 > 查询数: {len(query_list)}
 
 ---
@@ -110,7 +119,8 @@ def generate_domain_query_page(domain_key, domain_info, queries):
 
 **运行命令**:
 ```bash
-python sparql/run_query.py --query {domain_key}:{qid} --format csv --output {domain_key}_{qid.lower()}.csv
+python sparql/run_query.py --query {domain_key}:{qid} \
+  --format csv --output {domain_key}_{qid.lower()}.csv
 ```
 
 ---
@@ -131,12 +141,14 @@ done
 
 ## 参考
 
-- [查询库概览](../sparql/overview.md)
-- [运行指南](../sparql/runner-guide.md)
-- [查询目录 JSON](../sparql/query_catalog.json)
+- [查询库概览](overview.md)
+- [交互查询台](console.md)
+
+查询元数据源文件：`sparql/query_catalog.json`。
 """
     
-    output_file.write_text(content, encoding='utf-8')
+    content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
+    output_file.write_text(content, encoding="utf-8")
     return output_file
 
 
@@ -156,6 +168,10 @@ def main():
     logger.info("生成领域查询页面...")
     for domain_key, domain_info in catalog.get("domains", {}).items():
         try:
+            output_file = PROJECT_ROOT / "docs_src" / "sparql" / f"{domain_key}.md"
+            if output_file.exists():
+                logger.info(f"  保留现有文档: {output_file}")
+                continue
             output_file = generate_domain_query_page(domain_key, domain_info, all_queries)
             logger.info(f"  生成: {output_file}")
         except Exception as e:

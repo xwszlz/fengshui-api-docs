@@ -249,8 +249,8 @@ classDiagram
 
 ## SPARQL 查询入口
 
-- [表观遗传时钟对比](../sparql/actuarial.md#q1-表观遗传时钟对比)
-- [寿命表版本管理](../sparql/actuarial.md#q2-寿命表版本管理)
-- [生存模型 C-index 排名](../sparql/actuarial.md#q9-生存模型-c-index-排名)
-- [Level 1A 10项假设](../sparql/actuarial.md#q12-level-1a-10项假设)
-- [精算模型在风水规划中的应用](../sparql/cross_domain.md#q4-精算模型在风水规划中的应用)
+- [表观遗传时钟对比](../../sparql/actuarial.md#q1)
+- [寿命表版本管理](../../sparql/actuarial.md#q2)
+- [生存模型 C-index 排名](../../sparql/actuarial.md#q9-c-index)
+- [Level 1A 10项假设](../../sparql/actuarial.md#q12-level-1a-10)
+- [精算模型在风水规划中的应用](../../sparql/cross_domain.md#q4)

@@ -167,8 +167,8 @@ classDiagram
 
 ## SPARQL 查询入口
 
-- [地形单元层级](../sparql/geography.md#q1-地形单元层级)
-- [山体详细信息](../sparql/geography.md#q2-山体详细信息)
-- [河流系统](../sparql/geography.md#q3-河流系统)
-- [水文网络拓扑](../sparql/geography.md#q4-水文网络拓扑)
-- [空间范围查询](../sparql/geography.md#q11-空间范围查询)
+- [地形单元层级](../../sparql/geography.md#q1)
+- [山体详细信息](../../sparql/geography.md#q2)
+- [河流系统](../../sparql/geography.md#q3)
+- [水文网络拓扑](../../sparql/geography.md#q4-property-path)
+- [空间范围查询](../../sparql/geography.md#q11)

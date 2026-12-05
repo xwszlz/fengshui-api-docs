@@ -11,7 +11,7 @@
   - 补齐实例坐标、海拔、吉凶等级、来源与版本
   - 修正对象属性注释和部分形状重复约束
   - 修正 Turtle 前缀与分号语法
--  - 将完整管线的源图快照写入独立临时输入目录，避免递归读入 `data/processed` 的旧推理结果
+- 将完整管线的源图快照写入独立临时输入目录，避免递归读入 `data/processed` 的旧推理结果
   - 验证器固定优先读取 `ontology_merged.ttl`，并支持直接传入该文件
 - 最新完整运行（2026-12-05）：
   - 转换阶段仅加载 1 个源文件 `ontology_merged.ttl`，最终产物 4,517 triples；输入/输出隔离问题已排除。
@@ -74,10 +74,27 @@
   - 不部署生产 API
   - 不确认密钥或账号
 
-## 文档站严格构建
+## 文档站严格构建（已解除）
 
-- 状态：普通构建已成功，`mkdocs build --strict` 仍因相对链接警告退出。
-- 剩余警告：
-  - 若干领域文档链接指向未生成的 `sparql/*.md`
-  - 指向 `data/processed/metrics_report.md` 与 `test_report.md` 的文档路径未纳入 docs_dir
-  - 少量目录相对链接需统一校正
+- 原因：领域本体链接相对路径错误，部分领域 SPARQL 页面未生成/未加入导航，质量报告链接指向 docs_dir 外部。
+- 已修复：校正文档相对路径与实际标题锚点；为生成器增加“保留现有手工页面”逻辑并生成缺失的生态/精算/跨领域查询页；加入 MkDocs 导航；站内链接改指向 docs_dir 中的说明页。
+- 结果：`python -m mkdocs build --strict --site-dir <临时目录>` 成功。`LICENSE` 两条相对链接仅为 MkDocs INFO 提示，不再产生 strict warning。
+
+## Ruff lint（待处理）
+
+- 状态：项目声明的 Ruff 版本 `0.1.14` 已安装；标准 lint 不能启动，隔离检查暴露出存量问题。
+- 完整配置错误：
+  ```text
+  ruff failed
+    Cause: Failed to parse ...\fengshui-platform\ontology-builder\pyproject.toml
+    Cause: TOML parse error at line 89, column 1
+  89 | [tool.ruff]
+     | ^^^^^^^^^^^^
+  Unknown rule selector: `FUR`
+  ```
+- 已尝试：
+  - `python -m ruff check .`：被上述无效 selector 阻断。
+  - `python -m ruff check --isolated --select E,F,I .`：绕过项目配置后报告 262 项存量 lint findings。
+  - 对本轮管线与测试涉及的 Python 文件按 `E,F,I` 隔离检查：报告 49 项（导入顺序、重复/未使用导入、未使用变量、长行等）；未批量改写旧代码以免扩大任务范围。
+  - 对修改过的 `scripts/gen_query_docs.py` 单独按 `E,F,I`、100 列检查，通过。
+- 结论：修复 Ruff 配置 selector 并清理全仓库存量 lint 属独立清理工作；当前仅确认本轮文档生成器通过，不能将全仓库 lint 标记为通过。
