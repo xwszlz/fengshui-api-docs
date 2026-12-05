@@ -8,12 +8,12 @@
   :root{
     --ink:#14110f;
     --ink-2:#3a332e;
-    --muted:#7c736b;
+    --muted:#6c6259;
     --paper:#f6f3ed;
     --paper-2:#fffdf9;
     --line:rgba(20,17,15,.10);
     --line-strong:rgba(20,17,15,.18);
-    --gold:#a8823c;
+    --gold:#77591f;
     --gold-soft:rgba(168,130,60,.12);
     --cinnabar:#9c2b25;
     --jade:#2f6b5e;
@@ -34,6 +34,9 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:3px solid #6f4f14;outline-offset:3px}
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;padding:10px 14px;background:var(--ink);color:#fff;border-radius:4px}
+  .skip-link:focus{left:16px;top:16px}
   ::selection{background:rgba(156,43,37,.16)}
 
   /* ---------- 顶栏 ---------- */
@@ -289,11 +292,13 @@
     .hero-grid,.axis-wrap{grid-template-columns:1fr;gap:36px}
     .grid-3{grid-template-columns:1fr 1fr}
     .timeline{grid-template-columns:repeat(3,1fr);row-gap:26px}
-    .nav{display:none}
+    .topbar-inner{height:auto;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+    .nav{display:flex;order:3;flex:0 0 100%;max-width:100%;margin-left:0;flex-wrap:wrap}
+    .nav a{flex:0 0 auto}
   }
   @media (max-width:720px){
     .wrap{padding:0 20px}
-    .topbar-inner{padding:0 20px;gap:14px}
+    .topbar-inner{padding:8px 20px;gap:14px}
     section{padding:60px 0}
     .grid-3,.grid-2,.kpis{grid-template-columns:1fr 1fr}
     .timeline{grid-template-columns:1fr 1fr}
@@ -308,10 +313,15 @@
     .pm-row{padding:13px 14px}
     .resource-grid{grid-template-columns:1fr}
   }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">跳到主要内容</a>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
@@ -321,7 +331,7 @@
         <span>Actuarial Feng Shui Lab</span>
       </div>
     </div>
-    <nav class="nav">
+    <nav class="nav" aria-label="页面导航">
       <a href="#position" class="on">平台定位</a>
       <a href="#theory">理论内核</a>
       <a href="#assets">核心资产</a>
@@ -336,6 +346,7 @@
   </div>
 </header>
 
+<main id="main-content">
 <!-- ============ HERO ============ -->
 <div class="hero">
   <div class="wrap hero-grid">
@@ -591,10 +602,10 @@
       </p>
     </div>
 
-    <div class="tabs reveal">
-      <button class="tab on" data-pane="p1">通用专业库 · SP</button>
-      <button class="tab" data-pane="p2">精算级库 · ACT</button>
-      <button class="tab" data-pane="p3">跨文化研究框架</button>
+    <div class="tabs reveal" role="group" aria-label="提示词库类别">
+      <button class="tab on" type="button" data-pane="p1" aria-controls="p1" aria-pressed="true">通用专业库 · SP</button>
+      <button class="tab" type="button" data-pane="p2" aria-controls="p2" aria-pressed="false">精算级库 · ACT</button>
+      <button class="tab" type="button" data-pane="p3" aria-controls="p3" aria-pressed="false">跨文化研究框架</button>
     </div>
 
     <div class="tabpanes reveal">
@@ -868,6 +879,8 @@
   </div>
 </section>
 
+</main>
+
 <footer id="contact">
   <div class="wrap">
     <div class="foot-grid">
@@ -916,8 +929,12 @@
   var tabs = document.querySelectorAll('.tab');
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
-      tabs.forEach(function(x){ x.classList.remove('on'); });
+      tabs.forEach(function(x){
+        x.classList.remove('on');
+        x.setAttribute('aria-pressed', 'false');
+      });
       t.classList.add('on');
+      t.setAttribute('aria-pressed', 'true');
       document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
       var el = document.getElementById(t.dataset.pane);
       if (el) el.classList.add('on');
