@@ -26,6 +26,7 @@
   - 加载阶段改为确定性选择合并 TTL；缺失/歧义输入及未实现存储目标均明确报错，不再假报成功
   - 修复 SPARQL 查询章节提取与前缀加载、目录参数替换、Q11 经纬度范围过滤、CSV/TSV 返回和导出；健康检查只处理 requests 异常
   - SPARQL 查询入口新增离线回归测试；ontology-builder 全量 pytest 52 项通过（1 条依赖警告）；未访问 SPARQL 端点
+  - 校正 SHACL 报告中的实际违规数量与根因说明；修复本地开发指南的仓库/Compose 路径，并注明管线门禁和未实现存储适配器
 - 当前阻塞：
   - 完整管线 SHACL 仍有 250 条违规，根因与 class/instance SHACL target 和层级路径语义有关，详情见 BLOCKED.md
   - 管线源/输出隔离及精确产物选择已修复；其余 SHACL 问题不通过放宽/跳过门禁处理
@@ -79,6 +80,7 @@
 - 已提交：`3b37dab` 加载阶段不再假报成功，并新增离线回归测试。
 - 首页导航与可访问性问题已修复；Impeccable 检测器剩余两项为文案破折号频次及预览页字号比例提示，已核验为不改事实文案/现有层级的 advisory。
 - SPARQL 查询运行器已修复查询块解析与前缀保留，地理 Q11 使用可替换经纬度边界，CLI/导出支持 CSV 和 TSV；65 个目录查询均可加载并通过语法解析，新增 9 项离线测试；全量 pytest 52 passed。未向默认 Fuseki 或其他端点发起请求。
+- 文档修正：SHACL 页面现报告最新实测 250 条违规及 class/instance 目标混用根因；本地开发指南与当前仓库路径、Compose 位置、已知验证状态及未实现 loader 行为一致；MkDocs strict build 通过。
 - 加载阶段只修复了输入与错误报告行为；未连接或写入任何存储服务。
 - 当前分支仍为 `xwszlz-continue-hu-yanzhao`，不是用户期望的 `work/overnight-20261205`；分支切换未成功，未触碰 main。
 - `.impeccable/hook.cache.json` 为本地未跟踪缓存，保留且不纳入提交。
