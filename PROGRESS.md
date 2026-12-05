@@ -21,10 +21,8 @@
   - 修复循环子类误判
   - 修复易学、精算、生态实例与部分形状约束
 - 当前阻塞：
-  - 完整管线仍有少量实例继承/形状重复违规：
-    纳甲实例 yi-chou 等需对齐 FengShuiProcess
-    gen-gua-qi、gua-qi-gen 等卦气实例需对齐 FengShuiQuality
-  - 已连续多轮修复，按任务规则转入下一项并记录 BLOCKED.md
+  - 完整管线 SHACL 仍有 250 条违规，根因与 class/instance SHACL target 和层级路径语义有关，详情见 BLOCKED.md
+  - 管线源/输出隔离及精确产物选择已修复；其余 SHACL 问题不通过放宽/跳过门禁处理
 
 ## 任务清单
 
@@ -40,7 +38,8 @@
 - [ ] 核对精算模型指标来源
 
 ### 后端/API
-- [ ] 修复完整管线退出码
+- [x] 隔离完整管线源输入与 processed 输出，验证器固定选取本轮合并产物
+- [ ] 修复 SHACL 违规并使完整管线退出码为 0（等待 SHACL 目标语义确认）
 - [ ] 修复实体加载占位逻辑
 - [ ] 校验 SPARQL 查询入口
 
@@ -57,6 +56,7 @@
 
 ### 构建测试
 - [x] pytest 全量（33 passed）
+- [x] 本体管线针对性回归（16 passed）
 - [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
 - [x] MkDocs build（非严格模式成功）
 - [x] 静态站本地预览（HTTP 200）

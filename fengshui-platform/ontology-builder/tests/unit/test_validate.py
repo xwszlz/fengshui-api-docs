@@ -32,6 +32,35 @@ class TestOntologyValidator:
         validator = OntologyValidator(self.config_path, self.shapes_dir)
         assert validator.config is not None
         assert validator.shapes_dir.exists()
+
+    def test_validate_prefers_merged_output_over_stale_ttl(self, monkeypatch):
+        """目录中有旧 Turtle 时，验证固定读取本轮合并产物。"""
+        stale_file = self.data_dir / "000-stale.ttl"
+        stale_file.write_text(
+            "@prefix : <http://example.org/> . :stale :status true .",
+            encoding="utf-8",
+        )
+        merged_file = self.data_dir / "ontology_merged.ttl"
+        merged_file.write_text(
+            "@prefix : <http://example.org/> . :current :status true .",
+            encoding="utf-8",
+        )
+
+        validator = OntologyValidator(self.config_path, self.shapes_dir)
+        observed_graphs = []
+        monkeypatch.setattr(validator, "_validate_shacl", lambda _graph: True)
+        monkeypatch.setattr(validator, "_validate_sparql_consistency", lambda graph: observed_graphs.append(graph) or True)
+        monkeypatch.setattr(validator, "_validate_reasoning_consistency", lambda graph: observed_graphs.append(graph) or True)
+        monkeypatch.setattr(validator, "_validate_naming_conventions", lambda _graph: True)
+        monkeypatch.setattr(validator, "_validate_metrics_baseline", lambda graph: observed_graphs.append(graph) or True)
+
+        assert validator.validate(self.data_dir)
+        assert len(observed_graphs) == 3
+        assert all(
+            URIRef("http://example.org/current") in graph.subjects()
+            and URIRef("http://example.org/stale") not in graph.subjects()
+            for graph in observed_graphs
+        )
         
     def test_check_orphan_classes(self):
         """测试孤立类检查"""

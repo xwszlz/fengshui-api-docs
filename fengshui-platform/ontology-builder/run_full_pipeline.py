@@ -5,6 +5,7 @@
 """
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -54,14 +55,16 @@ def main():
     logger.info("📥 加载核心本体文件...")
     merged = load_ontology_files()
     
-    # 2. 保存合并本体到 processed
+    # 2. 转换独立的源快照，避免读取 processed 中的旧推理结果
     processed_dir = PROJECT_ROOT / "data" / "processed"
-    save_merged(merged, processed_dir / "ontology_merged.ttl")
     
     # 3. 运行转换管线 (清洗/对齐/推理)
     logger.info("🔄 运行转换管线...")
     transformer = OntologyTransformer(str(PROJECT_ROOT / "config" / "namespaces.yaml"))
-    transformer.transform(processed_dir, processed_dir)
+    with TemporaryDirectory(prefix="hfsco-pipeline-input-") as temp_dir:
+        source_dir = Path(temp_dir)
+        save_merged(merged, source_dir / "ontology_merged.ttl")
+        transformer.transform(source_dir, processed_dir)
     
     # 4. 运行验证管线
     logger.info("✅ 运行验证管线...")
@@ -69,7 +72,7 @@ def main():
         str(PROJECT_ROOT / "config" / "namespaces.yaml"),
         str(PROJECT_ROOT / "config" / "shacl_shapes")
     )
-    success = validator.validate(processed_dir)
+    success = validator.validate(processed_dir / "ontology_merged.ttl")
     
     if success:
         logger.info("🎉 完整管线执行成功!")

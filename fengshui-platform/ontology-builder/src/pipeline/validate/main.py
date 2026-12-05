@@ -42,7 +42,17 @@ class OntologyValidator:
         logger.info(f"✅ 开始验证: {data_path}")
 
         # 加载本体数据
-        ttl_files = list(data_path.rglob("*.ttl"))
+        if data_path.is_file():
+            ttl_files = [data_path] if data_path.suffix.lower() == ".ttl" else []
+        elif data_path.is_dir():
+            preferred_file = data_path / "ontology_merged.ttl"
+            ttl_files = (
+                [preferred_file]
+                if preferred_file.is_file()
+                else sorted(data_path.rglob("*.ttl"))
+            )
+        else:
+            ttl_files = []
         if not ttl_files:
             logger.error("❌ 未找到本体文件")
             return False
