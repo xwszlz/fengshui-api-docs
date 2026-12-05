@@ -12,7 +12,7 @@
 
 ## 当前状态
 
-- 工作区分支：xwszlz-continue-hu-yanzhao（待切换为 work/overnight-20261205）
+- 工作区分支：xwszlz-continue-hu-yanzhao（切换至 work/overnight-20261205 未生效）
 - 当前基线：33 项 pytest 已通过
 - 已完成：
   - 管线硬编码路径移除
@@ -47,11 +47,12 @@
 ### 前端页面
 - [x] 梳理 index.html 功能入口
 - [x] 增加本地资源与 SPARQL 文档入口
+- [x] 增加 API 静态工作台预览（示例端点、响应面板、筛选与本地模拟）
 - [ ] 补齐生产 API 配置（需 OpenAPI 规范）
 - [ ] 完成主要页面与路由收尾
 
 ### 样式
-- [ ] 响响应式布局
+- [x] API 预览页响应式布局与窄屏溢出检查
 - [ ] 可访问性检查
 
 ### 构建测试
@@ -59,4 +60,5 @@
 - [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
 - [x] MkDocs build（非严格模式成功）
 - [x] 静态站本地预览（HTTP 200）
+- [x] API 预览页 HTTP 200、脚本语法和示例交互检查
 - [ ] 严格链接检查（存在相对链接警告）
