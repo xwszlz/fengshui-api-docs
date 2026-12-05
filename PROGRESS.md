@@ -13,10 +13,10 @@
 ## 当前状态
 
 - 工作区分支：xwszlz-continue-hu-yanzhao（切换至 work/overnight-20261205 未生效）
-- 当前基线：ontology-builder 全量 pytest 43 项通过（1 条依赖警告）
+- 当前基线：ontology-builder 全量 pytest 52 项通过（1 条依赖警告）
 - 已完成：
   - 管线硬编码路径移除
-  - ontology-builder 全量 pytest 43 项通过（1 条依赖警告）
+  - ontology-builder 全量 pytest 52 项通过（1 条依赖警告）
   - SHACL 图改为显式源图+结构化实例
   - 修复循环子类误判
   - 修复易学、精算、生态实例与部分形状约束
@@ -27,6 +27,7 @@
   - 修复 SPARQL 查询章节提取与前缀加载、目录参数替换、Q11 经纬度范围过滤、CSV/TSV 返回和导出；健康检查只处理 requests 异常
   - SPARQL 查询入口新增离线回归测试；ontology-builder 全量 pytest 52 项通过（1 条依赖警告）；未访问 SPARQL 端点
   - 校正 SHACL 报告中的实际违规数量与根因说明；修复本地开发指南的仓库/Compose 路径，并注明管线门禁和未实现存储适配器
+  - 核对 3 个穴场实例的明堂/朝案/水口关系及目标类型均齐备；3 个结构化储备因子均有版本值（详见数据源范围说明）
 - 当前阻塞：
   - 完整管线 SHACL 仍有 250 条违规，根因与 class/instance SHACL target 和层级路径语义有关，详情见 BLOCKED.md
   - 管线源/输出隔离及精确产物选择已修复；其余 SHACL 问题不通过放宽/跳过门禁处理
@@ -40,8 +41,8 @@
 - [ ] 统一实例属性命名
 
 ### 数据实例
-- [ ] 补齐穴场明堂/朝案/水口关系
-- [ ] 补齐储备因子版本
+- [x] 核对穴场明堂/朝案/水口关系（raw ontology 与 structured 输入共 3 个穴场，目标类型均存在）
+- [x] 核对储备因子版本（structured 输入 3 个实例均有 hasFactorVersion）
 - [ ] 核对精算模型指标来源
 
 ### 后端/API
@@ -62,7 +63,7 @@
 - [x] 首页可访问性修复：主内容 landmark、跳过导航链接、可见焦点、移动端导航、提示词切换状态、减少动态效果、正文/金色文字对比度
 
 ### 构建测试
-- [x] pytest 全量（ontology-builder 43 passed；1 条依赖警告）
+- [x] pytest 全量（ontology-builder 52 passed；1 条依赖警告）
 - [x] 本体管线针对性回归（16 passed）
 - [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
 - [x] MkDocs build（非严格模式成功）
@@ -78,9 +79,11 @@
 - 已提交：`79aaf61` API 静态工作台预览；`91e6d33` 管线源/输出隔离与验证器产物选择。
 - 已提交：`fc87c8c` 文档严格构建修复。
 - 已提交：`3b37dab` 加载阶段不再假报成功，并新增离线回归测试。
+- 已提交：`e98d518` SPARQL 查询入口与模板修复；`4a5c7a1` SHACL/本地启动文档校正。
 - 首页导航与可访问性问题已修复；Impeccable 检测器剩余两项为文案破折号频次及预览页字号比例提示，已核验为不改事实文案/现有层级的 advisory。
 - SPARQL 查询运行器已修复查询块解析与前缀保留，地理 Q11 使用可替换经纬度边界，CLI/导出支持 CSV 和 TSV；65 个目录查询均可加载并通过语法解析，新增 9 项离线测试；全量 pytest 52 passed。未向默认 Fuseki 或其他端点发起请求。
 - 文档修正：SHACL 页面现报告最新实测 250 条违规及 class/instance 目标混用根因；本地开发指南与当前仓库路径、Compose 位置、已知验证状态及未实现 loader 行为一致；MkDocs strict build 通过。
+- 数据源审计：3 个穴场在本体/结构化源文件中均有明堂、朝案、水口关系及匹配类型，3 个结构化储备因子均有 `hasFactorVersion`；这些结构化实例不属于 `run_full_pipeline.py` 的 5 个核心 ontology 输入。精算 C-index 来源仍未核实，详情见 `BLOCKED.md`。
 - 加载阶段只修复了输入与错误报告行为；未连接或写入任何存储服务。
 - 当前分支仍为 `xwszlz-continue-hu-yanzhao`，不是用户期望的 `work/overnight-20261205`；分支切换未成功，未触碰 main。
 - `.impeccable/hook.cache.json` 为本地未跟踪缓存，保留且不纳入提交。
