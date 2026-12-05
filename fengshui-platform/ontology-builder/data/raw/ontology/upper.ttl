@@ -122,6 +122,7 @@ hfsco:auspicious-northeast a hfsco:FengShuiQuality ;
 hfsco:partOf a owl:ObjectProperty ;
     rdfs:label "part of"@en,
         "是...的一部分"@zh ;
+    rdfs:comment "表示一个风水实体作为另一实体组成部分的整体—部分关系；与 hfsco:hasPart 互为逆属性。"@zh ;
     rdfs:domain hfsco:FengShuiEntity ;
     rdfs:range hfsco:FengShuiEntity .
 

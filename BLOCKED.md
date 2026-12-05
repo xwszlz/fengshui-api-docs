@@ -81,6 +81,12 @@
 - 处理：保留原始值，不臆改、不标作已复核；领域页面已提示这些是尚未独立核验的项目记录值。
 - 后续需要：维护者提供可复现验证报告/脚本和正式来源，并确认 0.87 与 0.871 的口径后再更新本体及文档。
 
+## 地理域范围辅助属性语义待确认
+
+- 状态：`geography_core.ttl` 中的 `FlowsIntoDomainRange`、`SurroundsDomainRange`、`FacesTowardsDomainRange`、`ProtectsDomainRange`、`RegulatesMicroclimateDomainRange` 被声明为 `owl:ObjectProperty`，但标签称其为“域范围约束”，并且没有注释。
+- 原因：这些名称看起来像约束辅助项，而非实例关系；直接补写关系注释会固化未经确认的模型含义。
+- 处理：不新增推测性注释；需维护者确认它们是合法对象属性，还是应迁移为 SHACL/文档约束。
+
 ## 文档站严格构建（已解除）
 
 - 原因：领域本体链接相对路径错误，部分领域 SPARQL 页面未生成/未加入导航，质量报告链接指向 docs_dir 外部。

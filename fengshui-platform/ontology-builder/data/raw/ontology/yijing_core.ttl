@@ -592,11 +592,13 @@ hfsco-yj:hasShuiKou a owl:ObjectProperty ;
 
 hfsco-yj:hasChaoAn a owl:ObjectProperty ;
     rdfs:label "具有朝案"@zh, "has facing mountain"@en ;
+    rdfs:comment "连接穴场与其对应朝案山体，表示穴场前方的朝应关系。"@zh ;
     rdfs:domain hfsco-yj:XueChang ;
     rdfs:range hfsco-yj:ChaoAn .
 
 hfsco-yj:hasMingTang a owl:ObjectProperty ;
     rdfs:label "具有明堂"@zh, "has bright hall"@en ;
+    rdfs:comment "连接穴场与其对应明堂区域，表示穴场前方开阔聚气的空间。"@zh ;
     rdfs:domain hfsco-yj:XueChang ;
     rdfs:range hfsco-yj:MingTang .
 

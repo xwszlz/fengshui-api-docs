@@ -28,6 +28,7 @@
   - SPARQL 查询入口新增离线回归测试；ontology-builder 全量 pytest 52 项通过（1 条依赖警告）；未访问 SPARQL 端点
   - 校正 SHACL 报告中的实际违规数量与根因说明；修复本地开发指南的仓库/Compose 路径，并注明管线门禁和未实现存储适配器
   - 核对 3 个穴场实例的明堂/朝案/水口关系及目标类型均齐备；3 个结构化储备因子均有版本值（详见数据源范围说明）
+  - 为 `partOf`、`hasChaoAn`、`hasMingTang` 补充源 TTL 注释；地理本体中 5 个 `*DomainRange` 声明仍待确认语义
 - 当前阻塞：
   - 完整管线 SHACL 仍有 250 条违规，根因与 class/instance SHACL target 和层级路径语义有关，详情见 BLOCKED.md
   - 管线源/输出隔离及精确产物选择已修复；其余 SHACL 问题不通过放宽/跳过门禁处理
@@ -37,7 +38,7 @@
 ### 本体层
 - [ ] 清除剩余 SHACL 违规
 - [x] 修复循环子类误判
-- [ ] 补齐对象属性注释
+- [ ] 补齐对象属性注释（已补 3 项；5 个地理 `*DomainRange` 声明待确认，见 BLOCKED.md）
 - [ ] 统一实例属性命名
 
 ### 数据实例
@@ -84,6 +85,7 @@
 - SPARQL 查询运行器已修复查询块解析与前缀保留，地理 Q11 使用可替换经纬度边界，CLI/导出支持 CSV 和 TSV；65 个目录查询均可加载并通过语法解析，新增 9 项离线测试；全量 pytest 52 passed。未向默认 Fuseki 或其他端点发起请求。
 - 文档修正：SHACL 页面现报告最新实测 250 条违规及 class/instance 目标混用根因；本地开发指南与当前仓库路径、Compose 位置、已知验证状态及未实现 loader 行为一致；MkDocs strict build 通过。
 - 数据源审计：3 个穴场在本体/结构化源文件中均有明堂、朝案、水口关系及匹配类型，3 个结构化储备因子均有 `hasFactorVersion`；这些结构化实例不属于 `run_full_pipeline.py` 的 5 个核心 ontology 输入。精算 C-index 来源仍未核实，详情见 `BLOCKED.md`。
+- 本体注释：已给 `partOf`、`hasChaoAn`、`hasMingTang` 增加可由逆属性/现有定义支持的注释；地理本体 5 个名为 `*DomainRange` 的 `owl:ObjectProperty` 声明看起来是约束辅助项，未臆造关系定义，留待维护者确认。
 - 加载阶段只修复了输入与错误报告行为；未连接或写入任何存储服务。
 - 当前分支仍为 `xwszlz-continue-hu-yanzhao`，不是用户期望的 `work/overnight-20261205`；分支切换未成功，未触碰 main。
 - `.impeccable/hook.cache.json` 为本地未跟踪缓存，保留且不纳入提交。
