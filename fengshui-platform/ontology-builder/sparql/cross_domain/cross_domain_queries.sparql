@@ -382,25 +382,25 @@ WHERE {
 SELECT ?test ?result
 WHERE {
     {
-        SELECT "本体加载" AS ?test (COUNT(*) AS ?result)
+        SELECT ("本体加载" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a owl:Class . }
     } UNION {
-        SELECT "实例加载" AS ?test (COUNT(*) AS ?result)
+        SELECT ("实例加载" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a owl:NamedIndividual . }
     } UNION {
-        SELECT "案例数量" AS ?test (COUNT(*) AS ?result)
+        SELECT ("案例数量" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a hfsco-ext:CaseStudy . }
     } UNION {
-        SELECT "数据资产" AS ?test (COUNT(*) AS ?result)
+        SELECT ("数据资产" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a hfsco-ext:DataAsset . }
     } UNION {
-        SELECT "穴场数量" AS ?test (COUNT(*) AS ?result)
+        SELECT ("穴场数量" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a hfsco-yj:XueChang . }
     } UNION {
-        SELECT "聚落数量" AS ?test (COUNT(*) AS ?result)
+        SELECT ("聚落数量" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a hfsco-eco:Settlement . }
     } UNION {
-        SELECT "精算模型" AS ?test (COUNT(*) AS ?result)
+        SELECT ("精算模型" AS ?test) (COUNT(*) AS ?result)
         WHERE { ?s a hfsco-act:ActuarialModel . }
     }
 }

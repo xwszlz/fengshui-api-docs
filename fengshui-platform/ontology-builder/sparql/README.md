@@ -57,9 +57,12 @@ python sparql/run_query.py --query core:Q1
 # 运行带参数的查询
 python sparql/run_query.py --query yijing:Q2 --params '{"inputYuanYun": "hfsco-yj:yuan-yun-8"}'
 
-# 导出结果为 CSV
-python sparql/run_query.py --query cross_domain:Q1 --output results.csv
+# 导出结果为 CSV / TSV
+python sparql/run_query.py --query cross_domain:Q1 --format csv --output results.csv
+python sparql/run_query.py --query cross_domain:Q1 --format tsv --output results.tsv
 ```
+
+`--list` 只读取本地查询目录，不连接端点。执行查询和 `--health` 会访问指定的 SPARQL 端点；默认端点为 `http://localhost:3030/hfsco/query`。
 
 ### 3. 在代码中嵌入
 
@@ -67,8 +70,10 @@ python sparql/run_query.py --query cross_domain:Q1 --output results.csv
 from sparql.run_query import QueryRunner
 
 runner = QueryRunner("http://localhost:3030/hfsco/query")
-result = runner.execute("yijing:Q6", params={"minAuspicious": "大吉"})
-for row in result:
+result = runner.execute(
+    "yijing", "Q2", params={"inputYuanYun": "hfsco-yj:yuan-yun-8"}
+)
+for row in result.get("results", {}).get("bindings", []):
     print(row)
 ```
 
@@ -94,7 +99,7 @@ for row in result:
 |------|------|------|------|
 | yijing:Q2 | `inputYuanYun` | URI | `hfsco-yj:yuan-yun-8` |
 | cross_domain:Q1 | `inputCaseId` | String | `"CASE-002"` |
-| cross_domain:Q11 | `minLon,maxLon,minLat,maxLat` | Float | `117.5,119.0,29.0,30.5` |
+| geography:Q11 | `minLon,maxLon,minLat,maxLat` | Float | `117.5,119.0,29.0,30.5` |
 
 ## 常用前缀
 
