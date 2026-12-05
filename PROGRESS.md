@@ -13,7 +13,7 @@
 ## 当前状态
 
 - 工作区分支：xwszlz-continue-hu-yanzhao（切换至 work/overnight-20261205 未生效）
-- 当前基线：ontology-builder 全量 pytest 57 项通过（1 条依赖警告）
+- 当前基线：ontology-builder 全量 pytest 59 项通过（1 条依赖警告）
 - 已完成：
   - 管线硬编码路径移除
   - ontology-builder 全量 pytest 52 项通过（1 条依赖警告）
@@ -32,7 +32,7 @@
 - SHACL 修复：将层级约束改为类节点/类层级目标，并从实例属性约束中拆分；验证器在 PySHACL 缺失、形状解析失败或执行异常时失败关闭
 - 最新完整管线：原 250 条错误目标违规及后续 10 条地理域/范围违规均已解决；本轮 1,234 输入 triples、4,523 输出 triples，SHACL/SPARQL/推理/命名/度量全部通过，未降低门禁
 - 当前阻塞：
-  - 生产 API 仍没有后端实现或 OpenAPI 契约；不能从静态预览臆造生产接口，详情见 BLOCKED.md
+  - 生产 OpenAPI v1 契约已定义；后端服务、认证集成和真实页面对接尚未实现，详情见 BLOCKED.md
 
 ## 任务清单
 
@@ -52,12 +52,15 @@
 - [x] 使完整管线通过 SHACL（2026-12-05 全流程退出码 0）
 - [x] 移除实体加载的假成功行为；远端存储适配器仍未实现（见 BLOCKED.md）
 - [x] 校验 SPARQL 查询入口（查询加载/参数/CSV/TSV/健康检查离线覆盖）
+- [x] 定义生产 API v1 契约（OpenAPI 3.1，只读、鉴权、限额和标准错误格式）
+- [ ] 实现后端 API 并完成真实页面对接（需身份提供方与图存储配置；不得提交密钥）
 
 ### 前端页面
 - [x] 梳理 index.html 功能入口
 - [x] 增加本地资源与 SPARQL 文档入口
 - [x] 增加 API 静态工作台预览（示例端点、响应面板、筛选与本地模拟）
-- [ ] 补齐生产 API 配置（需 OpenAPI 规范）
+- [x] 将静态 API 预览路径和示例响应对齐 OpenAPI v1（仍仅为 mock）
+- [ ] 配置部署环境的 API host/身份提供方并接入真实服务（不提交密钥）
 - [ ] 完成主要页面与路由收尾
 
 ### 样式
@@ -65,7 +68,7 @@
 - [x] 首页可访问性修复：主内容 landmark、跳过导航链接、可见焦点、移动端导航、提示词切换状态、减少动态效果、正文/金色文字对比度
 
 ### 构建测试
-- [x] pytest 全量（ontology-builder 57 passed；1 条依赖警告）
+- [x] pytest 全量（ontology-builder 59 passed；1 条依赖警告）
 - [x] 本体管线针对性回归（16 passed）
 - [x] SHACL/SPARQL pipeline（完整管线全部检查通过，输出 4,523 triples）
 - [x] MkDocs build（非严格模式成功）
@@ -86,6 +89,7 @@
 - SPARQL 查询运行器已修复查询块解析与前缀保留，地理 Q11 使用可替换经纬度边界，CLI/导出支持 CSV 和 TSV；65 个目录查询均可加载并通过语法解析，新增 9 项离线测试；全量 pytest 52 passed。未向默认 Fuseki 或其他端点发起请求。
 - SHACL 层级形状现按 OWL 类目标验证，并将层级约束与实例属性约束分开；验证器对缺失 PySHACL、形状加载错误和执行异常均失败关闭。依据空间关系文档与测试夹具补齐五个关系属性后，完整管线输入 1,234 triples、输出 4,523 triples，SHACL 0 违规且所有检查通过。
 - 新增地理关系回归测试，确保 raw/source 两份本体均含五个对象属性的预期 domain/range、中英文标签和注释、来源及生成记录；原 `*DomainRange` IRIs 仅保留为 SHACL shapes。
+- 生产 API：新增 OpenAPI 3.1 只读 v1 契约，覆盖类/实例检索、65 项查询目录、批准模板执行、Bearer JWT、分页/限额和 RFC 9457 错误；静态预览已改为契约路径。服务仍未实现或部署。
 - 数据源审计：3 个穴场在本体/结构化源文件中均有明堂、朝案、水口关系及匹配类型，3 个结构化储备因子均有 `hasFactorVersion`；这些结构化实例不属于 `run_full_pipeline.py` 的 5 个核心 ontology 输入。精算 C-index 来源仍未核实，详情见 `BLOCKED.md`。
 - 本体注释：已给 `partOf`、`hasChaoAn`、`hasMingTang` 增加注释；五个地理空间关系按已确认的仓库文档与夹具证据完成定义。
 - 加载阶段只修复了输入与错误报告行为；未连接或写入任何存储服务。

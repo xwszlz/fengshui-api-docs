@@ -146,6 +146,7 @@ for row in g.query(q):
 | **领域本体** | 易学/地理/生态/精算 四大领域详细规范 | [domains/](domains/yijing/overview.md) |
 | **实例与案例** | 100+ 实例、30 案例、20+ 数据资产 | [instances/](instances/core-instances.md) |
 | **SPARQL 查询库** | 65 标准化查询模板，含参数化、导出、跨域 | [sparql/](sparql/overview.md) |
+| **生产 API 契约** | OpenAPI 3.1、只读查询、认证与错误响应约定 | [api/](api/production-api.md) |
 | **度量与验证** | 质量度量、SHACL验证、命名规范、版本基线 | [metrics/](metrics/quality-metrics.md) |
 | **部署运维** | 本地开发、Docker、Fuseki、CI/CD | [deployment/](deployment/local-dev.md) |
 

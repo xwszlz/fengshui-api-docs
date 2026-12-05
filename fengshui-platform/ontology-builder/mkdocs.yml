@@ -138,6 +138,8 @@ nav:
       - 人文生态查询: sparql/ecology.md
       - 精算生存查询: sparql/actuarial.md
       - 跨领域查询: sparql/cross_domain.md
+  - API:
+      - 生产 API 契约: api/production-api.md
   - 度量与验证:
       - 质量度量: metrics/quality-metrics.md
       - SHACL 验证: metrics/shacl-validation.md
