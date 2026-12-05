@@ -307,7 +307,39 @@ hfsco:validProperty a owl:ObjectProperty ;
 hfsco:InvalidProperty a owl:ObjectProperty ;
     rdfs:label "Invalid"@zh .""", format="turtle")
         
-        passed = validator._validate_naming_conventions(g)
+        assert validator._validate_naming_conventions(g) is False
+
+    @pytest.mark.parametrize("property_type", [OWL.ObjectProperty, OWL.DatatypeProperty])
+    def test_naming_conventions_rejects_invalid_property_names(self, property_type):
+        validator = OntologyValidator(self.config_path, self.shapes_dir)
+        hfsco = Namespace("http://huyanzhao.org/ontology/hfsco#")
+        graph = Graph()
+        graph.add((hfsco["has_invalid_name"], RDF.type, property_type))
+
+        assert validator._validate_naming_conventions(graph) is False
+
+    def test_naming_conventions_checks_properties_used_by_instances(self):
+        validator = OntologyValidator(self.config_path, self.shapes_dir)
+        hfsco = Namespace("http://huyanzhao.org/ontology/hfsco#")
+        graph = Graph()
+        instance = hfsco["example-instance"]
+        graph.add((hfsco.ExampleClass, RDF.type, OWL.Class))
+        graph.add((instance, RDF.type, hfsco.ExampleClass))
+        graph.add((instance, hfsco["has_invalid_name"], Literal("value")))
+
+        assert validator._validate_naming_conventions(graph) is False
+
+    def test_naming_conventions_accepts_camel_case_instance_properties(self):
+        validator = OntologyValidator(self.config_path, self.shapes_dir)
+        hfsco = Namespace("http://huyanzhao.org/ontology/hfsco#")
+        graph = Graph()
+        instance = hfsco["example-instance"]
+        graph.add((hfsco.ExampleClass, RDF.type, OWL.Class))
+        graph.add((hfsco.hasValidProperty, RDF.type, OWL.DatatypeProperty))
+        graph.add((instance, RDF.type, hfsco.ExampleClass))
+        graph.add((instance, hfsco.hasValidProperty, Literal("value")))
+
+        assert validator._validate_naming_conventions(graph) is True
         
     def test_metrics_baseline(self):
         """测试度量基线检查"""

@@ -352,6 +352,17 @@ class OntologyValidator:
         logger.info("  🔍 命名规范检查...")
 
         issues = []
+        camel_case_pattern = re.compile(r'^[a-z]+([A-Z][a-zA-Z0-9]*)*$')
+        project_namespaces = tuple(
+            base for prefix, base in self.namespaces.items()
+            if prefix.startswith("hfsco") and isinstance(base, str)
+        )
+
+        def is_project_uri(uri: URIRef) -> bool:
+            return any(str(uri).startswith(base) for base in project_namespaces)
+
+        def local_name(uri: URIRef) -> str:
+            return str(uri).split('#')[-1].split('/')[-1]
 
         # 检查所有 URI 是否使用允许的前缀
         for subj in set(graph.subjects()) | set(graph.objects()):
@@ -379,12 +390,37 @@ class OntologyValidator:
                 if local and not re.match(r'^[A-Z][a-zA-Z0-9]*$', local):
                     issues.append(f"类名非 PascalCase: {local}")
 
+        # 检查对象属性和数据属性命名 camelCase
+        property_types = (
+            (OWL.ObjectProperty, "对象属性"),
+            (OWL.DatatypeProperty, "数据属性"),
+        )
+        for property_type, label in property_types:
+            for prop in graph.subjects(RDF.type, property_type):
+                if isinstance(prop, URIRef) and is_project_uri(prop):
+                    local = local_name(prop)
+                    if local and not camel_case_pattern.fullmatch(local):
+                        issues.append(f"{label}名非 camelCase: {local}")
+
         # 检查实例命名 kebab-case
-        for inst in graph.subjects(RDF.type, OWL.NamedIndividual):
+        class_nodes = set(graph.subjects(RDF.type, OWL.Class))
+        instances = set(graph.subjects(RDF.type, OWL.NamedIndividual))
+        instances.update(
+            subject
+            for subject, _, class_node in graph.triples((None, RDF.type, None))
+            if class_node in class_nodes
+        )
+        for inst in instances:
             if isinstance(inst, URIRef):
-                local = str(inst).split('#')[-1].split('/')[-1]
+                local = local_name(inst)
                 if local and not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', local):
                     issues.append(f"实例名非 kebab-case: {local}")
+
+                for predicate in graph.predicates(inst, None):
+                    if isinstance(predicate, URIRef) and is_project_uri(predicate):
+                        property_local = local_name(predicate)
+                        if property_local and not camel_case_pattern.fullmatch(property_local):
+                            issues.append(f"实例属性名非 camelCase: {property_local}")
 
         if issues:
             for issue in issues[:10]:
