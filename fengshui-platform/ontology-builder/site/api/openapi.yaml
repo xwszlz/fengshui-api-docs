@@ -1,0 +1,571 @@
+openapi: 3.1.0
+info:
+  title: HFSCO Knowledge Graph API
+  version: 1.0.0
+  summary: Production contract for read-only access to the HFSCO knowledge graph
+  description: |
+    Normative production API contract for the HFSCO knowledge graph.
+    The API service is not implemented or deployed by this repository.
+    Deployments must expose this contract behind an authenticated API gateway.
+servers:
+  - url: /api/v1
+    description: Same-origin production gateway path; deployment supplies the host.
+security:
+  - BearerAuth: []
+tags:
+  - name: Health
+  - name: Ontology
+  - name: Query catalog
+paths:
+  /healthz:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: Check service availability
+      description: Returns only service status; detailed infrastructure information is never exposed.
+      security: []
+      responses:
+        "200":
+          description: The API is ready to serve requests.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /ontology/classes:
+    get:
+      tags: [Ontology]
+      operationId: listOntologyClasses
+      summary: List ontology classes
+      description: Requires the ontology:read permission.
+      parameters:
+        - $ref: "#/components/parameters/DomainFilter"
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: A page of ontology class summaries.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClassCollection"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /ontology/instances:
+    get:
+      tags: [Ontology]
+      operationId: listOntologyInstances
+      summary: Search published ontology instances
+      description: Requires the ontology:read permission and applies dataset-level access controls.
+      parameters:
+        - $ref: "#/components/parameters/DomainFilter"
+        - $ref: "#/components/parameters/Search"
+        - name: type
+          in: query
+          description: Filter by the full IRI of an RDF class.
+          schema:
+            type: string
+            format: uri
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: A page of instance summaries visible to the authenticated caller.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstanceCollection"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /queries:
+    get:
+      tags: [Query catalog]
+      operationId: listQueries
+      summary: List approved query templates
+      description: Requires the query:read permission. Only catalog entries are exposed.
+      parameters:
+        - name: domain
+          in: query
+          description: Restrict results to one ontology domain.
+          schema:
+            $ref: "#/components/schemas/Domain"
+        - $ref: "#/components/parameters/Search"
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: A page of approved query metadata.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueryCollection"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /queries/{domain}/{queryId}:
+    parameters:
+      - $ref: "#/components/parameters/DomainPath"
+      - $ref: "#/components/parameters/QueryIdPath"
+    get:
+      tags: [Query catalog]
+      operationId: getQuery
+      summary: Get approved query metadata
+      description: Requires the query:read permission.
+      responses:
+        "200":
+          description: Query metadata, including its declared parameter names.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueryDescriptor"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /queries/{domain}/{queryId}/run:
+    parameters:
+      - $ref: "#/components/parameters/DomainPath"
+      - $ref: "#/components/parameters/QueryIdPath"
+    post:
+      tags: [Query catalog]
+      operationId: runApprovedQuery
+      summary: Run an approved read-only query template
+      description: |
+        Requires the query:execute permission. Runs only a catalogued SELECT
+        template. Arbitrary SPARQL text and all SPARQL Update operations are
+        rejected. The service validates supplied parameter names against the
+        selected catalog entry and enforces the maximum row count and execution
+        timeout server-side. This operation does not modify graph data.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QueryRunRequest"
+            examples:
+              geographyQ11:
+                summary: Run the geographic bounding-box query
+                value:
+                  parameters:
+                    minLon: 116.0
+                    maxLon: 120.0
+                    minLat: 28.0
+                    maxLat: 31.0
+                  maxRows: 100
+      responses:
+        "200":
+          description: The SELECT result, represented using SPARQL JSON bindings.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SelectQueryResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "413":
+          $ref: "#/components/responses/ContentTooLarge"
+        "422":
+          $ref: "#/components/responses/UnprocessableEntity"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "504":
+          $ref: "#/components/responses/GatewayTimeout"
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Deployment-issued access token. The production identity provider,
+        issuer, audience, token lifetime, and role-to-permission mapping are
+        deployment configuration and must not be embedded in this document.
+  parameters:
+    DomainFilter:
+      name: domain
+      in: query
+      description: Restrict results to one ontology domain.
+      schema:
+        $ref: "#/components/schemas/Domain"
+    Search:
+      name: q
+      in: query
+      description: Case-insensitive search over published labels and local identifiers.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 120
+    PageSize:
+      name: pageSize
+      in: query
+      description: Maximum number of items returned; default 50, maximum 100.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor returned by the previous page.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 2048
+    DomainPath:
+      name: domain
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Domain"
+    QueryIdPath:
+      name: queryId
+      in: path
+      required: true
+      description: Query identifier within the selected domain, for example Q11.
+      schema:
+        type: string
+        pattern: "^Q[1-9][0-9]*$"
+  schemas:
+    Domain:
+      type: string
+      enum: [core, yijing, geography, ecology, actuarial, cross_domain]
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+    PageInfo:
+      type: object
+      required: [pageSize, nextCursor]
+      properties:
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+        nextCursor:
+          type: [string, "null"]
+          description: Null when there are no more results.
+    LocalizedText:
+      type: object
+      additionalProperties:
+        type: string
+      propertyNames:
+        pattern: "^[a-z]{2}(-[A-Z]{2})?$"
+      example:
+        zh: 风水过程
+        en: Feng Shui process
+    ClassSummary:
+      type: object
+      required: [iri, localName, domain, labels]
+      properties:
+        iri:
+          type: string
+          format: uri
+        localName:
+          type: string
+        domain:
+          $ref: "#/components/schemas/Domain"
+        labels:
+          $ref: "#/components/schemas/LocalizedText"
+        comments:
+          $ref: "#/components/schemas/LocalizedText"
+        parentIris:
+          type: array
+          items:
+            type: string
+            format: uri
+    InstanceSummary:
+      type: object
+      required: [iri, domain, types, labels]
+      properties:
+        iri:
+          type: string
+          format: uri
+        domain:
+          $ref: "#/components/schemas/Domain"
+        types:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+        labels:
+          $ref: "#/components/schemas/LocalizedText"
+    ClassCollection:
+      type: object
+      required: [items, page]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClassSummary"
+        page:
+          $ref: "#/components/schemas/PageInfo"
+    InstanceCollection:
+      type: object
+      required: [items, page]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InstanceSummary"
+        page:
+          $ref: "#/components/schemas/PageInfo"
+    QueryParameter:
+      type: object
+      required: [name, required]
+      properties:
+        name:
+          type: string
+          pattern: "^[A-Za-z_][A-Za-z0-9_]*$"
+        required:
+          type: boolean
+    QueryDescriptor:
+      type: object
+      required: [domain, id, name, description, parameters]
+      properties:
+        domain:
+          $ref: "#/components/schemas/Domain"
+        id:
+          type: string
+          pattern: "^Q[1-9][0-9]*$"
+        name:
+          type: string
+        description:
+          type: string
+        parameters:
+          type: array
+          items:
+            $ref: "#/components/schemas/QueryParameter"
+    QueryCollection:
+      type: object
+      required: [items, page]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/QueryDescriptor"
+        page:
+          $ref: "#/components/schemas/PageInfo"
+    ParameterScalar:
+      oneOf:
+        - type: string
+          maxLength: 2048
+        - type: number
+        - type: boolean
+    ParameterValue:
+      oneOf:
+        - $ref: "#/components/schemas/ParameterScalar"
+        - type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/ParameterScalar"
+    QueryRunRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        parameters:
+          type: object
+          description: Values must match the selected template's declared parameters.
+          additionalProperties:
+            $ref: "#/components/schemas/ParameterValue"
+          default: {}
+        maxRows:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          default: 100
+    SparqlTerm:
+      type: object
+      required: [type, value]
+      properties:
+        type:
+          type: string
+          enum: [uri, literal, bnode]
+        value:
+          type: string
+        datatype:
+          type: string
+          format: uri
+        "xml:lang":
+          type: string
+    SparqlBinding:
+      type: object
+      additionalProperties:
+        $ref: "#/components/schemas/SparqlTerm"
+    SelectQueryResponse:
+      type: object
+      required: [head, results, meta]
+      properties:
+        head:
+          type: object
+          required: [vars]
+          properties:
+            vars:
+              type: array
+              items:
+                type: string
+        results:
+          type: object
+          required: [bindings]
+          properties:
+            bindings:
+              type: array
+              items:
+                $ref: "#/components/schemas/SparqlBinding"
+        meta:
+          type: object
+          required: [rowCount, truncated, durationMs]
+          properties:
+            rowCount:
+              type: integer
+              minimum: 0
+              maximum: 1000
+            truncated:
+              type: boolean
+            durationMs:
+              type: integer
+              minimum: 0
+    Problem:
+      type: object
+      description: RFC 9457 problem details with stable API extensions.
+      required: [type, title, status, code, requestId]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+        code:
+          type: string
+          description: Stable machine-readable error code.
+        requestId:
+          type: string
+          description: Opaque correlation identifier; contains no user secrets.
+  responses:
+    BadRequest:
+      description: Invalid query parameter or malformed request.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: Missing, expired, or invalid bearer token.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Forbidden:
+      description: The authenticated caller lacks the required permission.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: The requested domain, query, or resource does not exist.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    ContentTooLarge:
+      description: The request exceeds configured size limits.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    UnprocessableEntity:
+      description: The request is structurally valid but violates query parameter rules.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    RateLimited:
+      description: Request rate limit exceeded; includes a Retry-After response header.
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying.
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    InternalServerError:
+      description: Unexpected server error; response does not expose stack traces or backend details.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    ServiceUnavailable:
+      description: The API or graph store is temporarily unavailable.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    GatewayTimeout:
+      description: The approved query exceeded the server-side execution timeout.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
