@@ -60,6 +60,55 @@ class TestOntologyValidator:
 
         assert validator._validate_shacl(Graph()) is False
 
+    def test_geography_relationships_are_declared_in_both_ontology_sources(self):
+        """Geographic relations are OWL properties, not domain/range helpers."""
+        geo = Namespace("http://huyanzhao.org/ontology/hfsco/geography#")
+        dcterms = Namespace("http://purl.org/dc/terms/")
+        prov = Namespace("http://www.w3.org/ns/prov#")
+        expected_domains_and_ranges = {
+            geo.flowsInto: (geo.HydrologyFeature, geo.HydrologyFeature),
+            geo.surrounds: (geo.Landform, geo.Landform),
+            geo.facesTowards: (geo.Landform, geo.Landform),
+            geo.protects: (geo.FengShuiForest, geo.HumanLandscape),
+            geo.regulatesMicroclimate: (geo.FengShuiForest, geo.Microclimate),
+        }
+        source_paths = (
+            PROJECT_ROOT / "src" / "ontology" / "geography" / "geography_core.ttl",
+            PROJECT_ROOT / "data" / "raw" / "ontology" / "geography_core.ttl",
+        )
+        shapes = Graph().parse(
+            Path(self.shapes_dir) / "geography" / "geo_shapes.ttl",
+            format="turtle",
+        )
+        helper_shapes = (
+            geo.FlowsIntoDomainRange,
+            geo.SurroundsDomainRange,
+            geo.FacesTowardsDomainRange,
+            geo.ProtectsDomainRange,
+            geo.RegulatesMicroclimateDomainRange,
+        )
+
+        for path in source_paths:
+            ontology = Graph().parse(path, format="turtle")
+            for relation, (domain, range_) in expected_domains_and_ranges.items():
+                assert (relation, RDF.type, OWL.ObjectProperty) in ontology
+                assert set(ontology.objects(relation, RDFS.domain)) == {domain}
+                assert set(ontology.objects(relation, RDFS.range)) == {range_}
+                assert {
+                    label.language
+                    for label in ontology.objects(relation, RDFS.label)
+                } >= {"zh", "en"}
+                assert {
+                    comment.language
+                    for comment in ontology.objects(relation, RDFS.comment)
+                } >= {"zh", "en"}
+                assert ontology.value(relation, dcterms.source) is not None
+                assert ontology.value(relation, prov.wasGeneratedBy) is not None
+
+            for helper_shape in helper_shapes:
+                assert (helper_shape, RDF.type, OWL.ObjectProperty) not in ontology
+                assert (helper_shape, RDF.type, SH.NodeShape) in shapes
+
     def test_hierarchy_shapes_target_classes_not_instances(self):
         """Subclass constraints apply to ontology classes, not their instances."""
         geo = Namespace("http://huyanzhao.org/ontology/hfsco/geography#")

@@ -2,18 +2,20 @@
 
 此文件记录连续两次修复无效的问题、生产或授权风险以及无法自行确认的业务事实。
 
-## 本体管线残余 SHACL
+## 本体管线残余 SHACL（已解除）
 
-- 状态：class/instance 错靶已修正；最新完整管线仍有 10 条 SHACL 违规，属于 5 个地理关系的域/范围声明缺失。未通过降低严重级别、跳过约束或吞掉异常让门禁假通过。
-- 本轮修正与复验（2026-12-05）：
+- 状态：class/instance 错靶与此前 10 条地理关系域/范围违规均已修复；本轮完整管线所有验证通过，未放宽或跳过门禁。
+- 修复与复验（2026-12-05）：
+  - 用户确认可按仓库地理关系文档与测试夹具作为语义依据，将五个 `*DomainRange` 占位项改为实际对象属性。
+  - 在 `data/raw/ontology/geography_core.ttl` 和 `src/ontology/geography/geography_core.ttl` 同步声明 `flowsInto`、`surrounds`、`facesTowards`、`protects`、`regulatesMicroclimate`，含双语标签/定义、domain/range、仓库来源与生成记录；原有 SHACL shapes 保持不变。
+  - 新增回归测试，覆盖 raw/source 两份本体的五项关系定义及旧辅助 IRI 仅作为 SHACL NodeShape 使用；定向测试通过。
+  - `python run_full_pipeline.py`：输入 5 个核心本体共 1,234 triples，处理产物 4,523 triples；SHACL 0 违规，SPARQL 一致性、推理、命名及度量检查全部通过，管线退出码 0。
   - 将 `rdfs:subClassOf` 检查移至 OWL 类节点或基于类层级的目标；混合形状拆成类层级形状与实例属性形状，实例不再被要求声明 `rdfs:subClassOf`。
   - 修正对象属性域/范围形状的目标为属性节点；坐标和置信度值约束改为以实际使用这些数据属性的主体为目标。
   - PySHACL 缺失、任一形状文件解析失败、形状集为空或验证执行异常现在均返回失败。
-  - `python run_full_pipeline.py`：输入 5 个核心本体共 1,214 triples，处理产物 4,511 triples；SHACL 剩余 10 条违规，SPARQL 一致性、推理、命名及度量检查通过，管线退出码 1。
-  - ontology-builder 全量测试：55 passed，1 条依赖警告。
-  - 剩余报告全部来自这些关系属性的缺失域/范围：`flowsInto` 缺 `HydrologyFeature` 域和范围；`surrounds` 缺 `Landform` 域和范围；`facesTowards` 缺 `Landform` 域和范围；`protects` 缺 `FengShuiForest` 域及 `HumanLandscape` 范围；`regulatesMicroclimate` 缺 `FengShuiForest` 域及 `Microclimate` 范围。
-  - 形状文件当前明确编码了这些期望，但 ontology TTL 未声明对应公理；结合下文的 `*DomainRange` 属性语义未决事项，不能无来源地补入或放宽这些关系约束。
-- 修复前历史基线：本轮已修正输入/输出目录混用并跑过完整管线；SHACL 曾报告 250 条违规，覆盖 91 个 focus node、43 种消息。
+  - ontology-builder 全量测试：59 passed，1 条依赖警告。
+- 历史报告曾指出这五个关系属性缺少 domain/range；其约束来自现有 SHACL 形状和仓库内的空间关系表，现已按用户确认补齐。
+- 修复前历史基线：当时已修正输入/输出目录混用并跑过完整管线；SHACL 曾报告 250 条违规，覆盖 91 个 focus node、43 种消息。
 - 已尝试：
   - 使用显式未推理源图运行 SHACL
   - 修正循环子类查询，避免 OWL RL 自反三元组误判
@@ -69,15 +71,16 @@
     - 1 × Level 1A 假设必须是风水过程的子类
     - 1 × 所有风水质量必须直接或间接是 `bfo:Quality` 的子类
     - 1 × PhenoAge 必须是表观遗传时钟的子类
-- 根因证据：修复前多个形状以 `sh:targetClass` 选择实例，却在同一形状检查类级 `rdfs:subClassOf`；地理形状还混合类级与实例属性约束。当前 target 已分离；剩余错误是已启用的域/范围形状指向源 TTL 中缺失的断言。
+- 根因证据：修复前多个形状以 `sh:targetClass` 选择实例，却在同一形状检查类级 `rdfs:subClassOf`；地理形状还混合类级与实例属性约束。当前 target 已分离；此前剩余错误来自源 TTL 中缺失的地理关系域/范围断言，现已补齐。
 - 详细原始日志：本机临时输出 `C:\Users\guofu\AppData\Local\Temp\1796432247800-copilot-tool-output-21928-c4b8d193-c0ab-4afd-be3a-3e5608b7dd4c.txt`。以上保留完整 SHACL 消息与计数；流水线其它检查结果见本节。
-- 下一人工确认：
-  - 确认上列 5 个地理关系的正式 domain/range 是否与当前 SHACL 期望一致，以及本体中 5 个 `*DomainRange` 对象属性的正式含义；确认后才能补写 TTL 公理或按批准语义调整形状。
+- 当前结果：无需额外人工确认；domain/range 以已批准的仓库空间关系表和测试夹具为依据。
 
 ## 网站 API 接口
 
-- 状态：本地可预览，生产接口未接入。
-- 原因：仓库没有生产后端实现或 OpenAPI/Swagger 契约，只有明确标注为模拟数据的静态 API 文档预览；自行生成规范会臆造生产路由和请求/响应结构。
+- 状态：生产目标接口已定义，服务尚未实现或部署。
+- 契约：`fengshui-platform/ontology-builder/docs_src/api/openapi.yaml`（OpenAPI 3.1）；包含版本化只读接口、Bearer JWT、安全查询目录、分页、限额及 RFC 9457 错误响应。
+- 依据与边界：复用仓库 6 个 SPARQL 查询领域和 65 个目录条目；`POST` 仅执行经批准的 `SELECT` 模板，不接受任意 SPARQL 或写操作。生产认证提供方、issuer/audience、授权映射及部署 host 留作环境配置，不写入仓库。
+- 未完成：实现 API 服务、资产级授权、图存储连接池、审计/限流/监控并将页面连接真实服务。当前预览仍是静态 mock，契约不代表可用线上端点。
 - 未进行：
   - 不连接真实域名
   - 不部署生产 API
@@ -90,11 +93,11 @@
 - 处理：保留原始值，不臆改、不标作已复核；领域页面已提示这些是尚未独立核验的项目记录值。
 - 后续需要：维护者提供可复现验证报告/脚本和正式来源，并确认 0.87 与 0.871 的口径后再更新本体及文档。
 
-## 地理域范围辅助属性语义待确认
+## 地理域范围辅助属性语义（已解决）
 
-- 状态：`geography_core.ttl` 中的 `FlowsIntoDomainRange`、`SurroundsDomainRange`、`FacesTowardsDomainRange`、`ProtectsDomainRange`、`RegulatesMicroclimateDomainRange` 被声明为 `owl:ObjectProperty`，但标签称其为“域范围约束”，并且没有注释。
-- 原因：这些名称看起来像约束辅助项，而非实例关系；直接补写关系注释会固化未经确认的模型含义。
-- 处理：不新增推测性注释；需维护者确认它们是合法对象属性，还是应迁移为 SHACL/文档约束。
+- 此前五个 `*DomainRange` IRI 被误声明为 `owl:ObjectProperty`，标签却将它们描述为约束；相同 IRI 还用于 SHACL NodeShape。
+- 根据已确认的空间关系表和 `flowsInto` 测试夹具，已将本体对象属性改为实际关系名及其预期 domain/range；五个 `*DomainRange` IRI 现只作为 SHACL NodeShape 使用。
+- 关系定义有中英文标签与注释、指向仓库文档/夹具的来源和生成记录；两份地理本体文件同步，且完整管线验证通过。
 
 ## 文档站严格构建（已解除）
 

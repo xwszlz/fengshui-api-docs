@@ -7,14 +7,15 @@
 | 项目 | 结果 |
 |------|------|
 | 验证数据 | `data/processed/ontology_merged.ttl` |
-| 合并图规模 | 4,511 triples |
-| SHACL 违规 | 10 条，集中于 5 个地理关系的 domain/range 声明 |
-| 完整管线 | 退出码 1，未通过 |
+| 原始输入 | 5 个核心本体，1,234 triples |
+| 合并图规模 | 4,523 triples |
+| SHACL 违规 | 0 |
+| 完整管线 | 退出码 0，通过 |
 | 其它检查 | SPARQL 一致性、推理、命名及度量检查通过 |
 
 修复前的 250 条违规源于 SHACL 将实例目标用于类层级检查。当前 `rdfs:subClassOf` 约束已改为类节点/类层级目标，并与实例属性形状分开；回归测试确认实例无需声明 `rdfs:subClassOf`，而类级层级约束仍然生效。
 
-剩余违规为 `flowsInto`、`surrounds`、`facesTowards`、`protects`、`regulatesMicroclimate` 的 domain/range 断言缺失。SHACL 文件写有预期值，但源 ontology TTL 没有这些声明；由于关系语义尚未确认，不应臆造公理或降低门禁。验证器也已改为在 PySHACL 缺失、形状解析失败或执行异常时失败关闭。详细记录见仓库根目录的 `BLOCKED.md`。
+此前剩余的 10 条违规来自 `flowsInto`、`surrounds`、`facesTowards`、`protects`、`regulatesMicroclimate` 的 domain/range 声明缺失。根据地理空间关系文档、SPARQL 示例和测试夹具中已有的定义，已在 raw 与 source 两份地理本体中声明这五个实际对象属性；SHACL 形状未放宽。验证器仍会在 PySHACL 缺失、形状解析失败或执行异常时失败关闭。详情见仓库根目录的 `BLOCKED.md`。
 
 ## 本地验证
 
@@ -24,7 +25,7 @@
 python run_full_pipeline.py
 ```
 
-完整管线目前会因上述 10 条 SHACL 违规以非零状态结束；其它检查通过不代表 SHACL 门禁通过。也可以直接验证本轮合并图：
+完整管线会重建合并图并运行 SHACL、SPARQL 一致性、推理、命名及度量检查。也可以直接验证本轮合并图：
 
 ```bash
 python -m src.pipeline.validate.main \

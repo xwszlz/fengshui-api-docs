@@ -177,30 +177,50 @@ hfsco-geo:Tower a owl:Class ;
     dcterms:source "《文笔塔研究》《风水塔志》" .
 
 # ============================================================
-# 关系域范围约束
+# 空间拓扑关系
 # ============================================================
 
-hfsco-geo:FlowsIntoDomainRange a owl:ObjectProperty ;
-    rdfs:label "flowsInto 域范围约束"@zh, "flowsInto Domain Range Constraint"@en ;
+hfsco-geo:flowsInto a owl:ObjectProperty ;
+    rdfs:label "流入"@zh, "flows into"@en ;
+    rdfs:comment "水文要素流入另一个水文要素的有向关系，可用于查询下游路径。示例：河流流入海域或下游河流。"@zh,
+                 "A directed relation from one hydrological feature into another, supporting downstream path queries. Example: a river flows into a sea or downstream river."@en ;
     rdfs:domain hfsco-geo:HydrologyFeature ;
-    rdfs:range hfsco-geo:HydrologyFeature .
+    rdfs:range hfsco-geo:HydrologyFeature ;
+    dcterms:source "docs_src/domains/geography/overview.md#空间关系; docs_src/sparql/geography.md#q3-河流系统; tests/fixtures/conftest.py" ;
+    prov:wasGeneratedBy "Manual ontology correction from documented spatial-relation table, 2026-12-05" .
 
-hfsco-geo:SurroundsDomainRange a owl:ObjectProperty ;
-    rdfs:label "surrounds 域范围约束"@zh, "surrounds Domain Range Constraint"@en ;
+hfsco-geo:surrounds a owl:ObjectProperty ;
+    rdfs:label "环绕"@zh, "surrounds"@en ;
+    rdfs:comment "一个地形单元环绕另一个地形单元的空间关系。"@zh,
+                 "A spatial relation in which one landform surrounds another landform."@en ;
     rdfs:domain hfsco-geo:Landform ;
-    rdfs:range hfsco-geo:Landform .
+    rdfs:range hfsco-geo:Landform ;
+    dcterms:source "docs_src/domains/geography/overview.md#空间关系" ;
+    prov:wasGeneratedBy "Manual ontology correction from documented spatial-relation table, 2026-12-05" .
 
-hfsco-geo:FacesTowardsDomainRange a owl:ObjectProperty ;
-    rdfs:label "facesTowards 域范围约束"@zh, "facesTowards Domain Range Constraint"@en ;
+hfsco-geo:facesTowards a owl:ObjectProperty ;
+    rdfs:label "朝向"@zh, "faces towards"@en ;
+    rdfs:comment "一个地形单元朝向另一个地形单元的空间关系。"@zh,
+                 "A spatial relation describing the direction in which one landform faces another."@en ;
     rdfs:domain hfsco-geo:Landform ;
-    rdfs:range hfsco-geo:Landform .
+    rdfs:range hfsco-geo:Landform ;
+    dcterms:source "docs_src/domains/geography/overview.md#空间关系" ;
+    prov:wasGeneratedBy "Manual ontology correction from documented spatial-relation table, 2026-12-05" .
 
-hfsco-geo:ProtectsDomainRange a owl:ObjectProperty ;
-    rdfs:label "protects 域范围约束"@zh, "protects Domain Range Constraint"@en ;
+hfsco-geo:protects a owl:ObjectProperty ;
+    rdfs:label "庇护"@zh, "protects"@en ;
+    rdfs:comment "风水林对人文景观的庇护关系，典型对象包括聚落或建筑。"@zh,
+                 "A relation in which a FengShuiForest protects a HumanLandscape, such as a settlement or building."@en ;
     rdfs:domain hfsco-geo:FengShuiForest ;
-    rdfs:range hfsco-geo:HumanLandscape .
+    rdfs:range hfsco-geo:HumanLandscape ;
+    dcterms:source "docs_src/domains/geography/overview.md#空间关系" ;
+    prov:wasGeneratedBy "Manual ontology correction from documented spatial-relation table, 2026-12-05" .
 
-hfsco-geo:RegulatesMicroclimateDomainRange a owl:ObjectProperty ;
-    rdfs:label "regulatesMicroclimate 域范围约束"@zh, "regulatesMicroclimate Domain Range Constraint"@en ;
+hfsco-geo:regulatesMicroclimate a owl:ObjectProperty ;
+    rdfs:label "调节微气候"@zh, "regulates microclimate"@en ;
+    rdfs:comment "风水林调节局地微气候特征的关系。"@zh,
+                 "A relation in which a FengShuiForest regulates local microclimate characteristics."@en ;
     rdfs:domain hfsco-geo:FengShuiForest ;
-    rdfs:range hfsco-geo:Microclimate .
+    rdfs:range hfsco-geo:Microclimate ;
+    dcterms:source "docs_src/domains/geography/overview.md#空间关系" ;
+    prov:wasGeneratedBy "Manual ontology correction from documented spatial-relation table, 2026-12-05" .

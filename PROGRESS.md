@@ -13,7 +13,7 @@
 ## 当前状态
 
 - 工作区分支：xwszlz-continue-hu-yanzhao（切换至 work/overnight-20261205 未生效）
-- 当前基线：ontology-builder 全量 pytest 55 项通过（1 条依赖警告）
+- 当前基线：ontology-builder 全量 pytest 59 项通过（1 条依赖警告）
 - 已完成：
   - 管线硬编码路径移除
   - ontology-builder 全量 pytest 52 项通过（1 条依赖警告）
@@ -28,19 +28,18 @@
   - SPARQL 查询入口新增离线回归测试；ontology-builder 全量 pytest 52 项通过（1 条依赖警告）；未访问 SPARQL 端点
   - 校正 SHACL 报告中的实际违规数量与根因说明；修复本地开发指南的仓库/Compose 路径，并注明管线门禁和未实现存储适配器
   - 核对 3 个穴场实例的明堂/朝案/水口关系及目标类型均齐备；3 个结构化储备因子均有版本值（详见数据源范围说明）
-  - 为 `partOf`、`hasChaoAn`、`hasMingTang` 补充源 TTL 注释；地理本体中 5 个 `*DomainRange` 声明仍待确认语义
+  - 为 `partOf`、`hasChaoAn`、`hasMingTang` 补充源 TTL 注释；依据地理关系文档和测试夹具，将 5 个地理 `*DomainRange` 占位项替换为实际关系属性
 - SHACL 修复：将层级约束改为类节点/类层级目标，并从实例属性约束中拆分；验证器在 PySHACL 缺失、形状解析失败或执行异常时失败关闭
-- 最新完整管线：250 条历史 SHACL 误报降至 10 条真实地理域/范围约束违规；其它验证通过，具体 5 个关系属性的缺失断言待确认，未降低门禁
+- 最新完整管线：原 250 条错误目标违规及后续 10 条地理域/范围违规均已解决；本轮 1,234 输入 triples、4,523 输出 triples，SHACL/SPARQL/推理/命名/度量全部通过，未降低门禁
 - 当前阻塞：
-  - SHACL 尚有 10 条关于 `flowsInto`、`surrounds`、`facesTowards`、`protects`、`regulatesMicroclimate` 的域/范围违规；目标语义已修正，待维护者确认这些关系的正式语义后补齐源 TTL
-  - 生产 API 仍没有后端实现或 OpenAPI 契约；不能从静态预览臆造生产接口，详情见 BLOCKED.md
+  - 生产 OpenAPI v1 契约已定义；后端服务、认证集成和真实页面对接尚未实现，详情见 BLOCKED.md
 
 ## 任务清单
 
 ### 本体层
-- [ ] 清除剩余 SHACL 违规（类/实例错靶已修正；10 条地理域/范围违规待确认）
+- [x] 清除剩余 SHACL 违规（修正类/实例错靶，并按已确认文档和夹具声明 5 个地理关系属性）
 - [x] 修复循环子类误判
-- [ ] 补齐对象属性注释（已补 3 项；5 个地理 `*DomainRange` 声明待确认，见 BLOCKED.md）
+- [x] 补齐对象属性注释（含 5 个地理关系的中英文标签/定义、来源和生成记录）
 - [ ] 统一实例属性命名
 
 ### 数据实例
@@ -50,15 +49,20 @@
 
 ### 后端/API
 - [x] 隔离完整管线源输入与 processed 输出，验证器固定选取本轮合并产物
-- [ ] 使完整管线通过 SHACL（当前只剩 10 条关系域/范围约束违规，等待语义依据）
+- [x] 使完整管线通过 SHACL（2026-12-05 全流程退出码 0）
 - [x] 移除实体加载的假成功行为；远端存储适配器仍未实现（见 BLOCKED.md）
 - [x] 校验 SPARQL 查询入口（查询加载/参数/CSV/TSV/健康检查离线覆盖）
+- [x] 定义生产 API v1 契约（OpenAPI 3.1，只读、鉴权、限额和标准错误格式）
+- [ ] 实现后端 API 并完成真实页面对接（需身份提供方与图存储配置；不得提交密钥）
 
 ### 前端页面
 - [x] 梳理 index.html 功能入口
 - [x] 增加本地资源与 SPARQL 文档入口
 - [x] 增加 API 静态工作台预览（示例端点、响应面板、筛选与本地模拟）
-- [ ] 补齐生产 API 配置（需 OpenAPI 规范）
+- [x] 将静态 API 预览路径和示例响应对齐 OpenAPI v1（仍仅为 mock）
+- [x] 首页采用“寰易枢院 / Global I-Ching Nexus”品牌定位，加入战略研判、空间环境规划、发展时序咨询与文化战略策划的审慎表述
+- [x] 从首页主视图移除未经核验的案例增幅、融资估值和内部资料目录；保留的建设/合作草案默认收起并明确标注未核验
+- [ ] 配置部署环境的 API host/身份提供方并接入真实服务（不提交密钥）
 - [ ] 完成主要页面与路由收尾
 
 ### 样式
@@ -66,9 +70,9 @@
 - [x] 首页可访问性修复：主内容 landmark、跳过导航链接、可见焦点、移动端导航、提示词切换状态、减少动态效果、正文/金色文字对比度
 
 ### 构建测试
-- [x] pytest 全量（ontology-builder 55 passed；1 条依赖警告）
+- [x] pytest 全量（ontology-builder 59 passed；1 条依赖警告）
 - [x] 本体管线针对性回归（16 passed）
-- [ ] SHACL/SPARQL pipeline（完整管线部分阻塞）
+- [x] SHACL/SPARQL pipeline（完整管线全部检查通过，输出 4,523 triples）
 - [x] MkDocs build（非严格模式成功）
 - [x] MkDocs strict build（通过；仅保留 LICENSE 相对路径信息提示）
 - [x] 静态站本地预览（HTTP 200）
@@ -85,10 +89,12 @@
 - 已提交：`e98d518` SPARQL 查询入口与模板修复；`4a5c7a1` SHACL/本地启动文档校正。
 - 首页导航与可访问性问题已修复；Impeccable 检测器剩余两项为文案破折号频次及预览页字号比例提示，已核验为不改事实文案/现有层级的 advisory。
 - SPARQL 查询运行器已修复查询块解析与前缀保留，地理 Q11 使用可替换经纬度边界，CLI/导出支持 CSV 和 TSV；65 个目录查询均可加载并通过语法解析，新增 9 项离线测试；全量 pytest 52 passed。未向默认 Fuseki 或其他端点发起请求。
-- SHACL 层级形状现按 OWL 类目标验证，并将层级约束与实例属性约束分开；验证器对缺失 PySHACL、形状加载错误和执行异常均失败关闭。最新完整管线 4,511 triples，SHACL 10 条未通过，所有其它验证通过。
-- 更新 SHACL 报告及阻塞记录，区分已修复的 class/instance 错靶与尚未核实的 5 个地理关系域/范围声明；本地开发指南与当前仓库路径、Compose 位置、未实现 loader 行为一致。
+- SHACL 层级形状现按 OWL 类目标验证，并将层级约束与实例属性约束分开；验证器对缺失 PySHACL、形状加载错误和执行异常均失败关闭。依据空间关系文档与测试夹具补齐五个关系属性后，完整管线输入 1,234 triples、输出 4,523 triples，SHACL 0 违规且所有检查通过。
+- 新增地理关系回归测试，确保 raw/source 两份本体均含五个对象属性的预期 domain/range、中英文标签和注释、来源及生成记录；原 `*DomainRange` IRIs 仅保留为 SHACL shapes。
+- 生产 API：新增 OpenAPI 3.1 只读 v1 契约，覆盖类/实例检索、65 项查询目录、批准模板执行、Bearer JWT、分页/限额和 RFC 9457 错误；静态预览已改为契约路径。服务仍未实现或部署。
+- 品牌定位：首页与 API 静态工作台统一为“寰易枢院 / Global I-Ching Nexus”；首页对外文案改用战略研判、空间环境规划、发展时序咨询和文化战略策划，并说明证据边界。内部建设与合作草案默认收起并标注未核验；未部署或对外发布。
 - 数据源审计：3 个穴场在本体/结构化源文件中均有明堂、朝案、水口关系及匹配类型，3 个结构化储备因子均有 `hasFactorVersion`；这些结构化实例不属于 `run_full_pipeline.py` 的 5 个核心 ontology 输入。精算 C-index 来源仍未核实，详情见 `BLOCKED.md`。
-- 本体注释：已给 `partOf`、`hasChaoAn`、`hasMingTang` 增加可由逆属性/现有定义支持的注释；地理本体 5 个名为 `*DomainRange` 的 `owl:ObjectProperty` 声明看起来是约束辅助项，未臆造关系定义，留待维护者确认。
+- 本体注释：已给 `partOf`、`hasChaoAn`、`hasMingTang` 增加注释；五个地理空间关系按已确认的仓库文档与夹具证据完成定义。
 - 加载阶段只修复了输入与错误报告行为；未连接或写入任何存储服务。
 - 当前分支仍为 `xwszlz-continue-hu-yanzhao`，不是用户期望的 `work/overnight-20261205`；分支切换未成功，未触碰 main。
 - `.impeccable/hook.cache.json` 为本地未跟踪缓存，保留且不纳入提交。
