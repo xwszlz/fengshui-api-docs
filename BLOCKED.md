@@ -78,6 +78,7 @@
 ## 网站 API 接口
 
 - 状态：生产目标接口已定义；主站、API mock、MkDocs API 契约页与 OpenAPI YAML 已发布到 GitHub Pages；真实 API 服务尚未实现或部署。
+- 首页回滚：`index.html` 与 `preview.html` 已在本地恢复至 `056b778^`；线上 Pages 尚未更新。恢复的旧版含有未经核验的最高级、案例/估值、预测或服务承诺表述，公开前需核实。
 - 契约：`fengshui-platform/ontology-builder/docs_src/api/openapi.yaml`（OpenAPI 3.1）；包含版本化只读接口、Bearer JWT、安全查询目录、分页、限额及 RFC 9457 错误响应。
 - 依据与边界：复用仓库 6 个 SPARQL 查询领域和 65 个目录条目；`POST` 仅执行经批准的 `SELECT` 模板，不接受任意 SPARQL 或写操作。生产认证提供方、issuer/audience、授权映射及部署 host 留作环境配置，不写入仓库。
 - 未完成：实现 API 服务、资产级授权、图存储连接池、审计/限流/监控并将页面连接真实服务。当前预览仍是静态 mock，契约不代表可用线上端点。
