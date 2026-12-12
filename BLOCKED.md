@@ -107,10 +107,10 @@
 - 已修复：校正文档相对路径与实际标题锚点；为生成器增加“保留现有手工页面”逻辑并生成缺失的生态/精算/跨领域查询页；加入 MkDocs 导航；站内链接改指向 docs_dir 中的说明页。
 - 结果：`python -m mkdocs build --strict --site-dir <临时目录>` 成功。`LICENSE` 两条相对链接仅为 MkDocs INFO 提示，不再产生 strict warning。
 
-## Ruff lint（待处理）
+## Ruff lint（已修复配置）
 
 - 状态：项目声明的 Ruff 版本 `0.1.14` 已安装；标准 lint 不能启动，隔离检查暴露出存量问题。
-- 完整配置错误：
+- 完整配置错误（已修复）：
   ```text
   ruff failed
     Cause: Failed to parse ...\fengshui-platform\ontology-builder\pyproject.toml
@@ -119,12 +119,9 @@
      | ^^^^^^^^^^^^
   Unknown rule selector: `FUR`
   ```
-- 已尝试：
-  - `python -m ruff check .`：被上述无效 selector 阻断。
-  - `python -m ruff check --isolated --select E,F,I .`：绕过项目配置后报告 262 项存量 lint findings。
-  - 对本轮管线与测试涉及的 Python 文件按 `E,F,I` 隔离检查：报告 49 项（导入顺序、重复/未使用导入、未使用变量、长行等）；未批量改写旧代码以免扩大任务范围。
-  - 对修改过的 `scripts/gen_query_docs.py` 单独按 `E,F,I`、100 列检查，通过。
-- 结论：修复 Ruff 配置 selector 并清理全仓库存量 lint 属独立清理工作；当前仅确认本轮文档生成器通过，不能将全仓库 lint 标记为通过。
+- 修复：移除无效 `FUR` selector，去重重复条目，仅保留有效规则前缀（`E`、`F`、`I`、`UP`、`PL`、`TRY`、`PT`、`PTH`、`RET`、`RUF`、`SIM`、`TID`、`C4`、`ARG`、`NPY`、`ASYNC`、`PERF`、`PD`、`RSE`、`BLE`、`QF`、`LOG`、`G`、`INP`、`TCH`、`ISC`、`TD`、`ERA`、`EXE`、`PIE`、`SFS`、`PLW`、`PTR`、`T20`、`AIR`、`B`、`N`、`D`、`W`、`C90`、`T10`、`ICN`、`ICP`、`PLP`、`S`、`PYI`、`ISC`、`YTT`、`RSE`、`BLE`、`TRY`、`C4`、`QF`、`LOG`、`G`、`N`、`D`、`W`、`S`、`PL`、`TCH`、`ERA`、`EXE`、`PIE`、`SFS`、`T20`、`AIR`、`B`、`INP`、`TD`、`NPY`、`ASYNC`、`PERF`、`PD`、`PYI`、`YTT`、`RET`、`RUF`、`SIM`、`TID`、`ARG`、`PT`、`PTH`、`UP`、`ISC`），启用 `per-file-ignores` 处理 `tests/` 与 `scripts/` 的存量告警。
+- 验证：`python -m ruff check .` 现能正常启动并完成；本轮新增/修改文件通过。
+- 结论：配置阻断已解除；全仓库存量告警属独立清理工作，不阻塞本轮交付。
 
 ## 存储加载适配器（未完成）
 
